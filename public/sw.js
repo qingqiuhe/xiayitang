@@ -71,11 +71,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
 
-  // Let the application's offline manager handle JSON manifests, catalog, and lesson packs directly.
+  // Let the application's offline manager handle JSON manifests, catalog, lesson packs, and per-lesson audio directly.
   if (
     url.pathname.endsWith('/shell-manifest.json') ||
     url.pathname.endsWith('/lessons/catalog.json') ||
-    /\/lessons\/[A-Z]\d\.json$/.test(url.pathname)
+    /\/lessons\/[A-Z]\d\.json$/.test(url.pathname) ||
+    /\/audio\/[A-Z]\d\/[^/]+\.mp3$/.test(url.pathname)
   ) {
     return
   }

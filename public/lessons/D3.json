@@ -1,6 +1,6 @@
 {
   "id": "D3",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "ruleVersion": "D3-r1.0",
   "stage": "D",
   "stageLabel": "稳定连续转弯",
@@ -131,7 +131,10 @@
         "noseDeg": 145,
         "compareNoseDeg": 142,
         "badge": "侧A",
-        "edgeNote": "顺手一侧弧度较完整"
+        "edgeNote": "顺手一侧弧度较完整",
+        "audioUrl": "./audio/D3/d3-s1.mp3",
+        "audioBytes": 54543,
+        "audioDurationSec": 6.82
       },
       {
         "id": "d3-s2",
@@ -147,7 +150,10 @@
         "noseDeg": 90,
         "compareNoseDeg": 96,
         "badge": "偏窄",
-        "edgeNote": "留意是否更想早点换刃"
+        "edgeNote": "留意是否更想早点换刃",
+        "audioUrl": "./audio/D3/d3-s2.mp3",
+        "audioBytes": 59141,
+        "audioDurationSec": 7.39
       },
       {
         "id": "d3-s3",
@@ -163,7 +169,10 @@
         "noseDeg": 22,
         "compareNoseDeg": 66,
         "badge": "侧B",
-        "edgeNote": "对比两侧收弯方向"
+        "edgeNote": "对比两侧收弯方向",
+        "audioUrl": "./audio/D3/d3-s3.mp3",
+        "audioBytes": 63947,
+        "audioDurationSec": 7.99
       },
       {
         "id": "d3-s4",
@@ -178,9 +187,13 @@
         "frontWeight": 50,
         "noseDeg": 12,
         "compareNoseDeg": 58,
-        "edgeNote": "带着具体现象继续练或问教练"
+        "edgeNote": "带着具体现象继续练或问教练",
+        "audioUrl": "./audio/D3/d3-s4.mp3",
+        "audioBytes": 56842,
+        "audioDurationSec": 7.11
       }
-    ]
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
   },
   "references": [
     {
@@ -377,6 +390,6 @@
     "reviewedAt": "2026-12-16",
     "reviewStatus": "待雪上复核（内部评审）",
     "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
-    "offlineScope": "可离线保存本课文字、路线图、雪场卡、安全提示与复盘规则"
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
   }
 }

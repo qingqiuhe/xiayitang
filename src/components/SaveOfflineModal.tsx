@@ -92,6 +92,9 @@ function SaveOfflineBody({
             <strong>预计下载大小：{formatBytes(estimate.totalBytes)}</strong>
             <div style={{ fontSize: 13, marginTop: 4, color: 'var(--quiet)' }}>
               本课课程包约 {formatBytes(estimate.lessonBytes)}
+              {estimate.audioCount > 0
+                ? `（含 ${estimate.audioCount} 段讲解语音 ${formatBytes(estimate.audioBytes)}）`
+                : ''}
               {estimate.shellAlreadyCached
                 ? '（应用框架已缓存，无需重复下载）'
                 : ` + 应用框架约 ${formatBytes(estimate.shellBytes)}（仅首次）`}

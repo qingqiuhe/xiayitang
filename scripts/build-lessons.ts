@@ -6,7 +6,30 @@ import { PUBLISHED_LESSON_IDS, type LessonCatalog, type LessonCatalogItem, type 
 
 const root = path.resolve(import.meta.dirname, '..')
 const outDir = path.join(root, 'public', 'lessons')
+const audioManifestPath = path.join(root, 'public', 'audio', 'manifest.json')
 const genFile = path.join(root, 'src', 'data', 'catalog.generated.ts')
+
+interface AudioClipMeta {
+  lessonId: string
+  segmentId: string
+  url: string
+  bytes: number
+  durationSec: number
+  sha256: string
+}
+
+interface AudioManifest {
+  provider: string
+  model: string
+  voiceName: string
+  voiceAuthor?: string
+  clips: Record<string, AudioClipMeta>
+}
+
+function loadAudioManifest(): AudioManifest | null {
+  if (!fs.existsSync(audioManifestPath)) return null
+  return JSON.parse(fs.readFileSync(audioManifestPath, 'utf-8')) as AudioManifest
+}
 
 const FORBIDDEN_PATTERNS = [
   /data:image\/jpeg/i,
@@ -96,12 +119,48 @@ assert(
   `Expected ${PUBLISHED_LESSON_IDS.length} lessons, got ${ALL_LESSONS.length}`,
 )
 
+const audioManifest = loadAudioManifest()
 const catalogItems: LessonCatalogItem[] = []
 for (const lesson of ALL_LESSONS) {
   validateLesson(lesson, publishedSet)
-  const json = JSON.stringify(lesson, null, 2) + '\n'
+
+  let audioBytes = 0
+  let audioCount = 0
+  const audioHashes: string[] = []
+  const enrichedLesson: LessonPack = audioManifest
+    ? {
+        ...lesson,
+        explainer: {
+          ...lesson.explainer,
+          voiceCredit: `语音由 ${audioManifest.provider}（${audioManifest.model} · ${audioManifest.voiceName}）预先合成，保存到雪场卡后可离线播放。`,
+          segments: lesson.explainer.segments.map((seg) => {
+            const clip = audioManifest.clips[seg.id]
+            if (!clip) {
+              throw new Error(`Missing synthesized audio clip for ${lesson.id}/${seg.id} in public/audio/manifest.json`)
+            }
+            const clipFile = path.join(root, 'public', clip.url.replace(/^\.\//, ''))
+            assert(fs.existsSync(clipFile), `${lesson.id}/${seg.id}: audio file missing on disk (${clip.url})`)
+            audioBytes += clip.bytes
+            audioCount += 1
+            audioHashes.push(`${seg.id}:${clip.sha256}`)
+            return {
+              ...seg,
+              audioUrl: clip.url,
+              audioBytes: clip.bytes,
+              audioDurationSec: clip.durationSec,
+            }
+          }),
+        },
+      }
+    : lesson
+
+  const json = JSON.stringify(enrichedLesson, null, 2) + '\n'
   const buf = Buffer.from(json, 'utf-8')
-  const sha256 = crypto.createHash('sha256').update(buf).digest('hex')
+  const sha256 = crypto
+    .createHash('sha256')
+    .update(buf)
+    .update(audioHashes.join('|'))
+    .digest('hex')
   fs.writeFileSync(path.join(outDir, `${lesson.id}.json`), buf)
 
   catalogItems.push({
@@ -118,7 +177,9 @@ for (const lesson of ALL_LESSONS) {
     prerequisites: lesson.prerequisites,
     prerequisiteItems: lesson.prerequisiteItems,
     commonQuestions: lesson.commonQuestions,
-    bytes: buf.length,
+    bytes: buf.length + audioBytes,
+    audioBytes,
+    audioCount,
     sha256,
     withdrawn: Boolean(lesson.publish.withdrawn),
     withdrawnReason: lesson.publish.withdrawnReason,
@@ -128,7 +189,7 @@ for (const lesson of ALL_LESSONS) {
 
 const catalog: LessonCatalog = {
   schemaVersion: 2,
-  appVersion: '0.2.0',
+  appVersion: '0.3.0',
   generatedAt: '2026-12-16T00:00:00.000Z',
   trialNote: '当前为六课试用版（B4、C5、D1–D4）。阶段与检查点为产品编排，不能用作 CASI 考级标准。',
   lessons: catalogItems,
@@ -144,6 +205,8 @@ const tsContent =
 
 fs.writeFileSync(genFile, tsContent, 'utf-8')
 
+const totalAudioBytes = catalogItems.reduce((s, i) => s + (i.audioBytes ?? 0), 0)
+const totalAllBytes = catalogItems.reduce((s, i) => s + i.bytes, 0)
 console.log(
-  `Built ${catalogItems.length} lesson packs -> public/lessons/ (total ${catalogItems.reduce((s, i) => s + i.bytes, 0)} bytes)`,
+  `Built ${catalogItems.length} lesson packs -> public/lessons/ (total ${totalAllBytes} bytes, incl. ${totalAudioBytes} bytes audio)`,
 )

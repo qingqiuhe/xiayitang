@@ -72,7 +72,7 @@ for (const rel of required) {
   }
 }
 
-// Verify shell-manifest.json does NOT silently precache individual lesson packs
+// Verify shell-manifest.json does NOT silently precache individual lesson packs or audio clips
 const shellManifestPath = path.join(distDir, 'shell-manifest.json')
 if (fs.existsSync(shellManifestPath)) {
   const sm = JSON.parse(fs.readFileSync(shellManifestPath, 'utf-8'))
@@ -81,12 +81,28 @@ if (fs.existsSync(shellManifestPath)) {
     if (/lessons\/[A-Z]\d\.json$/.test(u)) {
       errors.push(`shell-manifest.json must not precache individual lesson pack: ${u}`)
     }
+    if (/\/audio\/|^audio\/|^\.\/audio\//.test(u)) {
+      errors.push(`shell-manifest.json must not precache per-lesson audio: ${u}`)
+    }
   }
   if (!urls.some((u) => /\.js$/.test(u))) {
     errors.push('shell-manifest.json missing main JS bundle')
   }
   if (!urls.some((u) => /\.css$/.test(u))) {
     errors.push('shell-manifest.json missing main CSS bundle')
+  }
+}
+
+// Verify all declared lesson narration MP3 files are shipped in dist/
+const audioManifestPath = path.join(distDir, 'audio', 'manifest.json')
+if (fs.existsSync(audioManifestPath)) {
+  const am = JSON.parse(fs.readFileSync(audioManifestPath, 'utf-8'))
+  for (const clip of Object.values(am.clips || {})) {
+    const rel = String(clip.url || '').replace(/^\.\//, '')
+    const full = path.join(distDir, rel)
+    if (!fs.existsSync(full) || fs.statSync(full).size < 512) {
+      errors.push(`Missing or empty narration audio clip in dist/: ${rel}`)
+    }
   }
 }
 

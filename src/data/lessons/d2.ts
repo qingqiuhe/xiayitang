@@ -2,7 +2,7 @@ import type { LessonPack } from '../../types/domain.ts'
 
 export const lessonD2: LessonPack = {
   id: 'D2',
-  version: '0.2.0',
+  version: '0.3.0',
   ruleVersion: 'D2-r1.0',
   stage: 'D',
   stageLabel: '稳定连续转弯',
@@ -372,6 +372,6 @@ export const lessonD2: LessonPack = {
     reviewedAt: '2026-12-16',
     reviewStatus: '待雪上复核（内部评审）',
     licenseStatus: '原创摘要与自制图解；视频与 PDF 原文未随公开包分发',
-    offlineScope: '可离线保存本课文字、路线图、雪场卡、安全提示与复盘规则',
+    offlineScope: '可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则',
   },
 }

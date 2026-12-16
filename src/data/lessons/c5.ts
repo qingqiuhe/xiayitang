@@ -2,7 +2,7 @@ import type { LessonPack } from '../../types/domain.ts'
 
 export const lessonC5: LessonPack = {
   id: 'C5',
-  version: '0.2.0',
+  version: '0.3.0',
   ruleVersion: 'C5-r1.0',
   stage: 'C',
   stageLabel: '从一个弯到连续转弯',
@@ -358,6 +358,6 @@ export const lessonC5: LessonPack = {
     reviewedAt: '2026-12-16',
     reviewStatus: '待雪上复核（内部评审）',
     licenseStatus: '原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文',
-    offlineScope: '可离线保存本课文字、路线图、雪场卡、安全提示与复盘规则',
+    offlineScope: '可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则',
   },
 }

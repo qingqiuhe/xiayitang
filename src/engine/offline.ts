@@ -145,6 +145,8 @@ export async function fetchLatestCatalog(): Promise<LessonCatalog> {
 
 export interface OfflineSaveEstimate {
   lessonBytes: number
+  audioBytes: number
+  audioCount: number
   shellBytes: number
   shellAlreadyCached: boolean
   totalBytes: number
@@ -152,6 +154,18 @@ export interface OfflineSaveEstimate {
   cacheSupported: boolean
   includes: string[]
   excludes: string[]
+}
+
+function getLessonAudioUrls(lesson: LessonPack): string[] {
+  const seen = new Set<string>()
+  const urls: string[] = []
+  for (const seg of lesson.explainer.segments) {
+    if (seg.audioUrl && !seen.has(seg.audioUrl)) {
+      seen.add(seg.audioUrl)
+      urls.push(seg.audioUrl)
+    }
+  }
+  return urls
 }
 
 export async function estimateLessonSave(
@@ -166,8 +180,12 @@ export async function estimateLessonSave(
     shellBytes = manifest ? manifest.totalBytes : 240 * 1024
   }
   const lessonBytes = item.bytes
+  const audioBytes = item.audioBytes ?? 0
+  const audioCount = item.audioCount ?? 0
   return {
     lessonBytes,
+    audioBytes,
+    audioCount,
     shellBytes,
     shellAlreadyCached,
     totalBytes: lessonBytes + shellBytes,
@@ -176,7 +194,7 @@ export async function estimateLessonSave(
     includes: [
       `《${item.shortTitle}》完整文字讲解与前置条件`,
       '三阶段俯视路线图数据与文字替代说明',
-      '内置原创动态拆解演示与分秒字幕（点开即播，无需额外视频文件）',
+      '内置原创动态拆解演示、分秒字幕与离线讲解语音（无需额外视频文件）',
       '雪场练习卡、安全暂停条件与本课全部复盘规则',
       'CASI 教材书名、章节、印刷页码与中文摘要',
       ...(shellAlreadyCached ? [] : ['应用页面框架（首次保存后其他课程共用）']),
@@ -195,8 +213,8 @@ export interface SaveLessonOfflineResult {
 }
 
 /**
- * Saves the app shell (if needed) and the requested lesson JSON pack into CacheStorage,
- * validates the new pack BEFORE replacing any existing cached copy,
+ * Saves the app shell (if needed), the requested lesson JSON pack, and its narration MP3 clips
+ * into CacheStorage, validates everything BEFORE replacing any existing cached copy,
  * and reads back every required resource to verify offline readability before returning ok: true.
  */
 export async function saveLessonOffline(
@@ -238,7 +256,31 @@ export async function saveLessonOffline(
       return { ok: false, error: '该课程已被撤回，无法保存用于上雪练习。' }
     }
 
-    // 2. Ensure app shell is cached and readable
+    // 2. Fetch all referenced MP3 narration clips into memory BEFORE replacing existing cache
+    const audioUrls = getLessonAudioUrls(parsedLesson)
+    const fetchedAudio: Array<{ rel: string; fullUrl: string; buf: ArrayBuffer; bytes: number }> = []
+    for (const rel of audioUrls) {
+      const fullUrl = resolveAppUrl(rel)
+      let res: Response
+      try {
+        res = await fetch(fullUrl, { cache: 'no-cache' })
+      } catch {
+        return { ok: false, error: '下载本课讲解语音失败，已保留原有可用状态。' }
+      }
+      if (!res.ok) {
+        return {
+          ok: false,
+          error: `下载本课讲解语音失败（HTTP ${res.status}），已保留原有可用状态。`,
+        }
+      }
+      const buf = await res.arrayBuffer()
+      if (buf.byteLength === 0) {
+        return { ok: false, error: '讲解语音内容为空，未替换旧版本。' }
+      }
+      fetchedAudio.push({ rel, fullUrl, buf, bytes: buf.byteLength })
+    }
+
+    // 3. Ensure app shell is cached and readable
     const shellCache = await caches.open(SHELL_CACHE_NAME)
     const manifest = await fetchShellManifest()
     const shellUrls = manifest?.assets?.length
@@ -273,9 +315,24 @@ export async function saveLessonOffline(
       }
     }
 
-    // 3. Commit validated lesson pack into LESSON_CACHE (only after validation passes)
+    // 4. Commit validated lesson pack and audio clips into LESSON_CACHE
     const lessonCache = await caches.open(LESSON_CACHE_NAME)
-    const byteLength = new TextEncoder().encode(lessonText).byteLength
+    const jsonBytes = new TextEncoder().encode(lessonText).byteLength
+    let totalAudioBytes = 0
+    for (const clip of fetchedAudio) {
+      await lessonCache.put(
+        clip.fullUrl,
+        new Response(clip.buf.slice(0), {
+          status: 200,
+          headers: {
+            'Content-Type': 'audio/mpeg',
+            'X-Xiayitang-Version': parsedLesson.version,
+          },
+        }),
+      )
+      totalAudioBytes += clip.bytes
+    }
+
     await lessonCache.put(
       lessonUrl,
       new Response(lessonText, {
@@ -287,7 +344,17 @@ export async function saveLessonOffline(
       }),
     )
 
-    // 4. Read-back verification (never report offline-ready without reading back!)
+    // Prune any superseded cached audio clips for this lesson
+    const keepAudioSet = new Set(fetchedAudio.map((c) => c.fullUrl))
+    const audioPrefix = `/audio/${lessonId}/`
+    const existingKeys = await lessonCache.keys()
+    for (const key of existingKeys) {
+      if (key.url.includes(audioPrefix) && !keepAudioSet.has(key.url)) {
+        await lessonCache.delete(key)
+      }
+    }
+
+    // 5. Read-back verification (never report offline-ready without reading back!)
     const verifyLesson = await lessonCache.match(lessonUrl)
     const verifyShell =
       (await shellCache.match(resolveAppUrl('./'))) ||
@@ -304,11 +371,23 @@ export async function saveLessonOffline(
       await lessonCache.delete(lessonUrl)
       return { ok: false, error: '缓存校验未通过，已移除损坏副本。' }
     }
+    for (const clip of fetchedAudio) {
+      const verifyClip = await lessonCache.match(clip.fullUrl)
+      if (!verifyClip || !verifyClip.ok) {
+        return { ok: false, error: '保存后校验失败：部分讲解语音未能读回。请重试。' }
+      }
+      const verifyBuf = await verifyClip.arrayBuffer()
+      if (verifyBuf.byteLength !== clip.bytes) {
+        await lessonCache.delete(clip.fullUrl)
+        return { ok: false, error: '保存后校验失败：部分讲解语音不完整。请重试。' }
+      }
+    }
 
+    const totalBytes = jsonBytes + totalAudioBytes
     const entry: OfflineMetaEntry = {
       lessonId,
       version: parsedLesson.version,
-      bytes: byteLength,
+      bytes: totalBytes,
       savedAt: Date.now(),
     }
     const meta = loadOfflineMeta()
@@ -321,7 +400,7 @@ export async function saveLessonOffline(
         lessonId,
         verified: true,
         version: parsedLesson.version,
-        bytes: byteLength,
+        bytes: totalBytes,
         savedAt: entry.savedAt,
         updateAvailable: false,
         latestVersion: catalogItem.version,
@@ -345,6 +424,13 @@ export async function removeLessonOffline(lessonId: LessonId): Promise<void> {
     try {
       const cache = await caches.open(LESSON_CACHE_NAME)
       await cache.delete(resolveAppUrl(`./lessons/${lessonId}.json`))
+      const audioPrefix = `/audio/${lessonId}/`
+      const keys = await cache.keys()
+      for (const key of keys) {
+        if (key.url.includes(audioPrefix)) {
+          await cache.delete(key)
+        }
+      }
     } catch {
       // ignore
     }
@@ -367,8 +453,9 @@ export async function clearAllLessonCaches(): Promise<void> {
 }
 
 /**
- * Re-verifies every published lesson's actual readability in CacheStorage.
- * Automatically removes stale offline badges if the user cleared browser caches.
+ * Re-verifies every published lesson's actual readability in CacheStorage (including audio clips
+ * declared on the cached lesson pack). Returning v0.2.0 copies without audioUrl remain verified
+ * and surface `updateAvailable: true` so users are prompted to download the v0.3.0 narration clips.
  */
 export async function reconcileOfflineLessons(
   catalog: LessonCatalog,
@@ -407,15 +494,32 @@ export async function reconcileOfflineLessons(
           const text = await res.text()
           const parsed = JSON.parse(text)
           if (isValidLessonPack(parsed, id)) {
-            verified = true
-            cachedVersion = parsed.version
-            cachedBytes = new TextEncoder().encode(text).byteLength
-            savedAt = savedAt ?? Date.now()
-            updatedMeta[id] = {
-              lessonId: id,
-              version: cachedVersion,
-              bytes: cachedBytes,
-              savedAt,
+            let sumBytes = new TextEncoder().encode(text).byteLength
+            let audioOk = true
+            for (const rel of getLessonAudioUrls(parsed)) {
+              const audioRes = await lessonCache.match(resolveAppUrl(rel))
+              if (!audioRes || !audioRes.ok) {
+                audioOk = false
+                break
+              }
+              const buf = await audioRes.arrayBuffer()
+              if (buf.byteLength === 0) {
+                audioOk = false
+                break
+              }
+              sumBytes += buf.byteLength
+            }
+            if (audioOk) {
+              verified = true
+              cachedVersion = parsed.version
+              cachedBytes = sumBytes
+              savedAt = savedAt ?? Date.now()
+              updatedMeta[id] = {
+                lessonId: id,
+                version: cachedVersion,
+                bytes: cachedBytes,
+                savedAt,
+              }
             }
           }
         }
@@ -454,6 +558,25 @@ export async function readCachedLesson(lessonId: LessonId): Promise<LessonPack |
     if (!res || !res.ok) return null
     const parsed = await res.json()
     return isValidLessonPack(parsed, lessonId) ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Reads a cached MP3 narration clip from LESSON_CACHE and returns an object URL
+ * (avoids iOS Safari Range-request quirks with Service Worker cached audio).
+ * Caller must revoke the returned URL when no longer needed.
+ */
+export async function readCachedAudioBlobUrl(audioUrl: string): Promise<string | null> {
+  if (!isCacheStorageSupported()) return null
+  try {
+    const cache = await caches.open(LESSON_CACHE_NAME)
+    const res = await cache.match(resolveAppUrl(audioUrl))
+    if (!res || !res.ok) return null
+    const blob = await res.blob()
+    if (blob.size === 0) return null
+    return URL.createObjectURL(blob)
   } catch {
     return null
   }

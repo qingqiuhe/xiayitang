@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { BUNDLED_CATALOG } from '../src/data/catalog.generated.ts'
 import { LESSON_MAP } from '../src/data/lessons.ts'
@@ -7,6 +9,7 @@ import {
   formatBytes,
   LESSON_CACHE_NAME,
   loadLessonPack,
+  readCachedAudioBlobUrl,
   reconcileOfflineLessons,
   removeLessonOffline,
   saveLessonOffline,
@@ -16,26 +19,28 @@ import { evaluateAndCreateLog } from '../src/engine/recommender.ts'
 import { loadAppState, saveLogs } from '../src/engine/storage.ts'
 import type { LessonCatalog } from '../src/types/domain.ts'
 
+const publicDir = path.resolve(import.meta.dirname, '..', 'public')
+
 class FakeCache {
-  entries = new Map<string, { body: string; status: number; headers: Record<string, string> }>()
+  entries = new Map<string, { body: Uint8Array; status: number; headers: Record<string, string> }>()
   throwOnPut: Error | null = null
 
   async put(req: RequestInfo | URL, res: Response): Promise<void> {
     if (this.throwOnPut) throw this.throwOnPut
     const url = typeof req === 'string' ? req : req instanceof URL ? req.href : req.url
-    const body = await res.clone().text()
+    const buf = await res.clone().arrayBuffer()
     const headers: Record<string, string> = {}
     res.headers.forEach((v, k) => {
       headers[k] = v
     })
-    this.entries.set(url, { body, status: res.status, headers })
+    this.entries.set(url, { body: new Uint8Array(buf), status: res.status, headers })
   }
 
   async match(req: RequestInfo | URL): Promise<Response | undefined> {
     const url = typeof req === 'string' ? req : req instanceof URL ? req.href : req.url
     const hit = this.entries.get(url)
     if (!hit) return undefined
-    return new Response(hit.body, { status: hit.status, headers: hit.headers })
+    return new Response(hit.body.slice(), { status: hit.status, headers: hit.headers })
   }
 
   async delete(req: RequestInfo | URL): Promise<boolean> {
@@ -96,7 +101,7 @@ class FakeLocalStorage {
 const d2Item = BUNDLED_CATALOG.lessons.find((l) => l.id === 'D2')!
 
 const SHELL_MANIFEST = {
-  version: '0.2.0',
+  version: '0.3.0',
   isDev: false,
   assets: [
     { url: './', bytes: 1000 },
@@ -146,8 +151,21 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       }
       const m = url.match(/\/lessons\/([A-Z]\d)\.json$/)
       if (m) {
-        const id = m[1] as keyof typeof LESSON_MAP
-        return new Response(JSON.stringify(LESSON_MAP[id]), { status: 200 })
+        const builtPath = path.join(publicDir, 'lessons', `${m[1]}.json`)
+        return new Response(fs.readFileSync(builtPath, 'utf-8'), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        })
+      }
+      const am = url.match(/\/audio\/([A-Z]\d)\/([^/]+\.mp3)$/)
+      if (am) {
+        const mp3Path = path.join(publicDir, 'audio', am[1], am[2])
+        if (fs.existsSync(mp3Path)) {
+          return new Response(new Uint8Array(fs.readFileSync(mp3Path)), {
+            status: 200,
+            headers: { 'Content-Type': 'audio/mpeg' },
+          })
+        }
       }
       return new Response('Not found', { status: 404 })
     }
@@ -165,23 +183,26 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
     vi.unstubAllGlobals()
   })
 
-  it('estimates size including shell once, then only lesson bytes after caching', async () => {
+  it('estimates size including shell once, then only lesson+audio bytes after caching', async () => {
     const est1 = await estimateLessonSave(d2Item)
     expect(est1.shellAlreadyCached).toBe(false)
+    expect(est1.audioCount).toBe(4)
+    expect(est1.audioBytes).toBeGreaterThan(100_000)
     expect(est1.totalBytes).toBe(d2Item.bytes + SHELL_MANIFEST.totalBytes)
-    expect(est1.includes.some((x) => x.includes('动态拆解'))).toBe(true)
+    expect(est1.includes.some((x) => x.includes('离线讲解语音'))).toBe(true)
     expect(est1.excludes.some((x) => x.includes('PDF'))).toBe(true)
 
     const saved = await saveLessonOffline('D2', d2Item)
     expect(saved.ok).toBe(true)
     expect(saved.status?.verified).toBe(true)
+    expect(saved.status?.bytes).toBe(d2Item.bytes)
 
     const est2 = await estimateLessonSave(d2Item, saved.status)
     expect(est2.shellAlreadyCached).toBe(true)
     expect(est2.totalBytes).toBe(d2Item.bytes)
   })
 
-  it('serves saved D2 offline and blocks unsaved D4 offline', async () => {
+  it('serves saved D2 (and cached audio blob URL) offline and blocks unsaved D4 offline', async () => {
     const saved = await saveLessonOffline('D2', d2Item)
     expect(saved.ok).toBe(true)
 
@@ -190,10 +211,34 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
     if (d2Offline.status === 'ok') {
       expect(d2Offline.source).toBe('cache')
       expect(d2Offline.lesson.id).toBe('D2')
+      expect(d2Offline.lesson.explainer.segments[0].audioUrl).toBe('./audio/D2/d2-s1.mp3')
     }
+
+    const blobUrl = await readCachedAudioBlobUrl('./audio/D2/d2-s1.mp3')
+    expect(blobUrl).toMatch(/^blob:/)
+    if (blobUrl) URL.revokeObjectURL(blobUrl)
+    expect(await readCachedAudioBlobUrl('./audio/D4/d4-s1.mp3')).toBeNull()
 
     const d4Offline = await loadLessonPack('D4', false)
     expect(d4Offline.status).toBe('offline_unavailable')
+  })
+
+  it('invalidates offline status if a cached MP3 clip is deleted and preserves old version on audio download failure', async () => {
+    await saveLessonOffline('D2', d2Item)
+    const lessonStore = await fakeCaches.open(LESSON_CACHE_NAME)
+    await lessonStore.delete('http://localhost:4173/audio/D2/d2-s2.mp3')
+    expect((await reconcileOfflineLessons(BUNDLED_CATALOG)).D2.verified).toBe(false)
+
+    // Re-save cleanly, then fail an audio fetch during an update
+    expect((await saveLessonOffline('D2', d2Item)).ok).toBe(true)
+    const base = fetchHandler
+    fetchHandler = (url) => {
+      if (url.endsWith('/audio/D2/d2-s3.mp3')) return new Response('err', { status: 503 })
+      return base(url)
+    }
+    const failUpdate = await saveLessonOffline('D2', { ...d2Item, version: '0.4.0' })
+    expect(failUpdate.ok).toBe(false)
+    expect((await reconcileOfflineLessons(BUNDLED_CATALOG)).D2.verified).toBe(true)
   })
 
   it('retries once on transient 403/500 when online', async () => {
@@ -244,13 +289,13 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       return base(url)
     }
 
-    const updateRes = await saveLessonOffline('D2', { ...d2Item, version: '0.3.0' })
+    const updateRes = await saveLessonOffline('D2', { ...d2Item, version: '0.4.0' })
     expect(updateRes.ok).toBe(false)
 
     const stillCached = await loadLessonPack('D2', false)
     expect(stillCached.status).toBe('ok')
     if (stillCached.status === 'ok') {
-      expect(stillCached.lesson.version).toBe('0.2.0')
+      expect(stillCached.lesson.version).toBe('0.3.0')
     }
 
     // Also test HTTP 500
@@ -258,7 +303,7 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       if (url.endsWith('/lessons/D2.json')) return new Response('err', { status: 500 })
       return base(url)
     }
-    const update500 = await saveLessonOffline('D2', { ...d2Item, version: '0.3.0' })
+    const update500 = await saveLessonOffline('D2', { ...d2Item, version: '0.4.0' })
     expect(update500.ok).toBe(false)
     expect((await loadLessonPack('D2', false)).status).toBe('ok')
   })
@@ -269,7 +314,7 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       ...BUNDLED_CATALOG,
       lessons: BUNDLED_CATALOG.lessons.map((l) =>
         l.id === 'D2'
-          ? { ...l, version: '0.3.0' }
+          ? { ...l, version: '0.4.0' }
           : l.id === 'D3'
             ? { ...l, withdrawn: true, withdrawnReason: '测试撤回' }
             : l,
@@ -294,10 +339,13 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
     expect(rec.D2.verified).toBe(false)
   })
 
-  it('removes a single cached lesson and clears all caches cleanly', async () => {
+  it('removes a single cached lesson together with its MP3 clips and clears all caches cleanly', async () => {
     await saveLessonOffline('D2', d2Item)
     await removeLessonOffline('D2')
     expect((await reconcileOfflineLessons(BUNDLED_CATALOG)).D2.verified).toBe(false)
+    const lessonStore = await fakeCaches.open(LESSON_CACHE_NAME)
+    const remainingAudio = (await lessonStore.keys()).filter((k) => k.url.includes('/audio/D2/'))
+    expect(remainingAudio).toHaveLength(0)
     await clearAllLessonCaches()
     expect(await fakeCaches.keys()).not.toContain(SHELL_CACHE_NAME)
     expect(formatBytes(16581)).toBe('16.2 KB')

@@ -1,10 +1,11 @@
 {
   "name": "xiayitang",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "npm run build:lessons && vite",
+    "build:audio": "node scripts/generate-audio.mjs",
     "build:lessons": "node scripts/build-lessons.ts",
     "build": "npm run build:lessons && tsc -b && vite build",
     "lint": "oxlint",

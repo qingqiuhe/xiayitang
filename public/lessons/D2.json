@@ -1,6 +1,6 @@
 {
   "id": "D2",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "ruleVersion": "D2-r1.0",
   "stage": "D",
   "stageLabel": "稳定连续转弯",
@@ -115,7 +115,10 @@
         "frontWeight": 56,
         "noseDeg": 32,
         "compareNoseDeg": 56,
-        "edgeNote": "两条路线均开始转向坡下"
+        "edgeNote": "两条路线均开始转向坡下",
+        "audioUrl": "./audio/D2/d2-s1.mp3",
+        "audioBytes": 57260,
+        "audioDurationSec": 7.16
       },
       {
         "id": "d2-s2",
@@ -130,7 +133,10 @@
         "frontWeight": 55,
         "noseDeg": 90,
         "compareNoseDeg": 90,
-        "edgeNote": "顺坡段均会自然加速"
+        "edgeNote": "顺坡段均会自然加速",
+        "audioUrl": "./audio/D2/d2-s2.mp3",
+        "audioBytes": 57469,
+        "audioDurationSec": 7.18
       },
       {
         "id": "d2-s3",
@@ -146,7 +152,10 @@
         "noseDeg": 164,
         "compareNoseDeg": 118,
         "badge": "看弯尾",
-        "edgeNote": "参考线板头转向坡侧"
+        "edgeNote": "参考线板头转向坡侧",
+        "audioUrl": "./audio/D2/d2-s3.mp3",
+        "audioBytes": 65201,
+        "audioDurationSec": 8.15
       },
       {
         "id": "d2-s4",
@@ -161,9 +170,13 @@
         "frontWeight": 52,
         "noseDeg": 16,
         "compareNoseDeg": 62,
-        "edgeNote": "对比左右两侧出弯方向"
+        "edgeNote": "对比左右两侧出弯方向",
+        "audioUrl": "./audio/D2/d2-s4.mp3",
+        "audioBytes": 63529,
+        "audioDurationSec": 7.94
       }
-    ]
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
   },
   "references": [
     {
@@ -372,6 +385,6 @@
     "reviewedAt": "2026-12-16",
     "reviewStatus": "待雪上复核（内部评审）",
     "licenseStatus": "原创摘要与自制图解；视频与 PDF 原文未随公开包分发",
-    "offlineScope": "可离线保存本课文字、路线图、雪场卡、安全提示与复盘规则"
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
   }
 }

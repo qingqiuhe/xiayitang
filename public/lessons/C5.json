@@ -1,6 +1,6 @@
 {
   "id": "C5",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "ruleVersion": "C5-r1.0",
   "stage": "C",
   "stageLabel": "从一个弯到连续转弯",
@@ -130,7 +130,10 @@
         "edgeTilt": -30,
         "frontWeight": 54,
         "badge": "稳",
-        "edgeNote": "旧刃收稳，速度可控"
+        "edgeNote": "旧刃收稳，速度可控",
+        "audioUrl": "./audio/C5/c5-s1.mp3",
+        "audioBytes": 52871,
+        "audioDurationSec": 6.61
       },
       {
         "id": "c5-s2",
@@ -144,7 +147,10 @@
         "edgeTilt": 0,
         "frontWeight": 60,
         "badge": "平",
-        "edgeNote": "原刃 → 平板（短暂放平）"
+        "edgeNote": "原刃 → 平板（短暂放平）",
+        "audioUrl": "./audio/C5/c5-s2.mp3",
+        "audioBytes": 61231,
+        "audioDurationSec": 7.65
       },
       {
         "id": "c5-s3",
@@ -158,7 +164,10 @@
         "edgeTilt": 30,
         "frontWeight": 58,
         "badge": "新刃",
-        "edgeNote": "平板 → 新刃，平稳立稳"
+        "edgeNote": "平板 → 新刃，平稳立稳",
+        "audioUrl": "./audio/C5/c5-s3.mp3",
+        "audioBytes": 52871,
+        "audioDurationSec": 6.61
       },
       {
         "id": "c5-s4",
@@ -171,9 +180,13 @@
         "edge": "heel",
         "edgeTilt": 38,
         "frontWeight": 50,
-        "edgeNote": "双脚均衡，随时可停"
+        "edgeNote": "双脚均衡，随时可停",
+        "audioUrl": "./audio/C5/c5-s4.mp3",
+        "audioBytes": 61231,
+        "audioDurationSec": 7.65
       }
-    ]
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
   },
   "references": [
     {
@@ -372,6 +385,6 @@
     "reviewedAt": "2026-12-16",
     "reviewStatus": "待雪上复核（内部评审）",
     "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
-    "offlineScope": "可离线保存本课文字、路线图、雪场卡、安全提示与复盘规则"
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
   }
 }

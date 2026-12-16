@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { readCachedAudioBlobUrl } from '../engine/offline.ts'
 import {
   describeNoseDirection,
   normalizeDownhillDeg,
@@ -39,7 +40,7 @@ function findSegmentIndex(segments: readonly ExplainerSegment[], time: number): 
   return Math.max(0, segments.length - 1)
 }
 
-function cancelSpeech(): void {
+function cancelWebSpeech(): void {
   try {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel()
@@ -74,6 +75,10 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
   const lastSpokenSegRef = useRef<string | null>(null)
   const speechActiveRef = useRef<boolean>(false)
   const speechGuardTimerRef = useRef<number>(0)
+  const speechTokenRef = useRef<number>(0)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const audioSegIdRef = useRef<string | null>(null)
+  const blobUrlsRef = useRef<Map<string, string>>(new Map())
   const snapSegIdxRef = useRef<number | null>(null)
   const lengthsRef = useRef<[number, number]>([0, 0])
 
@@ -84,6 +89,7 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
   const [looping, setLooping] = useState(false)
   const [ttsOn, setTtsOn] = useState(false)
   const [waitingSpeech, setWaitingSpeech] = useState(false)
+  const [audioNotice, setAudioNotice] = useState<string | null>(null)
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -116,6 +122,38 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
+  // Pre-resolve already-cached MP3 clips from CacheStorage (zero network calls) so audio.play()
+  // can start synchronously inside the user's click gesture even when completely offline.
+  useEffect(() => {
+    let cancelled = false
+    const map = blobUrlsRef.current
+    const urls = [...new Set(explainer.segments.map((s) => s.audioUrl).filter((u): u is string => Boolean(u)))]
+    for (const url of urls) {
+      void readCachedAudioBlobUrl(url).then((blobUrl) => {
+        if (!blobUrl) return
+        if (cancelled) {
+          URL.revokeObjectURL(blobUrl)
+          return
+        }
+        const prev = map.get(url)
+        if (prev) URL.revokeObjectURL(prev)
+        map.set(url, blobUrl)
+      })
+    }
+    return () => {
+      cancelled = true
+      for (const blobUrl of map.values()) {
+        URL.revokeObjectURL(blobUrl)
+      }
+      map.clear()
+    }
+  }, [explainer])
+
+  const hasAudioClips = useMemo(
+    () => typeof Audio !== 'undefined' && explainer.segments.some((s) => Boolean(s.audioUrl)),
+    [explainer],
+  )
+
   const speechSupported = useMemo(() => {
     try {
       return typeof window !== 'undefined' && 'speechSynthesis' in window
@@ -124,23 +162,69 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
     }
   }, [])
 
+  const ttsAvailable = hasAudioClips || speechSupported
   const isAcrossSlope = (diagram.tracks[1].boardOrientation ?? 'tangent') === 'across_slope'
 
-  const clearSpeechState = useCallback(() => {
+  const getOrCreateAudio = useCallback((): HTMLAudioElement | null => {
+    if (typeof Audio === 'undefined') return null
+    if (!audioRef.current) {
+      const el = new Audio()
+      el.preload = 'auto'
+      audioRef.current = el
+    }
+    return audioRef.current
+  }, [])
+
+  const clearGuardTimer = useCallback(() => {
     if (speechGuardTimerRef.current) {
       window.clearTimeout(speechGuardTimerRef.current)
       speechGuardTimerRef.current = 0
     }
-    speechActiveRef.current = false
-    setWaitingSpeech(false)
-    cancelSpeech()
   }, [])
 
-  const speakSegment = useCallback(
-    (seg: ExplainerSegment) => {
-      if (!speechSupported) return
-      clearSpeechState()
+  const clearSpeechState = useCallback(() => {
+    speechTokenRef.current += 1
+    clearGuardTimer()
+    speechActiveRef.current = false
+    audioSegIdRef.current = null
+    setWaitingSpeech(false)
+    const audio = audioRef.current
+    if (audio) {
+      audio.onended = null
+      audio.onerror = null
+      audio.pause()
       try {
+        audio.currentTime = 0
+      } catch {
+        // ignore if metadata not loaded
+      }
+    }
+    cancelWebSpeech()
+  }, [clearGuardTimer])
+
+  const pauseSpeechInPlace = useCallback(() => {
+    clearGuardTimer()
+    speechActiveRef.current = false
+    setWaitingSpeech(false)
+    const audio = audioRef.current
+    if (audio && audioSegIdRef.current && !audio.paused) {
+      audio.pause()
+    }
+    cancelWebSpeech()
+  }, [clearGuardTimer])
+
+  const speakWithWebSpeech = useCallback(
+    (seg: ExplainerSegment, token: number) => {
+      if (!speechSupported) {
+        if (speechTokenRef.current === token) {
+          clearGuardTimer()
+          speechActiveRef.current = false
+          setWaitingSpeech(false)
+        }
+        return
+      }
+      try {
+        cancelWebSpeech()
         const utter = new SpeechSynthesisUtterance(seg.caption)
         utter.lang = 'zh-CN'
         utter.rate = slowRef.current ? 0.78 : 1.04
@@ -149,24 +233,149 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
         if (zh) utter.voice = zh
 
         const finish = () => {
-          if (speechGuardTimerRef.current) {
-            window.clearTimeout(speechGuardTimerRef.current)
-            speechGuardTimerRef.current = 0
-          }
+          if (speechTokenRef.current !== token) return
+          clearGuardTimer()
           speechActiveRef.current = false
           setWaitingSpeech(false)
         }
         utter.onend = finish
         utter.onerror = finish
         speechActiveRef.current = true
-        // Safety timeout in case a browser drops the onend event
-        speechGuardTimerRef.current = window.setTimeout(finish, 9500)
+        clearGuardTimer()
+        speechGuardTimerRef.current = window.setTimeout(finish, 18000)
         window.speechSynthesis.speak(utter)
       } catch {
-        clearSpeechState()
+        if (speechTokenRef.current === token) {
+          clearGuardTimer()
+          speechActiveRef.current = false
+          setWaitingSpeech(false)
+        }
       }
     },
-    [speechSupported, clearSpeechState],
+    [speechSupported, clearGuardTimer],
+  )
+
+  const speakSegment = useCallback(
+    (seg: ExplainerSegment) => {
+      if (!ttsAvailable) return
+      clearSpeechState()
+      const token = speechTokenRef.current
+      const rate = slowRef.current ? 0.75 : 1
+
+      if (hasAudioClips && seg.audioUrl) {
+        const audio = getOrCreateAudio()
+        if (audio) {
+          const audioUrl = seg.audioUrl
+          const cachedBlob = blobUrlsRef.current.get(audioUrl)
+          const src = cachedBlob ?? audioUrl
+          let retriedCache = Boolean(cachedBlob)
+
+          const finish = () => {
+            if (speechTokenRef.current !== token) return
+            clearGuardTimer()
+            speechActiveRef.current = false
+            setWaitingSpeech(false)
+          }
+
+          const handleFailure = (err?: unknown) => {
+            if (speechTokenRef.current !== token) return
+            const errName = err instanceof DOMException ? err.name : ''
+            if (errName === 'NotAllowedError') {
+              setAudioNotice('请再次点击「语音朗读」开始播放')
+              finish()
+              return
+            }
+            if (!retriedCache) {
+              retriedCache = true
+              void readCachedAudioBlobUrl(audioUrl).then((lateBlob) => {
+                if (speechTokenRef.current !== token) {
+                  if (lateBlob) URL.revokeObjectURL(lateBlob)
+                  return
+                }
+                if (lateBlob) {
+                  blobUrlsRef.current.set(audioUrl, lateBlob)
+                  audio.src = lateBlob
+                  audio.playbackRate = slowRef.current ? 0.75 : 1
+                  void audio.play().catch((playErr) => handleFailure(playErr))
+                  return
+                }
+                audioSegIdRef.current = null
+                if (speechSupported) {
+                  setAudioNotice('本课语音暂未缓存，已切回系统朗读')
+                  speakWithWebSpeech(seg, token)
+                } else {
+                  setAudioNotice('当前离线且未保存本课语音')
+                  finish()
+                }
+              })
+              return
+            }
+            audioSegIdRef.current = null
+            if (speechSupported) {
+              setAudioNotice('语音加载失败，已切回系统朗读')
+              speakWithWebSpeech(seg, token)
+            } else {
+              setAudioNotice('当前无法播放本课语音')
+              finish()
+            }
+          }
+
+          setAudioNotice(null)
+          audioSegIdRef.current = seg.id
+          speechActiveRef.current = true
+          audio.onended = finish
+          audio.onerror = () => handleFailure()
+          audio.src = src
+          audio.playbackRate = rate
+          const guardMs = Math.max(22000, Math.ceil(((seg.audioDurationSec ?? 10) / 0.75) * 1000) + 10000)
+          clearGuardTimer()
+          speechGuardTimerRef.current = window.setTimeout(finish, guardMs)
+          const playPromise = audio.play()
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch((err) => handleFailure(err))
+          }
+          return
+        }
+      }
+
+      speakWithWebSpeech(seg, token)
+    },
+    [ttsAvailable, clearSpeechState, hasAudioClips, getOrCreateAudio, clearGuardTimer, speechSupported, speakWithWebSpeech],
+  )
+
+  const resumeOrSpeakSegment = useCallback(
+    (seg: ExplainerSegment) => {
+      const audio = audioRef.current
+      if (hasAudioClips && seg.audioUrl && audio && audioSegIdRef.current === seg.id && !audio.ended) {
+        if (!audio.paused) {
+          speechActiveRef.current = true
+          return
+        }
+        if (audio.currentTime > 0) {
+          const token = speechTokenRef.current
+          audio.playbackRate = slowRef.current ? 0.75 : 1
+          speechActiveRef.current = true
+          const remaining = Number.isFinite(audio.duration)
+            ? Math.max(2, audio.duration - audio.currentTime)
+            : (seg.audioDurationSec ?? 10)
+          clearGuardTimer()
+          speechGuardTimerRef.current = window.setTimeout(() => {
+            if (speechTokenRef.current !== token) return
+            speechActiveRef.current = false
+            setWaitingSpeech(false)
+          }, Math.max(18000, Math.ceil((remaining / 0.75) * 1000) + 10000))
+          const p = audio.play()
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (speechTokenRef.current === token) speakSegment(seg)
+            })
+          }
+          return
+        }
+      }
+      speakSegment(seg)
+    },
+    [hasAudioClips, clearGuardTimer, speakSegment],
   )
 
   const computeTrackT = useCallback(
@@ -238,8 +447,8 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
     stopLoop()
     playingRef.current = false
     setPlaying(false)
-    clearSpeechState()
-  }, [stopLoop, clearSpeechState])
+    pauseSpeechInPlace()
+  }, [stopLoop, pauseSpeechInPlace])
 
   const startPlayback = useCallback(
     (fromTime?: number, keepSnap = false) => {
@@ -247,11 +456,13 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
       if (typeof fromTime === 'number') {
         timeRef.current = Math.min(explainer.durationSec, Math.max(0, fromTime))
         lastSpokenSegRef.current = null
+        audioSegIdRef.current = null
         setCurrentTime(timeRef.current)
         paintAtTime(timeRef.current)
       } else if (timeRef.current >= explainer.durationSec - 0.05) {
         timeRef.current = 0
         lastSpokenSegRef.current = null
+        audioSegIdRef.current = null
         setCurrentTime(0)
         paintAtTime(0)
       }
@@ -271,7 +482,16 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
         const rate = slowRef.current ? 0.75 : 1
         const curSegIdx = findSegmentIndex(explainer.segments, timeRef.current)
         const curSeg = explainer.segments[curSegIdx]
-        let next = timeRef.current + dt * rate
+
+        // When pre-synthesized audio is active, pace the segment's motion smoothly across the full clip duration.
+        let segScale = 1
+        if (ttsRef.current && speechActiveRef.current && curSeg?.audioDurationSec) {
+          const span = Math.max(0.001, curSeg.endSec - curSeg.startSec)
+          if (curSeg.audioDurationSec > span) {
+            segScale = span / curSeg.audioDurationSec
+          }
+        }
+        let next = timeRef.current + dt * rate * segScale
 
         // While TTS is speaking, hold gently at the end of the current segment so narration is never cut off.
         if (ttsRef.current && speechActiveRef.current && curSeg && next >= curSeg.endSec) {
@@ -285,6 +505,7 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
           if (loopRef.current) {
             next = 0
             lastSpokenSegRef.current = null
+            audioSegIdRef.current = null
           } else {
             timeRef.current = explainer.durationSec
             setCurrentTime(explainer.durationSec)
@@ -329,13 +550,13 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
         const seg = explainer.segments[findSegmentIndex(explainer.segments, timeRef.current)]
         if (seg) {
           lastSpokenSegRef.current = seg.id
-          speakSegment(seg)
+          resumeOrSpeakSegment(seg)
         }
       }
 
       rafRef.current = requestAnimationFrame(tick)
     },
-    [explainer, paintAtTime, stopLoop, speakSegment],
+    [explainer, paintAtTime, stopLoop, speakSegment, resumeOrSpeakSegment],
   )
 
   useLayoutEffect(() => {
@@ -363,13 +584,20 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
         cancelAnimationFrame(rafRef.current)
         rafRef.current = 0
       }
-      if (speechGuardTimerRef.current) {
-        window.clearTimeout(speechGuardTimerRef.current)
-        speechGuardTimerRef.current = 0
-      }
+      speechTokenRef.current += 1
+      clearGuardTimer()
       speechActiveRef.current = false
+      audioSegIdRef.current = null
       playingRef.current = false
-      cancelSpeech()
+      const audio = audioRef.current
+      if (audio) {
+        audio.onended = null
+        audio.onerror = null
+        audio.pause()
+        audio.removeAttribute('src')
+        audio.load()
+      }
+      cancelWebSpeech()
     }
     if (!reducedMotion) {
       const id = window.setTimeout(() => startPlayback(0), 60)
@@ -379,7 +607,7 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
       }
     }
     return cleanup
-  }, [reducedMotion, startPlayback])
+  }, [reducedMotion, startPlayback, clearGuardTimer])
 
   const jumpTo = useCallback(
     (sec: number, autoplayAfter = false, snapToTarget = false) => {
@@ -444,6 +672,11 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
         <span className="badge badge-ok">点开即播 · 100% 离线</span>
         <span className="badge badge-neutral mono">{explainer.durationLabel}</span>
         {waitingSpeech && <span className="badge badge-info">等待本句朗读完成…</span>}
+        {audioNotice && (
+          <span className="badge badge-warn" id="explainer-audio-notice">
+            {audioNotice}
+          </span>
+        )}
         <small>{explainer.disclaimer}</small>
       </div>
 
@@ -651,7 +884,14 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
             id="explainer-slow-btn"
             className={`tool-btn${slow ? ' is-on' : ''}`}
             aria-pressed={slow}
-            onClick={() => setSlow((s) => !s)}
+            onClick={() => {
+              const next = !slow
+              slowRef.current = next
+              setSlow(next)
+              if (audioRef.current) {
+                audioRef.current.playbackRate = next ? 0.75 : 1
+              }
+            }}
           >
             0.75 倍速
           </button>
@@ -668,7 +908,7 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
           >
             循环
           </button>
-          {speechSupported && (
+          {ttsAvailable && (
             <button
               type="button"
               id="explainer-tts-btn"
@@ -683,6 +923,8 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
                   lastSpokenSegRef.current = activeSeg.id
                   speakSegment(activeSeg)
                 } else {
+                  lastSpokenSegRef.current = null
+                  setAudioNotice(null)
                   clearSpeechState()
                 }
               }}
@@ -724,7 +966,10 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
         <div className="callout-warn">{explainer.cueDistinctionNote}</div>
       )}
 
-      <p style={{ fontSize: 12, color: 'var(--quiet)' }}>{explainer.sourceCredit}</p>
+      <p style={{ fontSize: 12, color: 'var(--quiet)' }}>
+        {explainer.sourceCredit}
+        {explainer.voiceCredit ? ` ${explainer.voiceCredit}` : ''}
+      </p>
     </>
   )
 }
@@ -741,7 +986,7 @@ export function ExplainerModal({
       open={open && Boolean(explainer && diagram)}
       title={explainer?.title ?? ''}
       onClose={() => {
-        cancelSpeech()
+        cancelWebSpeech()
         onClose()
       }}
       wide

@@ -12,7 +12,7 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
     const published = new Set<string>(PUBLISHED_LESSON_IDS)
 
     for (const lesson of ALL_LESSONS) {
-      expect(lesson.version).toBe('0.2.0')
+      expect(lesson.version).toBe('0.3.0')
       expect(lesson.diagram.tracks).toHaveLength(2)
       expect(lesson.diagram.phases).toHaveLength(3)
       expect(lesson.explainer.durationSec).toBeGreaterThanOrEqual(10)
@@ -57,7 +57,7 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
     expect(LESSON_MAP.C5.explainer.segments.map((s) => s.edge)).toEqual(['toe', 'flat', 'heel', 'heel'])
   })
 
-  it('keeps public/lessons JSON packs generated and free of .mp4/.pdf', () => {
+  it('keeps public/lessons JSON packs and 24 synthesized MP3 clips present and free of .mp4/.pdf', () => {
     const publicDir = path.resolve(import.meta.dirname, '..', 'public')
     const walk = (dir: string): string[] =>
       fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -66,9 +66,23 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
       })
     const files = walk(publicDir)
     expect(files.some((f) => /\.(mp4|pdf|mov)$/i.test(f))).toBe(false)
+    let mp3Count = 0
     for (const id of PUBLISHED_LESSON_IDS) {
       const p = path.join(publicDir, 'lessons', `${id}.json`)
       expect(fs.existsSync(p)).toBe(true)
+      const built = JSON.parse(fs.readFileSync(p, 'utf-8')) as {
+        explainer: { voiceCredit?: string; segments: Array<{ audioUrl?: string; audioDurationSec?: number }> }
+      }
+      expect(built.explainer.voiceCredit).toContain('Adrian')
+      for (const seg of built.explainer.segments) {
+        expect(seg.audioUrl).toMatch(/^\.\/audio\/[A-Z]\d\/.+\.mp3$/)
+        expect(seg.audioDurationSec).toBeGreaterThan(2)
+        const mp3Path = path.join(publicDir, seg.audioUrl!.replace(/^\.\//, ''))
+        expect(fs.existsSync(mp3Path)).toBe(true)
+        expect(fs.statSync(mp3Path).size).toBeGreaterThan(1024)
+        mp3Count += 1
+      }
     }
+    expect(mp3Count).toBe(24)
   })
 })

@@ -77,7 +77,7 @@ function emitShellManifest(): Plugin {
         .slice(0, 12)
 
       const payload = {
-        version: '0.2.0',
+        version: '0.3.0',
         buildId,
         generatedAt: new Date().toISOString(),
         isDev: false,

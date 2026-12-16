@@ -101,6 +101,12 @@ export interface ExplainerSegment {
   badge?: string
   /** Optional key hint highlighted beside the edge gauge. */
   edgeNote: string
+  /** Optional pre-synthesized offline MP3 narration URL (relative to app root). */
+  audioUrl?: string
+  /** Byte size of the pre-synthesized MP3 narration clip. */
+  audioBytes?: number
+  /** Measured duration of the pre-synthesized MP3 narration clip in seconds. */
+  audioDurationSec?: number
 }
 
 export interface ExplainerSpec {
@@ -113,6 +119,8 @@ export interface ExplainerSpec {
   summary: string
   cueDistinctionNote?: string
   sourceCredit: string
+  /** Optional credit identifying the pre-synthesized narration provider/model/voice. */
+  voiceCredit?: string
   segments: ExplainerSegment[]
 }
 
@@ -218,6 +226,8 @@ export interface LessonCatalogItem {
   prerequisiteItems: string[]
   commonQuestions: string[]
   bytes: number
+  audioBytes?: number
+  audioCount?: number
   sha256: string
   withdrawn: boolean
   withdrawnReason?: string

@@ -3,13 +3,13 @@ import type { LessonCatalog } from '../types/domain.ts'
 
 export const BUNDLED_CATALOG: LessonCatalog = {
   "schemaVersion": 2,
-  "appVersion": "0.2.0",
+  "appVersion": "0.3.0",
   "generatedAt": "2026-12-16T00:00:00.000Z",
   "trialNote": "当前为六课试用版（B4、C5、D1–D4）。阶段与检查点为产品编排，不能用作 CASI 考级标准。",
   "lessons": [
     {
       "id": "B4",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "ruleVersion": "B4-r1.0",
       "stage": "B",
       "stageLabel": "方向与停止",
@@ -34,14 +34,16 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "后刃推坡停不稳",
         "前刃推坡停不稳"
       ],
-      "bytes": 17459,
-      "sha256": "8b4cc8b43d5cd14f1d96709783e7ff7493d3d92b1bf3b23b8923f21f4c7a4142",
+      "bytes": 228675,
+      "audioBytes": 210649,
+      "audioCount": 4,
+      "sha256": "612868aaf3bd1b3e70484497b3a36010a90f6da51a774aa59756591cdb5c6bbc",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
     {
       "id": "C5",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "ruleVersion": "C5-r1.0",
       "stage": "C",
       "stageLabel": "从一个弯到连续转弯",
@@ -66,14 +68,16 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "S弯连不起来",
         "不敢换刃"
       ],
-      "bytes": 17427,
-      "sha256": "fdceae9b74dbd418f6d4228b77e47111cc3eb0f72f7c7b6c6ecb752d20dd6934",
+      "bytes": 246198,
+      "audioBytes": 228204,
+      "audioCount": 4,
+      "sha256": "69102e3c74dd7a329b0cc7c5af238114c909dd8532416d7916c3c12399a7e4e4",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
     {
       "id": "D1",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "ruleVersion": "D1-r1.0",
       "stage": "D",
       "stageLabel": "稳定连续转弯",
@@ -96,14 +100,16 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "看懂一个弯",
         "过滚落线是什么意思"
       ],
-      "bytes": 15289,
-      "sha256": "8a15963b16451044d9d2af2ca60d73c04d07e09b2f76ba55f79506ffff62d91d",
+      "bytes": 229849,
+      "audioBytes": 213993,
+      "audioCount": 4,
+      "sha256": "8d5fdcf1cb3c4f683b85dacd9bae02f50d06fc4103247668d6b5452c97ef8eb2",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
     {
       "id": "D2",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "ruleVersion": "D2-r1.0",
       "stage": "D",
       "stageLabel": "稳定连续转弯",
@@ -129,14 +135,16 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "S弯越来越快",
         "出弯加速"
       ],
-      "bytes": 18363,
-      "sha256": "5cb9710bae5033ea5c439781315a81156e94565d02805f51e55180f3f672c55c",
+      "bytes": 262389,
+      "audioBytes": 243459,
+      "audioCount": 4,
+      "sha256": "41c7a4a35255f85525437f6e68836be97dd942196148ade0237ae04ee63bfcaa",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
     {
       "id": "D3",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "ruleVersion": "D3-r1.0",
       "stage": "D",
       "stageLabel": "稳定连续转弯",
@@ -162,14 +170,16 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "只怕一侧弯",
         "有一边总是滑不好"
       ],
-      "bytes": 16726,
-      "sha256": "11e9a9ae4c8a59f413dbe98610892d93ec2c7fd5b900d19df4218782305f78f7",
+      "bytes": 251766,
+      "audioBytes": 234473,
+      "audioCount": 4,
+      "sha256": "42ee62e2139c2fc5053f15b24ab21aa45022629008166b3f8e6328829da4b8f8",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
     {
       "id": "D4",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "ruleVersion": "D4-r1.0",
       "stage": "D",
       "stageLabel": "稳定连续转弯",
@@ -193,8 +203,10 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "左右用时不一样",
         "数数练对称"
       ],
-      "bytes": 16820,
-      "sha256": "50ba7f5128aa89485fc75b680beef9411aa6e1de1d278fa6f62008c15c713b07",
+      "bytes": 249142,
+      "audioBytes": 231756,
+      "audioCount": 4,
+      "sha256": "3fdc340b68198a88ada854c6f2a66e7940d1634c8df285f2e0c9c5310f015c1d",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     }
