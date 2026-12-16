@@ -423,7 +423,7 @@ export function ExplainerModal({
                   <circle cx="2" cy="-3" r="4.9" fill="#102b43" />
                 </g>
               </defs>
-              <rect width="720" height="410" fill={`url(#${snowGradId})`} />
+              <rect width="720" height="410" fill={`url(#${snowGradId})`} opacity="0" />
               <line x1="360" y1="42" x2="360" y2="386" stroke="#8fb1d1" strokeWidth="1.2" strokeDasharray="4 6" opacity="0.55" />
 
               {/* Faint ghost tracks */}
@@ -474,7 +474,7 @@ export function ExplainerModal({
               <div className="hud-label">板刃状态（参考线）</div>
               <svg viewBox="0 0 180 68" className="hud-svg" aria-hidden="true">
                 <line x1="14" y1="54" x2="166" y2="54" stroke="#5b7a96" strokeWidth="2" strokeDasharray="4 4" />
-                <g transform={`translate(90 42) rotate(${edgeTilt.toFixed(1)})`}>
+                <g transform={`translate(90 42) rotate(${(-edgeTilt).toFixed(1)})`}>
                   <rect x="-48" y="-6" width="96" height="12" rx="6" fill="#e6f1fb" stroke="#1754df" strokeWidth="2.5" />
                   <circle cx="-40" cy="0" r="4" fill={activeSeg.edge === 'heel' ? '#fc672b' : '#7b99b5'} />
                   <circle cx="40" cy="0" r="4" fill={activeSeg.edge === 'toe' ? '#fc672b' : '#7b99b5'} />
