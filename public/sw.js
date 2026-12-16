@@ -1,0 +1,119 @@
+// 下一趟 · Offline-First Service Worker
+// Caches are intentionally separated from practice logs (which stay in localStorage).
+// Dynamic lesson JSON packs, catalog.json, and shell-manifest.json are managed directly by
+// src/engine/offline.ts (with explicit save + read-back verification and cache fallback) so
+// unsaved lessons are never silently cached and online fetches bypass SW re-proxying.
+
+const SHELL_CACHE = 'xiayitang-shell-v2'
+const LESSON_CACHE = 'xiayitang-lessons-v1'
+const KNOWN_CACHES = new Set([SHELL_CACHE, LESSON_CACHE])
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        const res = await fetch('./shell-manifest.json', { cache: 'no-store' })
+        if (res.ok) {
+          const manifest = await res.json()
+          const cache = await caches.open(SHELL_CACHE)
+          const urls = Array.isArray(manifest.assets) ? manifest.assets.map((a) => a.url) : []
+          await Promise.allSettled(
+            urls.map(async (u) => {
+              const assetRes = await fetch(u, { cache: 'no-cache' })
+              if (assetRes.ok) await cache.put(new URL(u, self.registration.scope).href, assetRes)
+            }),
+          )
+        }
+      } catch {
+        // Offline during install: user can trigger explicit save once online.
+      }
+      await self.skipWaiting()
+    })(),
+  )
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys()
+      await Promise.all(keys.filter((k) => !KNOWN_CACHES.has(k)).map((k) => caches.delete(k)))
+      await self.clients.claim()
+    })(),
+  )
+})
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event
+  if (request.method !== 'GET') return
+
+  const url = new URL(request.url)
+  if (url.origin !== self.location.origin) return
+
+  // Let the application's offline manager handle JSON manifests, catalog, and lesson packs directly.
+  if (
+    url.pathname.endsWith('/shell-manifest.json') ||
+    url.pathname.endsWith('/lessons/catalog.json') ||
+    /\/lessons\/[A-Z]\d\.json$/.test(url.pathname)
+  ) {
+    return
+  }
+
+  // Navigation requests (SPA): cache-first for fast <3s cold offline boot, refreshed in background when online.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        const shellCache = await caches.open(SHELL_CACHE)
+        const indexUrl = new URL('./index.html', self.registration.scope).href
+        const rootUrl = new URL('./', self.registration.scope).href
+        const cached = (await shellCache.match(indexUrl)) || (await shellCache.match(rootUrl))
+        if (cached) {
+          fetch(indexUrl, { cache: 'no-cache' })
+            .then((fresh) => {
+              if (fresh.ok) {
+                shellCache.put(rootUrl, fresh.clone())
+                shellCache.put(indexUrl, fresh.clone())
+              }
+            })
+            .catch(() => {})
+          return cached
+        }
+        try {
+          const fresh = await fetch(request)
+          if (fresh.ok) {
+            shellCache.put(rootUrl, fresh.clone())
+            shellCache.put(indexUrl, fresh.clone())
+          }
+          return fresh
+        } catch {
+          return new Response(
+            '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下一趟 · 当前离线</title><body style="font-family:sans-serif;padding:24px;color:#102b43;background:#f7fafc"><h1>当前没有网络</h1><p>应用页面尚未离线保存。请联网后打开并点击“保存到雪场卡”。</p></body></html>',
+            { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+          )
+        }
+      })(),
+    )
+    return
+  }
+
+  // Static app shell assets (hashed JS/CSS/icons/manifest): cache-first from SHELL_CACHE.
+  if (
+    url.pathname.includes('/assets/') ||
+    url.pathname.includes('/icons/') ||
+    url.pathname.endsWith('/manifest.webmanifest')
+  ) {
+    event.respondWith(
+      (async () => {
+        const shellCache = await caches.open(SHELL_CACHE)
+        const cached = await shellCache.match(url.href)
+        if (cached) return cached
+        try {
+          const res = await fetch(request)
+          if (res.ok) await shellCache.put(url.href, res.clone())
+          return res
+        } catch {
+          return new Response('', { status: 503 })
+        }
+      })(),
+    )
+  }
+})

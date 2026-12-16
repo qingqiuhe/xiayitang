@@ -1,0 +1,98 @@
+import fs from 'node:fs'
+import path from 'node:path'
+
+const root = path.resolve(import.meta.dirname, '..')
+const distDir = path.join(root, 'dist')
+
+if (!fs.existsSync(distDir)) {
+  console.error('dist/ does not exist. Run npm run build first.')
+  process.exit(1)
+}
+
+const FORBIDDEN_EXTENSIONS = new Set(['.mp4', '.mov', '.mkv', '.avi', '.webm', '.pdf'])
+const FORBIDDEN_TEXT_PATTERNS = [
+  { name: 'embedded JPEG data URI', re: /data:image\/jpeg;base64,/i },
+  { name: 'macOS iCloud path', re: /Library\/Mobile Documents|com~apple~CloudDocs/i },
+  { name: 'macOS Downloads relative path', re: /\.\.\/\.\.\/\.\.\/|\/Users\/[^/\s]+\/Downloads/i },
+  { name: 'local file URI', re: /file:\/\/\//i },
+]
+
+const errors = []
+const files = []
+
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) walk(full)
+    else files.push(full)
+  }
+}
+
+walk(distDir)
+
+for (const file of files) {
+  const rel = path.relative(distDir, file)
+  const ext = path.extname(file).toLowerCase()
+  if (FORBIDDEN_EXTENSIONS.has(ext)) {
+    errors.push(`Forbidden media/document file inside dist/: ${rel}`)
+    continue
+  }
+  if (['.js', '.css', '.html', '.json', '.webmanifest', '.svg'].includes(ext)) {
+    const text = fs.readFileSync(file, 'utf-8')
+    for (const pat of FORBIDDEN_TEXT_PATTERNS) {
+      if (pat.re.test(text)) {
+        errors.push(`Forbidden pattern (${pat.name}) in dist/${rel}`)
+      }
+    }
+  }
+}
+
+const required = [
+  'index.html',
+  'manifest.webmanifest',
+  'sw.js',
+  'shell-manifest.json',
+  'icons/icon.svg',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'lessons/catalog.json',
+  'lessons/B4.json',
+  'lessons/C5.json',
+  'lessons/D1.json',
+  'lessons/D2.json',
+  'lessons/D3.json',
+  'lessons/D4.json',
+]
+
+for (const rel of required) {
+  if (!fs.existsSync(path.join(distDir, rel))) {
+    errors.push(`Missing required PWA asset in dist/: ${rel}`)
+  }
+}
+
+// Verify shell-manifest.json does NOT silently precache individual lesson packs
+const shellManifestPath = path.join(distDir, 'shell-manifest.json')
+if (fs.existsSync(shellManifestPath)) {
+  const sm = JSON.parse(fs.readFileSync(shellManifestPath, 'utf-8'))
+  const urls = (sm.assets || []).map((a) => a.url)
+  for (const u of urls) {
+    if (/lessons\/[A-Z]\d\.json$/.test(u)) {
+      errors.push(`shell-manifest.json must not precache individual lesson pack: ${u}`)
+    }
+  }
+  if (!urls.some((u) => /\.js$/.test(u))) {
+    errors.push('shell-manifest.json missing main JS bundle')
+  }
+  if (!urls.some((u) => /\.css$/.test(u))) {
+    errors.push('shell-manifest.json missing main CSS bundle')
+  }
+}
+
+if (errors.length > 0) {
+  console.error('Bundle audit FAILED:')
+  for (const e of errors) console.error('  -', e)
+  process.exit(1)
+}
+
+console.log(`Bundle audit PASSED (${files.length} files checked, zero personal/copyrighted media leaked).`)

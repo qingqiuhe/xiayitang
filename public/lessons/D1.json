@@ -1,0 +1,291 @@
+{
+  "id": "D1",
+  "version": "0.1.0",
+  "ruleVersion": "D1-r1.0",
+  "stage": "D",
+  "stageLabel": "稳定连续转弯",
+  "shortTitle": "看懂一个 S 弯",
+  "title": "滑完一个 S 弯，哪一段在发生什么？",
+  "summary": "把连续转弯拆成入弯、行进、出弯三个阶段，滑完后能准确说出自己是在哪一段出的问题。",
+  "practiceMode": "standard",
+  "prerequisites": "能在熟悉的缓坡上连续向两侧转弯，并在需要时安全停住。",
+  "prerequisiteItems": [
+    "能在熟悉缓坡上连续衔接前刃与后刃转弯（C5）",
+    "在滑行过程中能随时控制速度并安全停住（B4）"
+  ],
+  "prereqShortHint": "适合已在缓坡能连续向两侧转弯、随时停住的人。",
+  "fallbackLessonId": "C5",
+  "fallbackHint": "如连两个弯还不够稳，先回看“连接两个弯”；如无法停住，请先停下并请教练协助。",
+  "commonQuestions": [
+    "什么是S弯三阶段",
+    "分不清入弯和出弯",
+    "什么时候该换刃",
+    "滑完不知道自己错在哪",
+    "转弯拆解",
+    "看懂一个弯",
+    "过滚落线是什么意思"
+  ],
+  "diagram": {
+    "seed": 409,
+    "ariaLabel": "两条 S 弯俯视路线示意。左侧虚线为带明显弯间横滑缓冲的连续弯；右侧实线标出了单个弯的 1 入弯、2 行进、3 出弯三个阶段。",
+    "caption": "路线示意 · 标注转弯三阶段（Initiation / Execution / Completion）",
+    "limitation": "连续转弯时，上一弯的出弯段会自然衔接下一弯的准备，各阶段之间没有硬性分界线。",
+    "durationMs": 6800,
+    "defaultPhase": 0,
+    "cycles": 2,
+    "tracks": [
+      {
+        "id": "buffered",
+        "label": "带弯间横滑",
+        "variant": "compare",
+        "path": "M158 72 C242 86 254 164 176 200 L142 214 C104 246 118 332 212 376",
+        "arrowAt": [
+          0.16,
+          0.42,
+          0.78
+        ]
+      },
+      {
+        "id": "phased",
+        "label": "三阶段连续 S 弯",
+        "variant": "reference",
+        "path": "M486 68 C628 90 628 198 486 222 S344 352 486 380",
+        "arrowAt": [
+          0.15,
+          0.38,
+          0.65,
+          0.87
+        ],
+        "markers": [
+          {
+            "t": 0.08,
+            "label": "1"
+          },
+          {
+            "t": 0.25,
+            "label": "2"
+          },
+          {
+            "t": 0.46,
+            "label": "3"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "入弯",
+        "t": 0.08,
+        "cycleEnd": 0.17,
+        "heading": "放松原刃，准备转向",
+        "cue": "对应英文 Initiation。雪板逐渐放平、减小原来的立刃角，让板子更容易改向；重心跨过雪板，朝向新弯内侧移动。",
+        "textAlt": "右侧实线标记“1”处，雪板刚准备离开上一侧横滑，开始朝滚落线方向转动。"
+      },
+      {
+        "index": 1,
+        "label": "行进",
+        "t": 0.25,
+        "cycleEnd": 0.34,
+        "heading": "建立新刃支撑",
+        "cue": "对应英文 Execution。板头经过滚落线附近后，重心继续位于弯内，新刃吃雪建立支撑平台，并开始配合目标调节速度。",
+        "textAlt": "右侧实线标记“2”处，雪板正处于弧线最靠外侧、板头朝向坡下或刚过坡下的位置。"
+      },
+      {
+        "index": 2,
+        "label": "出弯",
+        "t": 0.46,
+        "cycleEnd": 0.5,
+        "heading": "收弧并衔接下一弯",
+        "cue": "对应英文 Completion。通过下肢配合决定这个弯有多圆、在哪里结束。连续转弯时，这一段也同时在为下一个弯做准备。",
+        "textAlt": "右侧实线标记“3”处，雪板已转回偏向坡侧，完成本弯弧线并准备进入下一个弯的入弯段。"
+      }
+    ]
+  },
+  "video": {
+    "status": "unverified_pending",
+    "title": "暂未绑定经核对的视频片段",
+    "lessonLabel": "视频片段 · 待教研核对",
+    "summary": "为避免引用错段，本课暂未绑定视频时间戳。若想看室内对 S 弯换刃与滑行的拆解，可在“弯形与控速（D2）”中查看已核对的 10 秒片段。",
+    "scope": "无绑定片段 · 不自动定位"
+  },
+  "references": [
+    {
+      "book": "RG",
+      "title": "一个弯的三个阶段",
+      "pageLabel": "56",
+      "pageNumber": 56,
+      "chapter": "Chapter 4 · Applying the Skills Concept",
+      "englishTerm": "PHASES OF THE TURN",
+      "summary": "手册将转弯拆为入弯（Initiation）、执行/行进（Execution）、完成/出弯（Completion）三阶段。手册特别说明：孤立单弯时容易看到第四段“准备”，连续转弯时上一弯的完成段往往自然过渡为下一弯的准备。",
+      "application": "复盘时先定位“问题出在 1、2 还是 3”，不要把一整趟都笼统归结为“没转好”。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=56"
+    },
+    {
+      "book": "RG",
+      "title": "从初学者转弯到新手转弯",
+      "pageLabel": "60",
+      "pageNumber": 60,
+      "chapter": "Chapter 4 · Turn Types",
+      "englishTerm": "BEGINNER & NOVICE TURNS",
+      "summary": "对比两类连续弯：初学者转弯（Beginner Turns）重在平衡与基本旋转，类似连起来的推坡；新手转弯（Novice Turns）在过滚落线后加入屈曲（flexion）以增强稳定性并通过立刃控制速度。坡度越陡或越窄，弯形越容易变紧。",
+      "application": "先在宽缓雪道上把三个阶段看清楚，再去尝试更复杂的地形。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=60"
+    },
+    {
+      "book": "L1",
+      "title": "流畅滑行阶段的过渡练法",
+      "pageLabel": "22",
+      "pageNumber": 22,
+      "chapter": "QuickRide V · FLOW（流畅滑行）",
+      "englishTerm": "ADD TRAVERSE BETWEEN TURNS",
+      "summary": "在流畅滑行阶段，指南建议在转弯之间加入横贯雪道滑行（Add Traverse Between Turns），并逐步尝试过滚落线后屈曲与 4S 控速。",
+      "application": "如果觉得三个阶段糊在一起，在两个弯之间多留一点横滑会更容易分辨。"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "这一趟只记一件事",
+    "mantra": "滑完先说清：哪一段最模糊？",
+    "conditions": "熟悉、开阔、人少的缓坡。能连续向两侧转弯，也能随时停住。",
+    "focus": "按平时舒服的速度连滑三四个弯，心里轻声给每一段贴标签：“入弯—顺坡—出弯”。不急着改动作，先看清节奏。",
+    "howTo": "先选一段视野好的熟悉缓坡。连滑三四个弯即可停稳，试着说出自己最容易分不清的是入弯、过滚落线，还是出弯。",
+    "checkQuestion": "停稳后，你能分清刚才每个弯的入弯、顺坡和出弯三段吗？",
+    "pauseCondition": "速度超出控制、视线差或空间不足时停止本项练习。没有把握停住时寻求现场指导。"
+  },
+  "reviewPrompt": "滑完三四个弯后，三个阶段分得清吗？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "找现场教练确认两侧都能控制速度并安全停住，再回来观察转弯阶段。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地、停板与课程前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "blur_init",
+      "label": "分不清什么时候开始入弯",
+      "kind": "issue",
+      "single": {
+        "headline": "下一趟只盯“从旧刃放平”那一刻",
+        "detail": "先不管后面两段。在两个弯之间留一点横滑，只留意雪板什么时候开始不再吃旧刃、变平。",
+        "reason": "缩小到单一节点更容易在滑行中辨认。",
+        "condition": "留在熟悉缓坡，保持可控速度。",
+        "targetLessonId": "D1",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "只盯“旧刃开始变平”那一刻。",
+        "nextCardHowTo": "在两个弯之间多留一小段横滑。只感受雪板何时从旧刃放平进入新弯，连滑三个弯就停下。",
+        "nextCardCheck": "这一次能察觉到旧刃放平的瞬间吗？",
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "连续两次分不清入弯，可回看“连接两个弯”",
+        "detail": "同一天连续两次难以辨认入弯，建议回到 C5 只做两个弯并留出弯间横滑，把换刃三步放慢看清。",
+        "reason": "同一天同一课连续两次记录分不清入弯时机。",
+        "condition": "可选择留在 D1 或退回 C5。",
+        "targetLessonId": "C5",
+        "targetMode": "optional_switch",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "blur_exit",
+      "label": "过了滚落线就不知道弯什么时候结束",
+      "kind": "issue",
+      "single": {
+        "headline": "可以先去“弯形与控速”专门看弯尾",
+        "detail": "出弯段正决定了板头最终朝向和速度。你可以留在 D1 继续观察，也可以直接进入 D2 对比两条出弯路线。",
+        "reason": "问题集中在出弯段，与 D2 的观察重点直接对应。",
+        "condition": "需已能在缓坡连续换刃并随时停住。",
+        "targetLessonId": "D2",
+        "targetMode": "optional_switch",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "too_fast",
+      "label": "还没看清阶段就已经越滑越快",
+      "kind": "issue",
+      "single": {
+        "headline": "先换到更缓的坡，或看“弯形与控速”",
+        "detail": "速度偏快时很难同时观察三段。先在更缓的坡把速度稳住，也可以直接查看 D2 观察出弯方向。",
+        "reason": "控速优先于细分阶段观察。",
+        "condition": "回到能轻松停住的熟悉缓坡。",
+        "targetLessonId": "D2",
+        "targetMode": "optional_switch",
+        "coachSuggested": false,
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "连续两次越滑越快，建议暂停并请教练观察",
+        "detail": "同一天连续两次在观察阶段时速度加快，建议先停止试练，请现场教练确认控速方式。",
+        "reason": "同一天同一课连续两次出现速度失稳。",
+        "condition": "请在教练观察下回到更缓的坡。",
+        "targetLessonId": "D1",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "stable",
+      "label": "能分清入弯、顺坡和出弯三段",
+      "kind": "stable",
+      "single": {
+        "headline": "再试一趟，看能否重复",
+        "detail": "在同一段缓坡再滑三四个弯，确认左右两侧都能清楚说清三段。",
+        "reason": "单次顺利后需再试一趟确认可重复。",
+        "condition": "留在同一缓坡；若换了场地请重新计数。",
+        "targetLessonId": "D1",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "可以进入“弯形与控速”观察出弯方向",
+        "detail": "同一天连续两次能清楚分出三段。下一步可以进入 D2，看看出弯时板头朝向和速度的关系。",
+        "reason": "同一天连续两次记录能分清三段（试用期提示门槛，不代表已掌握）。",
+        "condition": "需仍保持在熟悉缓坡并能随时停住。",
+        "targetLessonId": "D2",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "滑的时候来不及默念三段",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次只数三个弯，先重看路线图",
+        "detail": "在雪道边停稳后重新看一遍“1 入弯 / 2 行进 / 3 出弯”，上雪后只滑三个弯就停下来回忆。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续稳定次数。",
+        "condition": "留在 D1，选择更缓、更短的段落。",
+        "targetLessonId": "D1",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-16",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、雪场卡、安全提示与复盘规则"
+  }
+}
