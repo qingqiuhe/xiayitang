@@ -56,7 +56,8 @@ export function SnowCardPage({
   onRetryLoad,
 }: SnowCardPageProps) {
   const [useBasePrompt, setUseBasePrompt] = useState(false)
-  const today = formatLocalDate(Date.now())
+  const [nowTs] = useState(() => Date.now())
+  const today = formatLocalDate(nowTs)
   const isTerrainConfirmedToday = confirmedTerrainDate === today
   const withdrawn = Boolean(catalogItem.withdrawn || offlineStatus.withdrawn || lesson?.publish.withdrawn)
   const needsStopCaution = onboarding.canStop === 'no' || onboarding.canStop === 'unsure'
@@ -197,7 +198,7 @@ export function SnowCardPage({
         checkQuestion: lesson.snowCard.checkQuestion,
         fromLog: null,
       }
-    : getActiveCardOverride(lesson, latestLog, terrainChangedPending)
+    : getActiveCardOverride(lesson, latestLog, terrainChangedPending, nowTs)
 
   const saved = offlineStatus.verified
 
@@ -272,6 +273,19 @@ export function SnowCardPage({
               <div className="callout-warn" style={{ fontSize: 15 }}>
                 <strong>安全提醒：</strong>
                 你此前选择“还不能”或“不确定”能否安全停住。请先在现场教练确认能随时停住后再进行本项练习，当前建议仅作预习参考。
+                {lesson.id !== 'B4' && (
+                  <div style={{ marginTop: 6 }}>
+                    <button
+                      type="button"
+                      id="snow-caution-b4-link"
+                      className="link-btn"
+                      style={{ minHeight: 36, fontSize: 14 }}
+                      onClick={() => onOpenLesson('B4')}
+                    >
+                      先看《钟摆与定点停板》预习 →
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 

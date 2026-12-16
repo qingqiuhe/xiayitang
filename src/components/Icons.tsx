@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 export function BrandLogo() {
   return (
     <svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true">
@@ -169,18 +171,19 @@ export function Icon({ name, className = 'ico' }: { name: IconName; className?: 
 }
 
 /**
- * Original vector schematic thumbnail for the video clip row (never uses copyrighted video frames).
+ * Original vector schematic thumbnail for the built-in interactive explainer trigger row.
  */
 export function VideoThumbArt({ hasClip }: { hasClip: boolean }) {
+  const gradId = `vtBg-${useId().replace(/:/g, '')}`
   return (
     <svg className="thumb-art" viewBox="0 0 160 100" aria-hidden="true">
       <defs>
-        <linearGradient id="vtBg" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={hasClip ? '#102b43' : '#2c465c'} />
           <stop offset="1" stopColor={hasClip ? '#1c4f82' : '#436078'} />
         </linearGradient>
       </defs>
-      <rect width="160" height="100" fill="url(#vtBg)" />
+      <rect width="160" height="100" fill={`url(#${gradId})`} />
       <path d="M0 78 Q42 64 82 72 T160 66 L160 100 L0 100 Z" fill="#ffffff" opacity="0.09" />
       <rect x="14" y="16" width="60" height="44" rx="5" fill="#ffffff" opacity="0.14" stroke="#9ce3ff" strokeOpacity="0.35" />
       {hasClip ? (

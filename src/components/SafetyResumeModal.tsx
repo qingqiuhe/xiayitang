@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { LessonCatalogItem, SafetyStatus } from '../types/domain.ts'
 import { AppDialog } from './AppDialog.tsx'
 import { Icon } from './Icons.tsx'
@@ -11,34 +11,20 @@ interface SafetyResumeModalProps {
   onClose: () => void
 }
 
-export function SafetyResumeModal({
-  open,
+function SafetyResumeBody({
   safety,
   targetLesson,
   onConfirmResume,
   onClose,
-}: SafetyResumeModalProps) {
+}: Omit<SafetyResumeModalProps, 'open'>) {
   const [checkedTerrain, setCheckedTerrain] = useState(false)
   const [checkedStop, setCheckedStop] = useState(false)
   const [checkedPrereqs, setCheckedPrereqs] = useState(false)
 
-  useEffect(() => {
-    if (open) {
-      setCheckedTerrain(false)
-      setCheckedStop(false)
-      setCheckedPrereqs(false)
-    }
-  }, [open])
-
   const allChecked = checkedTerrain && checkedStop && checkedPrereqs
 
   return (
-    <AppDialog
-      open={open}
-      title="恢复上雪练习前，请再次确认"
-      onClose={onClose}
-      id="safety-resume-modal"
-    >
+    <>
       <div className="callout-danger">
         <strong>暂停原因：</strong>
         {safety.reason}
@@ -105,6 +91,33 @@ export function SafetyResumeModal({
         </button>
       </div>
       <small>本应用不判断某条雪道此时是否安全，也不替代现场教练评估。</small>
+    </>
+  )
+}
+
+export function SafetyResumeModal({
+  open,
+  safety,
+  targetLesson,
+  onConfirmResume,
+  onClose,
+}: SafetyResumeModalProps) {
+  return (
+    <AppDialog
+      open={open}
+      title="恢复上雪练习前，请再次确认"
+      onClose={onClose}
+      id="safety-resume-modal"
+    >
+      {open && (
+        <SafetyResumeBody
+          key={safety.triggerLog?.id ?? 'x'}
+          safety={safety}
+          targetLesson={targetLesson}
+          onConfirmResume={onConfirmResume}
+          onClose={onClose}
+        />
+      )}
     </AppDialog>
   )
 }

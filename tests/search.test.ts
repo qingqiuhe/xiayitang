@@ -19,6 +19,14 @@ describe('T01 · Problem search & synonym equivalence', () => {
     expect(a.matches[0].lessonId).toBe('D2')
   })
 
+  it('matches non-contiguous synonym phrasing "后刃有点快" and "脚跟侧总是太快" identically to [D2, D3]', () => {
+    const a = searchProblems('后刃有点快', BUNDLED_CATALOG.lessons)
+    const b = searchProblems('脚跟侧总是太快', BUNDLED_CATALOG.lessons)
+    expect(a.matches.map((m) => m.lessonId)).toEqual(['D2', 'D3'])
+    expect(b.matches.map((m) => m.lessonId)).toEqual(['D2', 'D3'])
+    expect(a.matchedGroupLabel).toBe(b.matchedGroupLabel)
+  })
+
   it('returns empty matches for unknown phrasing "板尾老甩" so UI never guesses a diagnosis', () => {
     const res = searchProblems('板尾老甩', BUNDLED_CATALOG.lessons)
     expect(res.matches).toEqual([])

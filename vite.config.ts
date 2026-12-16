@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
@@ -66,8 +67,18 @@ function emitShellManifest(): Plugin {
       const indexBytes = assets.find((a) => a.url === './index.html')?.bytes ?? 0
       const totalBytes = assets.reduce((sum, a) => sum + a.bytes, 0) - indexBytes
 
+      const sortedManifestEntries = assets
+        .map((a): [string, number] => [a.url, a.bytes])
+        .sort((a, b) => a[0].localeCompare(b[0]))
+      const buildId = crypto
+        .createHash('sha256')
+        .update(JSON.stringify(sortedManifestEntries))
+        .digest('hex')
+        .slice(0, 12)
+
       const payload = {
-        version: '0.1.0',
+        version: '0.2.0',
+        buildId,
         generatedAt: new Date().toISOString(),
         isDev: false,
         assets,
@@ -78,6 +89,12 @@ function emitShellManifest(): Plugin {
         JSON.stringify(payload, null, 2),
         'utf-8',
       )
+
+      const swPath = path.join(outDir, 'sw.js')
+      if (fs.existsSync(swPath)) {
+        const swSrc = fs.readFileSync(swPath, 'utf-8')
+        fs.writeFileSync(swPath, swSrc.replaceAll('__BUILD_ID__', buildId), 'utf-8')
+      }
     },
   }
 }

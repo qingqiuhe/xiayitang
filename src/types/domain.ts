@@ -44,8 +44,8 @@ export interface DiagramTrack {
   variant: 'compare' | 'reference'
   path: string
   arrowAt: number[]
-  /** Optional rider rotation offset in degrees (0 = board nose aligned with path tangent). */
-  boardYawOffset?: number
+  /** 'tangent' for turns (nose follows path); 'across_slope' for pendulum/sideslip (board stays roughly horizontal). */
+  boardOrientation?: 'tangent' | 'across_slope'
   /** Optional static beat/checkpoint dots (e.g. for counting rhythm or stop points). */
   markers?: Array<{ t: number; label: string }>
 }
@@ -87,15 +87,15 @@ export interface ExplainerSegment {
   /** Normalized progress t (0..1) along the diagram tracks at segment start and end. */
   tStart: number
   tEnd: number
-  /** Active working edge shown on the cross-section gauge for the reference track. */
+  /** Active working edge shown on the cross-section gauge (assuming regular stance, left foot forward). */
   edge: EdgeState
-  /** Board tilt in degrees (-45..45; positive = heel edge up on toes, negative = toe edge). */
+  /** Board tilt in degrees (-45..45; positive = heel edge digs down, negative = toe edge digs down). */
   edgeTilt: number
   /** Percentage of weight on lead/left foot (0..100). */
   frontWeight: number
-  /** Reference track board nose angle in degrees (90 = straight downhill, 0/180 = across slope). */
-  noseDeg: number
-  /** Optional comparison track board nose angle for side-by-side dial display. */
+  /** Optional override for board direction dial in degrees (defaults to live SVG track tangent). */
+  noseDeg?: number
+  /** Optional override for comparison track dial angle (defaults to live SVG track tangent). */
   compareNoseDeg?: number
   /** Optional short badge label (e.g. beat count "1 · 2 · 3"). */
   badge?: string

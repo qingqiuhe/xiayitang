@@ -1,21 +1,28 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type Ref,
+} from 'react'
+import { sampleTrackPose } from '../engine/trackGeometry.ts'
 import type { DiagramSpec } from '../types/domain.ts'
 import { Icon } from './Icons.tsx'
+
+export interface SlopeDiagramHandle {
+  pause: () => void
+}
 
 interface SlopeDiagramProps {
   lessonId: string
   diagram: DiagramSpec
   phaseIndex: number
   onPhaseChange: (index: number) => void
-  /** Incrementing this counter pauses any active playback (e.g. when opening a modal). */
-  pauseSignal: number
-}
-
-interface Pose {
-  x: number
-  y: number
-  angle: number
-  transform: string
+  ref?: Ref<SlopeDiagramHandle>
 }
 
 function generateTrees(seedInit: number): Array<{ x: number; y: number; scale: number }> {
@@ -25,41 +32,28 @@ function generateTrees(seedInit: number): Array<{ x: number; y: number; scale: n
     return seed / 2147483647
   }
   const list: Array<{ x: number; y: number; scale: number }> = []
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 120; i += 1) {
     const y = i * 3.55
     const x =
       i % 2 === 1
         ? 722 - rand() * (y < 207 ? 62 : 82 + (y - 210) * 0.22)
         : rand() * (64 + 26 * Math.sin(y * 0.017))
-    list.push({ x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, scale: Math.round((rand() * 0.68 + 0.56) * 100) / 100 })
+    list.push({
+      x: Math.round(x * 10) / 10,
+      y: Math.round(y * 10) / 10,
+      scale: Math.round((rand() * 0.68 + 0.56) * 100) / 100,
+    })
   }
   return list
 }
 
 function generateContours(): string[] {
   const paths: string[] = []
-  for (let i = -1; i < 11; i++) {
+  for (let i = -1; i < 11; i += 1) {
     const y = i * 46
     paths.push(`M-40 ${y} q120 26 181 6t221 5t240 -8t208 0`)
   }
   return paths
-}
-
-function samplePose(path: SVGPathElement, tRaw: number, yawOffset = 0): Pose {
-  const len = path.getTotalLength()
-  if (len <= 0) return { x: 0, y: 0, angle: 0, transform: 'translate(0 0)' }
-  const t = Math.min(0.995, Math.max(0.005, tRaw))
-  const d = t * len
-  const p = path.getPointAtLength(d)
-  const before = path.getPointAtLength(Math.max(0, d - 1.5))
-  const after = path.getPointAtLength(Math.min(len, d + 1.5))
-  const angle = (Math.atan2(after.y - before.y, after.x - before.x) * 180) / Math.PI + yawOffset
-  return {
-    x: p.x,
-    y: p.y,
-    angle,
-    transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`,
-  }
 }
 
 export function SlopeDiagram({
@@ -67,7 +61,7 @@ export function SlopeDiagram({
   diagram,
   phaseIndex,
   onPhaseChange,
-  pauseSignal,
+  ref,
 }: SlopeDiagramProps) {
   const uid = useId().replace(/:/g, '')
   const pathARef = useRef<SVGPathElement | null>(null)
@@ -102,10 +96,10 @@ export function SlopeDiagram({
       const pA = pathARef.current
       const pB = pathBRef.current
       if (!pA || !pB) return
-      const poseA = samplePose(pA, t, diagram.tracks[0].boardYawOffset ?? 0)
-      const poseB = samplePose(pB, t, diagram.tracks[1].boardYawOffset ?? 0)
-      if (boardARef.current) boardARef.current.setAttribute('transform', poseA.transform)
-      if (boardBRef.current) boardBRef.current.setAttribute('transform', poseB.transform)
+      const poseA = sampleTrackPose(pA, t, diagram.tracks[0].boardOrientation ?? 'tangent')
+      const poseB = sampleTrackPose(pB, t, diagram.tracks[1].boardOrientation ?? 'tangent')
+      boardARef.current?.setAttribute('transform', poseA.transform)
+      boardBRef.current?.setAttribute('transform', poseB.transform)
     },
     [diagram],
   )
@@ -118,13 +112,19 @@ export function SlopeDiagram({
     setPlaying(false)
   }, [])
 
-  useEffect(() => {
-    stopPlayback()
-  }, [pauseSignal, lessonId, stopPlayback])
+  useImperativeHandle(ref, () => ({ pause: stopPlayback }), [stopPlayback])
 
-  useEffect(() => () => stopPlayback(), [stopPlayback])
+  useEffect(
+    () => () => {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current)
+        rafRef.current = 0
+      }
+    },
+    [],
+  )
 
-  // Compute arrows and markers once paths are mounted in the DOM
+  // Compute static arrows (always tangent to travel) and curvature-offset markers once per diagram
   useLayoutEffect(() => {
     const pA = pathARef.current
     const pB = pathBRef.current
@@ -137,7 +137,7 @@ export function SlopeDiagram({
       const isRef = track.variant === 'reference'
       const fill = isRef ? '#1754df' : '#658198'
       track.arrowAt.forEach((t, ai) => {
-        const pose = samplePose(paths[idx], t, 0)
+        const pose = sampleTrackPose(paths[idx], t, 'tangent')
         arrows.push({ key: `${track.id}-a-${ai}`, transform: pose.transform, fill })
       })
       track.markers?.forEach((m, mi) => {
@@ -157,7 +157,6 @@ export function SlopeDiagram({
           ox = (ox / mag) * dist
           oy = (oy / mag) * dist
         } else {
-          // Nearly straight segment: offset toward open center snowfield
           const tx = pNext.x - pPrev.x
           const ty = pNext.y - pPrev.y
           if (Math.abs(ty) >= Math.abs(tx)) {
@@ -179,7 +178,6 @@ export function SlopeDiagram({
     phaseRef.current = initial.index
   }, [diagram, applyBoardT])
 
-  // Keep boards positioned at the selected phase when paused
   useEffect(() => {
     if (playing) return
     const p = diagram.phases[phaseIndex] ?? diagram.phases[0]
@@ -352,7 +350,6 @@ export function SlopeDiagram({
             ))}
           </g>
 
-          {/* Subtle center divider line separating comparison vs reference */}
           <line
             x1="360"
             y1="48"

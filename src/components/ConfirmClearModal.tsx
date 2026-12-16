@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AppDialog } from './AppDialog.tsx'
 
 interface ConfirmClearModalProps {
@@ -18,15 +18,21 @@ export function ConfirmClearModal({
 }: ConfirmClearModalProps) {
   const [step, setStep] = useState<1 | 2>(1)
 
-  useEffect(() => {
-    if (open) setStep(1)
-  }, [open])
+  const handleClose = () => {
+    setStep(1)
+    onClose()
+  }
+
+  const handleConfirm = () => {
+    setStep(1)
+    onConfirmClear()
+  }
 
   return (
     <AppDialog
       open={open}
       title={step === 1 ? '清除本机所有数据？' : '请再次确认清除'}
-      onClose={onClose}
+      onClose={handleClose}
       id="confirm-clear-modal"
     >
       {step === 1 ? (
@@ -57,7 +63,7 @@ export function ConfirmClearModal({
               type="button"
               id="clear-cancel-btn"
               className="action secondary center"
-              onClick={onClose}
+              onClick={handleClose}
             >
               取消，保留数据
             </button>
@@ -74,7 +80,7 @@ export function ConfirmClearModal({
               type="button"
               id="clear-step2-confirm"
               className="action danger center"
-              onClick={onConfirmClear}
+              onClick={handleConfirm}
             >
               确认彻底清除
             </button>
@@ -82,7 +88,7 @@ export function ConfirmClearModal({
               type="button"
               id="clear-step2-cancel"
               className="action secondary center"
-              onClick={onClose}
+              onClick={handleClose}
             >
               取消
             </button>

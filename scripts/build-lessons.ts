@@ -32,10 +32,21 @@ function validateLesson(lesson: LessonPack, publishedSet: Set<string>) {
   assert(lesson.diagram.phases.length === 3, `${lesson.id}: must have 3 diagram phases`)
   assert(lesson.explainer && lesson.explainer.durationSec > 0, `${lesson.id}: missing explainer`)
   assert(lesson.explainer.segments.length >= 2, `${lesson.id}: explainer needs at least 2 segments`)
+  let prevEnd = 0
   for (const seg of lesson.explainer.segments) {
-    assert(seg.startSec >= 0 && seg.endSec > seg.startSec && seg.endSec <= lesson.explainer.durationSec, `${lesson.id}/${seg.id}: invalid segment time range`)
+    assert(seg.startSec === prevEnd, `${lesson.id}/${seg.id}: expected startSec ${prevEnd}, got ${seg.startSec}`)
+    assert(seg.endSec > seg.startSec && seg.endSec <= lesson.explainer.durationSec, `${lesson.id}/${seg.id}: invalid segment time range`)
     assert(seg.caption.trim().length > 0, `${lesson.id}/${seg.id}: empty caption`)
+    if (seg.edge === 'heel') {
+      assert(seg.edgeTilt >= 0, `${lesson.id}/${seg.id}: heel edge requires edgeTilt >= 0`)
+    } else if (seg.edge === 'toe') {
+      assert(seg.edgeTilt <= 0, `${lesson.id}/${seg.id}: toe edge requires edgeTilt <= 0`)
+    } else {
+      assert(Math.abs(seg.edgeTilt) <= 12, `${lesson.id}/${seg.id}: flat edge requires |edgeTilt| <= 12`)
+    }
+    prevEnd = seg.endSec
   }
+  assert(prevEnd === lesson.explainer.durationSec, `${lesson.id}: explainer segments end at ${prevEnd}, expected ${lesson.explainer.durationSec}`)
   assert(lesson.references.length >= 1, `${lesson.id}: must have at least 1 reference`)
   assert(lesson.rules.length >= 4, `${lesson.id}: must have review rules`)
   assert(
@@ -116,8 +127,8 @@ for (const lesson of ALL_LESSONS) {
 }
 
 const catalog: LessonCatalog = {
-  schemaVersion: 1,
-  appVersion: '0.1.0',
+  schemaVersion: 2,
+  appVersion: '0.2.0',
   generatedAt: '2026-12-16T00:00:00.000Z',
   trialNote: '当前为六课试用版（B4、C5、D1–D4）。阶段与检查点为产品编排，不能用作 CASI 考级标准。',
   lessons: catalogItems,

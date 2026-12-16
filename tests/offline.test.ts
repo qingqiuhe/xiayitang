@@ -96,7 +96,7 @@ class FakeLocalStorage {
 const d2Item = BUNDLED_CATALOG.lessons.find((l) => l.id === 'D2')!
 
 const SHELL_MANIFEST = {
-  version: '0.1.0',
+  version: '0.2.0',
   isDev: false,
   assets: [
     { url: './', bytes: 1000 },
@@ -244,13 +244,13 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       return base(url)
     }
 
-    const updateRes = await saveLessonOffline('D2', { ...d2Item, version: '0.2.0' })
+    const updateRes = await saveLessonOffline('D2', { ...d2Item, version: '0.3.0' })
     expect(updateRes.ok).toBe(false)
 
     const stillCached = await loadLessonPack('D2', false)
     expect(stillCached.status).toBe('ok')
     if (stillCached.status === 'ok') {
-      expect(stillCached.lesson.version).toBe('0.1.0')
+      expect(stillCached.lesson.version).toBe('0.2.0')
     }
 
     // Also test HTTP 500
@@ -258,7 +258,7 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       if (url.endsWith('/lessons/D2.json')) return new Response('err', { status: 500 })
       return base(url)
     }
-    const update500 = await saveLessonOffline('D2', { ...d2Item, version: '0.2.0' })
+    const update500 = await saveLessonOffline('D2', { ...d2Item, version: '0.3.0' })
     expect(update500.ok).toBe(false)
     expect((await loadLessonPack('D2', false)).status).toBe('ok')
   })
@@ -269,7 +269,7 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       ...BUNDLED_CATALOG,
       lessons: BUNDLED_CATALOG.lessons.map((l) =>
         l.id === 'D2'
-          ? { ...l, version: '0.2.0' }
+          ? { ...l, version: '0.3.0' }
           : l.id === 'D3'
             ? { ...l, withdrawn: true, withdrawnReason: '测试撤回' }
             : l,

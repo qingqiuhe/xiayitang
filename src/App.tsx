@@ -120,19 +120,21 @@ export function App() {
   const [activeLessonId, setActiveLessonId] = useState<LessonId>(initialNav.lessonId)
 
   // Loaded lesson pack for learn/snow views (not blindly cached in memory when offline)
-  const [loadedLesson, setLoadedLesson] = useState<LessonPack | null>(null)
-  const [lessonLoading, setLessonLoading] = useState(false)
-  const [lessonLoadError, setLessonLoadError] = useState<string | null>(null)
-  const [lessonLoadSource, setLessonLoadSource] = useState<'network' | 'cache' | null>(null)
+  const [loadState, setLoadState] = useState<{
+    forKey: string | null
+    lesson: LessonPack | null
+    error: string | null
+    source: 'network' | 'cache' | null
+  }>({ forKey: null, lesson: null, error: null, source: null })
   const [loadNonce, setLoadNonce] = useState(0)
+  const pendingRefIndexRef = useRef<number | null>(null)
 
   // Modals & transient UI state
   const [onboardingOpen, setOnboardingOpen] = useState<boolean>(
     () => !initialState.prefs.onboarding.completed && initialNav.route === 'home',
   )
-  const [videoOpen, setVideoOpen] = useState(false)
+  const [explainerOpen, setExplainerOpen] = useState(false)
   const [refIndexOpen, setRefIndexOpen] = useState<number | null>(null)
-  const [pendingRefIndex, setPendingRefIndex] = useState<number | null>(null)
   const [reviewOpen, setReviewOpen] = useState(false)
   const [reviewToken, setReviewToken] = useState('')
   const [safetyResumeLessonId, setSafetyResumeLessonId] = useState<LessonId | null>(null)
@@ -140,7 +142,11 @@ export function App() {
   const [savingOffline, setSavingOffline] = useState(false)
   const [saveOfflineError, setSaveOfflineError] = useState<string | null>(null)
   const [clearModalOpen, setClearModalOpen] = useState(false)
-  const [toast, setToast] = useState<ToastMessage | null>(null)
+  const [toast, setToast] = useState<ToastMessage | null>(() =>
+    initialState.recoveredFromCorruption
+      ? { id: 1, text: '检测到部分损坏的本地记录，已自动跳过无效项。', tone: 'warn' }
+      : null,
+  )
 
   const toastSeq = useRef(1)
   const showToast = useCallback(
@@ -222,11 +228,19 @@ export function App() {
   }, [showToast])
 
   useEffect(() => {
-    void refreshCatalogAndCache(false)
-    if (initialState.recoveredFromCorruption) {
-      showToast('检测到部分损坏的本地记录，已自动跳过无效项。', 'warn')
+    let cancelled = false
+    ;(async () => {
+      const latestCatalog = await fetchLatestCatalog()
+      if (cancelled) return
+      setCatalog(latestCatalog)
+      const reconciled = await reconcileOfflineLessons(latestCatalog)
+      if (cancelled) return
+      setOfflineMap(reconciled)
+    })()
+    return () => {
+      cancelled = true
     }
-  }, [refreshCatalogAndCache, initialState.recoveredFromCorruption, showToast])
+  }, [])
 
   useEffect(() => {
     const onOnline = () => {
@@ -257,9 +271,10 @@ export function App() {
   useEffect(() => {
     const onHashChange = () => {
       const parsed = parseHash(prefs.lastLessonId)
+      pendingRefIndexRef.current = null
       setRoute(parsed.route)
       setActiveLessonId(parsed.lessonId)
-      setVideoOpen(false)
+      setExplainerOpen(false)
       setRefIndexOpen(null)
       setReviewOpen(false)
     }
@@ -267,46 +282,38 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [prefs.lastLessonId])
 
+  const requestKey = `${activeLessonId}:${isOnline ? 1 : 0}:${loadNonce}`
+  const loadedLesson = loadState.lesson
+  const lessonLoading = (route === 'learn' || route === 'snow') && loadState.forKey !== requestKey
+  const lessonLoadError = loadState.forKey === requestKey ? loadState.error : null
+  const lessonLoadSource = loadState.lesson?.id === activeLessonId ? loadState.source : null
+
   // Load lesson JSON pack whenever entering learn/snow or connectivity changes
   useEffect(() => {
     if (route !== 'learn' && route !== 'snow') return
     let cancelled = false
-    setLessonLoading(true)
-    setLessonLoadError(null)
 
     loadLessonPack(activeLessonId, isOnline).then((res) => {
       if (cancelled) return
-      setLessonLoading(false)
       if (res.status === 'ok') {
-        setLoadedLesson(res.lesson)
-        setLessonLoadSource(res.source)
-        setLessonLoadError(null)
+        setLoadState({ forKey: requestKey, lesson: res.lesson, error: null, source: res.source })
+        if (route === 'learn' && pendingRefIndexRef.current !== null) {
+          const idx = pendingRefIndexRef.current
+          pendingRefIndexRef.current = null
+          if (res.lesson.references[idx]) {
+            setRefIndexOpen(idx)
+          }
+        }
       } else {
-        setLoadedLesson(null)
-        setLessonLoadSource(null)
-        setLessonLoadError(res.reason)
+        setLoadState({ forKey: requestKey, lesson: null, error: res.reason, source: null })
+        pendingRefIndexRef.current = null
       }
     })
 
     return () => {
       cancelled = true
     }
-  }, [route, activeLessonId, isOnline, loadNonce])
-
-  // Open pending reference modal once the target lesson finishes loading
-  useEffect(() => {
-    if (
-      pendingRefIndex !== null &&
-      route === 'learn' &&
-      loadedLesson &&
-      loadedLesson.id === activeLessonId
-    ) {
-      if (loadedLesson.references[pendingRefIndex]) {
-        setRefIndexOpen(pendingRefIndex)
-      }
-      setPendingRefIndex(null)
-    }
-  }, [pendingRefIndex, route, loadedLesson, activeLessonId])
+  }, [route, activeLessonId, isOnline, loadNonce, requestKey])
 
   // Update document title for SEO & accessibility
   useEffect(() => {
@@ -324,7 +331,7 @@ export function App() {
   const navigate = useCallback(
     (nextRoute: PageRoute, nextLessonId?: LessonId) => {
       const targetLesson = nextLessonId ?? activeLessonId
-      setVideoOpen(false)
+      setExplainerOpen(false)
       setRefIndexOpen(null)
       setReviewOpen(false)
       setRoute(nextRoute)
@@ -346,13 +353,24 @@ export function App() {
   const handleOpenLesson = useCallback(
     (id: LessonId, openRef?: number) => {
       if (typeof openRef === 'number') {
-        setPendingRefIndex(openRef)
+        pendingRefIndexRef.current = openRef
       } else {
-        setPendingRefIndex(null)
+        pendingRefIndexRef.current = null
       }
       navigate('learn', id)
+      if (
+        typeof openRef === 'number' &&
+        route === 'learn' &&
+        activeLessonId === id &&
+        loadState.lesson?.id === id
+      ) {
+        pendingRefIndexRef.current = null
+        if (loadState.lesson.references[openRef]) {
+          setRefIndexOpen(openRef)
+        }
+      }
     },
-    [navigate],
+    [navigate, route, activeLessonId, loadState.lesson],
   )
 
   const handleOpenSnow = useCallback(
@@ -576,7 +594,15 @@ export function App() {
         ? [...bundle.clearedUnsafeIds]
         : [...new Set([...clearedUnsafeIds, ...bundle.clearedUnsafeIds])]
     const nextRecovery =
-      mode === 'replace' ? bundle.safetyRecovery : (prefs.safetyRecovery ?? bundle.safetyRecovery)
+      mode === 'replace'
+        ? bundle.safetyRecovery
+        : !prefs.safetyRecovery
+          ? bundle.safetyRecovery
+          : !bundle.safetyRecovery
+            ? prefs.safetyRecovery
+            : bundle.safetyRecovery.at >= prefs.safetyRecovery.at
+              ? bundle.safetyRecovery
+              : prefs.safetyRecovery
 
     const res = persistLogs(nextLogs)
     persistClearedUnsafe(nextCleared)
@@ -594,10 +620,11 @@ export function App() {
     await clearAllLessonCaches()
     const freshPrefs = createDefaultPrefs()
     prefsRef.current = freshPrefs
+    pendingRefIndexRef.current = null
     setLogs([])
     setClearedUnsafeIds([])
     setPrefs(freshPrefs)
-    setLoadedLesson(null)
+    setLoadState({ forKey: null, lesson: null, error: null, source: null })
     const reconciled = await reconcileOfflineLessons(catalog)
     setOfflineMap(reconciled)
     setRoute('home')
@@ -661,6 +688,11 @@ export function App() {
           <LessonPage
             lesson={currentLessonMatches}
             catalogItem={activeCatalogItem}
+            fallbackShortTitle={
+              currentLessonMatches?.fallbackLessonId
+                ? catalogById.get(currentLessonMatches.fallbackLessonId)?.shortTitle
+                : undefined
+            }
             loading={lessonLoading}
             loadError={lessonLoadError}
             loadSource={lessonLoadSource}
@@ -672,7 +704,7 @@ export function App() {
             onBackHome={() => navigate('home')}
             onOpenLesson={handleOpenLesson}
             onOpenSnow={handleOpenSnow}
-            onOpenExplainer={() => setVideoOpen(true)}
+            onOpenExplainer={() => setExplainerOpen(true)}
             onOpenReference={(idx) => setRefIndexOpen(idx)}
             onOpenSaveOffline={handleOpenSaveOffline}
             onRetryLoad={() => setLoadNonce((n) => n + 1)}
@@ -737,11 +769,11 @@ export function App() {
       />
 
       <ExplainerModal
-        open={videoOpen}
+        open={explainerOpen}
         lessonId={activeLessonId}
         diagram={currentLessonMatches?.diagram ?? null}
         explainer={currentLessonMatches?.explainer ?? null}
-        onClose={() => setVideoOpen(false)}
+        onClose={() => setExplainerOpen(false)}
       />
 
       <ReferenceModal
@@ -776,6 +808,7 @@ export function App() {
         open={saveOfflineItem !== null}
         item={saveOfflineItem}
         currentStatus={saveOfflineItem ? offlineMap[saveOfflineItem.id] : undefined}
+        isOnline={isOnline}
         saving={savingOffline}
         error={saveOfflineError}
         hasSeenLossNotice={prefs.hasSeenSaveLossNotice}

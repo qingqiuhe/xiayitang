@@ -227,12 +227,6 @@ small {
   gap: 16px;
 }
 
-.stack-lg {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
 .fine {
   font-size: 13px;
   color: var(--quiet);
@@ -588,16 +582,6 @@ small {
   border-left: 4px solid var(--blue);
   background: var(--ice);
   color: var(--ink);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.callout-ok {
-  padding: 14px 16px;
-  border-left: 4px solid var(--ok-ink);
-  background: var(--ok-bg);
-  color: var(--ok-ink);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: 14px;
   line-height: 1.65;
@@ -1952,34 +1936,7 @@ dialog.app-dialog::backdrop {
   color: var(--quiet);
 }
 
-.video-player {
-  display: block;
-  width: 100%;
-  border-radius: 12px;
-  background: #0a1929;
-  aspect-ratio: 16 / 9;
-}
-
-.video-placeholder {
-  width: 100%;
-  border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
-  padding: 28px 20px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.video-placeholder p {
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 44ch;
-  font-size: 14px;
-}
-
-.video-tools {
+.explainer-tools {
   display: flex;
   gap: 8px;
   align-items: center;
@@ -2439,6 +2396,12 @@ dialog.app-dialog::backdrop {
   font-size: 12px;
 }
 
+.hud-sub {
+  font-size: 10px;
+  font-weight: 500;
+  color: #8fb0cc;
+}
+
 .hud-svg {
   width: 100%;
   height: auto;
@@ -2460,6 +2423,7 @@ dialog.app-dialog::backdrop {
   border-radius: 6px;
   color: #88a8c4;
   background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
 }
 
 .hud-edge-pills span.is-on {
@@ -2698,7 +2662,7 @@ dialog.app-dialog::backdrop {
   .explainer-hud {
     order: 3;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     padding: 8px;
     border-left: 0;
@@ -2706,14 +2670,42 @@ dialog.app-dialog::backdrop {
   }
 
   .hud-card {
-    padding: 7px 6px;
+    padding: 7px 8px;
+    min-width: 0;
+  }
+
+  .hud-card-balance {
+    grid-column: 1 / -1;
   }
 
   .hud-label {
+    font-size: 11px;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hud-sub {
+    display: none;
+  }
+
+  .hud-dir-tag {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .hud-svg {
+    max-height: 48px;
+  }
+
+  .hud-edge-pills span {
+    white-space: nowrap;
     font-size: 10px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
+    padding: 2px 3px;
+  }
+
+  .hud-balance-track {
+    margin: 6px 0 4px;
   }
 
   .hud-note {
@@ -2727,6 +2719,19 @@ dialog.app-dialog::backdrop {
 
 @media (max-width: 340px) {
   .explainer-hud {
-    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .hud-card {
+    padding: 6px;
+  }
+
+  .hud-label {
+    font-size: 10px;
+  }
+
+  .hud-dir-tag {
+    font-size: 10px;
   }
 }

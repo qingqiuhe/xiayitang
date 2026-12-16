@@ -1,6 +1,6 @@
 {
   "id": "B4",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "ruleVersion": "B4-r1.0",
   "stage": "B",
   "stageLabel": "方向与停止",
@@ -46,7 +46,7 @@
           0.56,
           0.86
         ],
-        "boardYawOffset": 82
+        "boardOrientation": "across_slope"
       },
       {
         "id": "pendulum",
@@ -58,7 +58,7 @@
           0.48,
           0.82
         ],
-        "boardYawOffset": 62,
+        "boardOrientation": "across_slope",
         "markers": [
           {
             "t": 0.31,

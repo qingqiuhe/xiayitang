@@ -55,6 +55,17 @@ export function searchProblems(
         bestTermScore = Math.max(bestTermScore, 60 + Math.min(20, norm.length * 3))
       }
     }
+    if (bestTermScore === 0 && group.allOf && group.allOf.length > 0) {
+      const allMatched = group.allOf.every((alts) =>
+        alts.some((tok) => {
+          const nt = normalize(tok)
+          return nt.length > 0 && norm.includes(nt)
+        }),
+      )
+      if (allMatched) {
+        bestTermScore = Math.max(bestTermScore, 85)
+      }
+    }
     if (bestTermScore > 0) {
       if (bestTermScore > topGroupScore) {
         topGroupScore = bestTermScore

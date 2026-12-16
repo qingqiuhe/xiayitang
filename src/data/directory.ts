@@ -53,6 +53,11 @@ export const COMMON_PROBLEM_CHIPS: ReadonlyArray<{
 export interface SynonymGroup {
   canonical: string
   terms: string[]
+  /**
+   * Optional conjunctive token groups: every inner list must have at least one
+   * token present in the normalized query when no contiguous term matches.
+   */
+  allOf?: ReadonlyArray<readonly string[]>
   /** Lessons matched by this verified problem group, ordered by relevance. */
   targets: Array<{ lessonId: LessonId; weight: number }>
   displayLabel: string
@@ -80,6 +85,10 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
       'heel fast',
       '背坡快',
     ],
+    allOf: [
+      ['后刃', '脚跟', '背坡'],
+      ['快', '加速'],
+    ],
     targets: [
       { lessonId: 'D2', weight: 10 },
       { lessonId: 'D3', weight: 8 },
@@ -101,6 +110,10 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
       'toeside',
       'toe fast',
       '面坡快',
+    ],
+    allOf: [
+      ['前刃', '脚尖', '面坡'],
+      ['快', '加速'],
     ],
     targets: [
       { lessonId: 'D2', weight: 10 },
@@ -124,6 +137,10 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
       '加速',
       '速度太快',
       '弯形',
+    ],
+    allOf: [
+      ['转弯', '连弯', '出弯', 's弯'],
+      ['快', '加速', '控不住'],
     ],
     targets: [
       { lessonId: 'D2', weight: 10 },
@@ -166,6 +183,10 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
       '单个弯',
       '阶梯',
     ],
+    allOf: [
+      ['换刃', '两个弯', '单弯'],
+      ['接不上', '连不上', '卡', '停死'],
+    ],
     targets: [
       { lessonId: 'C5', weight: 10 },
       { lessonId: 'D1', weight: 4 },
@@ -186,6 +207,10 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
       '前刃和后刃',
       '前后刃差异',
       'symmetry',
+    ],
+    allOf: [
+      ['前刃', '脚尖', '后刃', '脚跟'],
+      ['短', '窄', '早', '不同', '不一样'],
     ],
     targets: [
       { lessonId: 'D3', weight: 10 },
@@ -229,6 +254,10 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
       '计时',
       '节拍',
       'rhythm',
+    ],
+    allOf: [
+      ['左右', '换刃', '转弯'],
+      ['拍', '节奏', '抢', '均匀'],
     ],
     targets: [
       { lessonId: 'D4', weight: 10 },

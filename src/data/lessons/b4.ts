@@ -2,7 +2,7 @@ import type { LessonPack } from '../../types/domain.ts'
 
 export const lessonB4: LessonPack = {
   id: 'B4',
-  version: '0.1.0',
+  version: '0.2.0',
   ruleVersion: 'B4-r1.0',
   stage: 'B',
   stageLabel: '方向与停止',
@@ -46,7 +46,7 @@ export const lessonB4: LessonPack = {
         variant: 'compare',
         path: 'M186 72 C202 150 184 226 206 302 C214 332 218 356 220 380',
         arrowAt: [0.22, 0.56, 0.86],
-        boardYawOffset: 82,
+        boardOrientation: 'across_slope',
       },
       {
         id: 'pendulum',
@@ -54,7 +54,7 @@ export const lessonB4: LessonPack = {
         variant: 'reference',
         path: 'M486 78 C430 112 382 142 364 166 C398 188 532 222 576 254 C542 280 436 318 386 354',
         arrowAt: [0.16, 0.48, 0.82],
-        boardYawOffset: 62,
+        boardOrientation: 'across_slope',
         markers: [
           { t: 0.31, label: '停' },
           { t: 0.67, label: '停' },

@@ -1,4 +1,9 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  describeNoseDirection,
+  normalizeDownhillDeg,
+  sampleTrackPose,
+} from '../engine/trackGeometry.ts'
 import type { DiagramSpec, ExplainerSegment, ExplainerSpec } from '../types/domain.ts'
 import { AppDialog } from './AppDialog.tsx'
 import { Icon } from './Icons.tsx'
@@ -34,29 +39,6 @@ function findSegmentIndex(segments: readonly ExplainerSegment[], time: number): 
   return Math.max(0, segments.length - 1)
 }
 
-function describeNoseDirection(deg: number): string {
-  const distFromDown = Math.abs(90 - deg)
-  if (distFromDown <= 18) return '朝向坡下'
-  if (distFromDown <= 42) return '偏向坡下'
-  return '转向坡侧'
-}
-
-function samplePose(path: SVGPathElement, tRaw: number, yawOffset = 0): { x: number; y: number; transform: string } {
-  const len = path.getTotalLength()
-  if (len <= 0) return { x: 0, y: 0, transform: 'translate(0 0)' }
-  const t = Math.min(0.995, Math.max(0.005, tRaw))
-  const d = t * len
-  const p = path.getPointAtLength(d)
-  const before = path.getPointAtLength(Math.max(0, d - 1.5))
-  const after = path.getPointAtLength(Math.min(len, d + 1.5))
-  const angle = (Math.atan2(after.y - before.y, after.x - before.x) * 180) / Math.PI + yawOffset
-  return {
-    x: p.x,
-    y: p.y,
-    transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`,
-  }
-}
-
 function cancelSpeech(): void {
   try {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -67,53 +49,51 @@ function cancelSpeech(): void {
   }
 }
 
-function speakCaption(text: string, slow: boolean): void {
-  try {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-    window.speechSynthesis.cancel()
-    const utter = new SpeechSynthesisUtterance(text)
-    utter.lang = 'zh-CN'
-    utter.rate = slow ? 0.78 : 1.04
-    const voices = window.speechSynthesis.getVoices()
-    const zh = voices.find((v) => v.lang.toLowerCase().startsWith('zh'))
-    if (zh) utter.voice = zh
-    window.speechSynthesis.speak(utter)
-  } catch {
-    // ignore speech errors
-  }
+interface ExplainerBodyProps {
+  lessonId: string
+  diagram: DiagramSpec
+  explainer: ExplainerSpec
 }
 
-export function ExplainerModal({
-  open,
-  lessonId,
-  diagram,
-  explainer,
-  onClose,
-}: ExplainerModalProps) {
+function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
   const uid = useId().replace(/:/g, '')
   const pathARef = useRef<SVGPathElement | null>(null)
   const pathBRef = useRef<SVGPathElement | null>(null)
-  const drawARef = useRef<SVGPathElement | null>(null)
+  const maskARef = useRef<SVGPathElement | null>(null)
   const drawBRef = useRef<SVGPathElement | null>(null)
   const boardARef = useRef<SVGGElement | null>(null)
   const boardBRef = useRef<SVGGElement | null>(null)
   const pulseBRef = useRef<SVGCircleElement | null>(null)
+  const noseArrowRef = useRef<SVGGElement | null>(null)
+  const compareArrowRef = useRef<SVGGElement | null>(null)
+  const dirLabelRef = useRef<HTMLSpanElement | null>(null)
+
   const rafRef = useRef<number>(0)
   const lastFrameRef = useRef<number>(0)
   const timeRef = useRef<number>(0)
   const lastSpokenSegRef = useRef<string | null>(null)
+  const speechActiveRef = useRef<boolean>(false)
+  const speechGuardTimerRef = useRef<number>(0)
+  const snapSegIdxRef = useRef<number | null>(null)
   const lengthsRef = useRef<[number, number]>([0, 0])
 
   const [currentTime, setCurrentTime] = useState(0)
+  const [snapSegment, setSnapSegment] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [slow, setSlow] = useState(false)
   const [looping, setLooping] = useState(false)
   const [ttsOn, setTtsOn] = useState(false)
+  const [waitingSpeech, setWaitingSpeech] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
 
   const slowRef = useRef(false)
   const loopRef = useRef(false)
   const ttsRef = useRef(false)
   const playingRef = useRef(false)
+  const reducedRef = useRef(reducedMotion)
 
   useEffect(() => {
     slowRef.current = slow
@@ -122,16 +102,18 @@ export function ExplainerModal({
     loopRef.current = looping
   }, [looping])
   useEffect(() => {
-    ttsRef.current = ttsOn
-    if (!ttsOn) cancelSpeech()
-  }, [ttsOn])
-  useEffect(() => {
     playingRef.current = playing
   }, [playing])
+  useEffect(() => {
+    reducedRef.current = reducedMotion
+  }, [reducedMotion])
 
-  const reducedMotion = useMemo(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
   }, [])
 
   const speechSupported = useMemo(() => {
@@ -142,40 +124,104 @@ export function ExplainerModal({
     }
   }, [])
 
+  const isAcrossSlope = (diagram.tracks[1].boardOrientation ?? 'tangent') === 'across_slope'
+
+  const clearSpeechState = useCallback(() => {
+    if (speechGuardTimerRef.current) {
+      window.clearTimeout(speechGuardTimerRef.current)
+      speechGuardTimerRef.current = 0
+    }
+    speechActiveRef.current = false
+    setWaitingSpeech(false)
+    cancelSpeech()
+  }, [])
+
+  const speakSegment = useCallback(
+    (seg: ExplainerSegment) => {
+      if (!speechSupported) return
+      clearSpeechState()
+      try {
+        const utter = new SpeechSynthesisUtterance(seg.caption)
+        utter.lang = 'zh-CN'
+        utter.rate = slowRef.current ? 0.78 : 1.04
+        const voices = window.speechSynthesis.getVoices()
+        const zh = voices.find((v) => v.lang.toLowerCase().startsWith('zh'))
+        if (zh) utter.voice = zh
+
+        const finish = () => {
+          if (speechGuardTimerRef.current) {
+            window.clearTimeout(speechGuardTimerRef.current)
+            speechGuardTimerRef.current = 0
+          }
+          speechActiveRef.current = false
+          setWaitingSpeech(false)
+        }
+        utter.onend = finish
+        utter.onerror = finish
+        speechActiveRef.current = true
+        // Safety timeout in case a browser drops the onend event
+        speechGuardTimerRef.current = window.setTimeout(finish, 9500)
+        window.speechSynthesis.speak(utter)
+      } catch {
+        clearSpeechState()
+      }
+    },
+    [speechSupported, clearSpeechState],
+  )
+
   const computeTrackT = useCallback(
     (time: number, spec: ExplainerSpec): number => {
       const idx = findSegmentIndex(spec.segments, time)
       const seg = spec.segments[idx]
       if (!seg) return 0
-      if (reducedMotion) return (seg.tStart + seg.tEnd) / 2
+      if (reducedRef.current) return (seg.tStart + seg.tEnd) / 2
       const span = Math.max(0.001, seg.endSec - seg.startSec)
       const local = (time - seg.startSec) / span
       return lerp(seg.tStart, seg.tEnd, easeInOut(local))
     },
-    [reducedMotion],
+    [],
   )
 
   const paintAtTime = useCallback(
     (time: number) => {
-      if (!diagram || !explainer) return
       const pA = pathARef.current
       const pB = pathBRef.current
       if (!pA || !pB) return
       const t = computeTrackT(time, explainer)
-      const poseA = samplePose(pA, t, diagram.tracks[0].boardYawOffset ?? 0)
-      const poseB = samplePose(pB, t, diagram.tracks[1].boardYawOffset ?? 0)
+      const orientA = diagram.tracks[0].boardOrientation ?? 'tangent'
+      const orientB = diagram.tracks[1].boardOrientation ?? 'tangent'
+      const poseA = sampleTrackPose(pA, t, orientA)
+      const poseB = sampleTrackPose(pB, t, orientB)
       boardARef.current?.setAttribute('transform', poseA.transform)
       boardBRef.current?.setAttribute('transform', poseB.transform)
       if (pulseBRef.current) {
         pulseBRef.current.setAttribute('cx', poseB.x.toFixed(1))
         pulseBRef.current.setAttribute('cy', poseB.y.toFixed(1))
       }
+
+      // Reveal left dashed trail via mask so its dash pattern stays intact during playback
       const [lenA, lenB] = lengthsRef.current
-      if (drawARef.current && lenA > 0) {
-        drawARef.current.style.strokeDashoffset = `${Math.max(0, lenA * (1 - t)).toFixed(1)}`
+      if (maskARef.current && lenA > 0) {
+        maskARef.current.style.strokeDashoffset = `${Math.max(0, lenA * (1 - t)).toFixed(1)}`
       }
       if (drawBRef.current && lenB > 0) {
         drawBRef.current.style.strokeDashoffset = `${Math.max(0, lenB * (1 - t)).toFixed(1)}`
+      }
+
+      // Sync direction compass directly to real SVG path tangent (or segment override for pendulum stop)
+      const seg = explainer.segments[findSegmentIndex(explainer.segments, time)]
+      const refDeg =
+        orientB === 'across_slope' && seg?.noseDeg !== undefined
+          ? seg.noseDeg
+          : normalizeDownhillDeg(poseB.tangentDeg)
+      const cmpDeg =
+        orientA === 'across_slope' && seg?.compareNoseDeg !== undefined
+          ? seg.compareNoseDeg
+          : normalizeDownhillDeg(poseA.tangentDeg)
+      noseArrowRef.current?.setAttribute('transform', `translate(90 10) rotate(${(refDeg - 90).toFixed(1)})`)
+      compareArrowRef.current?.setAttribute('transform', `translate(90 10) rotate(${(cmpDeg - 90).toFixed(1)})`)
+      if (dirLabelRef.current) {
+        dirLabelRef.current.textContent = describeNoseDirection(refDeg)
       }
     },
     [diagram, explainer, computeTrackT],
@@ -188,9 +234,15 @@ export function ExplainerModal({
     }
   }, [])
 
+  const pausePlayback = useCallback(() => {
+    stopLoop()
+    playingRef.current = false
+    setPlaying(false)
+    clearSpeechState()
+  }, [stopLoop, clearSpeechState])
+
   const startPlayback = useCallback(
-    (fromTime?: number) => {
-      if (!explainer) return
+    (fromTime?: number, keepSnap = false) => {
       stopLoop()
       if (typeof fromTime === 'number') {
         timeRef.current = Math.min(explainer.durationSec, Math.max(0, fromTime))
@@ -204,6 +256,10 @@ export function ExplainerModal({
         paintAtTime(0)
       }
 
+      if (!keepSnap) {
+        snapSegIdxRef.current = null
+        setSnapSegment(false)
+      }
       setPlaying(true)
       playingRef.current = true
       lastFrameRef.current = performance.now()
@@ -213,7 +269,17 @@ export function ExplainerModal({
         const dt = Math.min(0.1, Math.max(0, (now - lastFrameRef.current) / 1000))
         lastFrameRef.current = now
         const rate = slowRef.current ? 0.75 : 1
+        const curSegIdx = findSegmentIndex(explainer.segments, timeRef.current)
+        const curSeg = explainer.segments[curSegIdx]
         let next = timeRef.current + dt * rate
+
+        // While TTS is speaking, hold gently at the end of the current segment so narration is never cut off.
+        if (ttsRef.current && speechActiveRef.current && curSeg && next >= curSeg.endSec) {
+          next = Math.max(timeRef.current, curSeg.endSec - 0.01)
+          setWaitingSpeech(true)
+        } else {
+          setWaitingSpeech(false)
+        }
 
         if (next >= explainer.durationSec) {
           if (loopRef.current) {
@@ -230,16 +296,29 @@ export function ExplainerModal({
           }
         }
 
+        if (snapSegIdxRef.current !== null) {
+          const nextSegIdx = findSegmentIndex(explainer.segments, next)
+          const nextSeg = explainer.segments[nextSegIdx]
+          const naturalSpan = nextSeg ? (nextSeg.endSec - nextSeg.startSec) * 0.35 : 0
+          if (
+            nextSegIdx !== snapSegIdxRef.current ||
+            !nextSeg ||
+            next >= nextSeg.startSec + naturalSpan
+          ) {
+            snapSegIdxRef.current = null
+            setSnapSegment(false)
+          }
+        }
+
         timeRef.current = next
         paintAtTime(next)
         setCurrentTime(next)
 
         if (ttsRef.current) {
-          const segIdx = findSegmentIndex(explainer.segments, next)
-          const seg = explainer.segments[segIdx]
-          if (seg && lastSpokenSegRef.current !== seg.id) {
+          const seg = explainer.segments[findSegmentIndex(explainer.segments, next)]
+          if (seg && lastSpokenSegRef.current !== seg.id && !speechActiveRef.current) {
             lastSpokenSegRef.current = seg.id
-            speakCaption(seg.caption, slowRef.current)
+            speakSegment(seg)
           }
         }
 
@@ -250,92 +329,88 @@ export function ExplainerModal({
         const seg = explainer.segments[findSegmentIndex(explainer.segments, timeRef.current)]
         if (seg) {
           lastSpokenSegRef.current = seg.id
-          speakCaption(seg.caption, slowRef.current)
+          speakSegment(seg)
         }
       }
 
       rafRef.current = requestAnimationFrame(tick)
     },
-    [explainer, paintAtTime, stopLoop],
+    [explainer, paintAtTime, stopLoop, speakSegment],
   )
 
-  const pausePlayback = useCallback(() => {
-    stopLoop()
-    playingRef.current = false
-    setPlaying(false)
-    cancelSpeech()
-  }, [stopLoop])
-
-  // Initialize SVG lengths and auto-play on open (unless reduced motion)
   useLayoutEffect(() => {
-    if (!open || !diagram || !explainer) return
     const pA = pathARef.current
     const pB = pathBRef.current
     if (pA && pB) {
       const lenA = pA.getTotalLength()
       const lenB = pB.getTotalLength()
       lengthsRef.current = [lenA, lenB]
-      if (drawARef.current) {
-        drawARef.current.style.strokeDasharray = `${lenA}`
-        drawARef.current.style.strokeDashoffset = `${lenA}`
+      if (maskARef.current) {
+        maskARef.current.style.strokeDasharray = `${lenA}`
+        maskARef.current.style.strokeDashoffset = `${lenA}`
       }
       if (drawBRef.current) {
         drawBRef.current.style.strokeDasharray = `${lenB}`
         drawBRef.current.style.strokeDashoffset = `${lenB}`
       }
     }
-    timeRef.current = 0
-    lastSpokenSegRef.current = null
-    setCurrentTime(0)
     paintAtTime(0)
-  }, [open, lessonId, diagram, explainer, paintAtTime])
+  }, [paintAtTime])
 
   useEffect(() => {
-    if (!open || !explainer) {
-      pausePlayback()
-      return
+    const cleanup = () => {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current)
+        rafRef.current = 0
+      }
+      if (speechGuardTimerRef.current) {
+        window.clearTimeout(speechGuardTimerRef.current)
+        speechGuardTimerRef.current = 0
+      }
+      speechActiveRef.current = false
+      playingRef.current = false
+      cancelSpeech()
     }
     if (!reducedMotion) {
       const id = window.setTimeout(() => startPlayback(0), 60)
       return () => {
         window.clearTimeout(id)
-        pausePlayback()
+        cleanup()
       }
     }
-    return () => pausePlayback()
-  }, [open, lessonId, explainer, reducedMotion, startPlayback, pausePlayback])
+    return cleanup
+  }, [reducedMotion, startPlayback])
 
   const jumpTo = useCallback(
-    (sec: number, autoplayAfter = false) => {
-      if (!explainer) return
+    (sec: number, autoplayAfter = false, snapToTarget = false) => {
       const clamped = Math.min(explainer.durationSec, Math.max(0, sec))
-      cancelSpeech()
+      clearSpeechState()
       lastSpokenSegRef.current = null
       timeRef.current = clamped
+      snapSegIdxRef.current = snapToTarget ? findSegmentIndex(explainer.segments, clamped) : null
+      setSnapSegment(snapToTarget)
       setCurrentTime(clamped)
       paintAtTime(clamped)
       if (autoplayAfter || playingRef.current) {
-        startPlayback(clamped)
+        startPlayback(clamped, snapToTarget)
       }
     },
-    [explainer, paintAtTime, startPlayback],
+    [explainer, clearSpeechState, paintAtTime, startPlayback],
   )
 
-  // Keyboard shortcuts while open (Left/Right step segments, Space toggles play on non-button elements)
   useEffect(() => {
-    if (!open || !explainer) return
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName
       if (e.key === 'ArrowRight' && tag !== 'INPUT') {
         e.preventDefault()
         const idx = findSegmentIndex(explainer.segments, timeRef.current)
         const nextIdx = Math.min(explainer.segments.length - 1, idx + 1)
-        jumpTo(explainer.segments[nextIdx].startSec)
+        jumpTo(explainer.segments[nextIdx].startSec, false, true)
       } else if (e.key === 'ArrowLeft' && tag !== 'INPUT') {
         e.preventDefault()
         const idx = findSegmentIndex(explainer.segments, timeRef.current)
         const prevIdx = Math.max(0, idx - 1)
-        jumpTo(explainer.segments[prevIdx].startSec)
+        jumpTo(explainer.segments[prevIdx].startSec, false, true)
       } else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'INPUT') {
         e.preventDefault()
         if (playingRef.current) pausePlayback()
@@ -344,62 +419,42 @@ export function ExplainerModal({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open, explainer, jumpTo, pausePlayback, startPlayback])
-
-  const handleClose = () => {
-    pausePlayback()
-    onClose()
-  }
-
-  if (!explainer || !diagram) return null
+  }, [explainer, jumpTo, pausePlayback, startPlayback])
 
   const activeIdx = findSegmentIndex(explainer.segments, currentTime)
   const activeSeg = explainer.segments[activeIdx]
   const prevSeg = explainer.segments[Math.max(0, activeIdx - 1)]
   const segSpan = Math.max(0.001, activeSeg.endSec - activeSeg.startSec)
-  const segFrac = reducedMotion
-    ? 1
-    : easeInOut(Math.min(1, Math.max(0, (currentTime - activeSeg.startSec) / (segSpan * 0.45))))
+  const segFrac =
+    reducedMotion || snapSegment
+      ? 1
+      : easeInOut(Math.min(1, Math.max(0, (currentTime - activeSeg.startSec) / (segSpan * 0.35))))
 
   const edgeTilt = lerp(prevSeg.edgeTilt, activeSeg.edgeTilt, segFrac)
   const frontWeight = Math.round(lerp(prevSeg.frontWeight, activeSeg.frontWeight, segFrac))
   const backWeight = 100 - frontWeight
-  const noseDeg = lerp(prevSeg.noseDeg, activeSeg.noseDeg, segFrac)
-  const compareNoseDeg =
-    activeSeg.compareNoseDeg !== undefined
-      ? lerp(prevSeg.compareNoseDeg ?? activeSeg.compareNoseDeg, activeSeg.compareNoseDeg, segFrac)
-      : undefined
   const progressPct = Math.min(100, Math.max(0, (currentTime / explainer.durationSec) * 100))
 
   const boardSymId = `exp-board-${uid}`
-  const snowGradId = `exp-snow-${uid}`
+  const maskId = `exp-mask-a-${uid}`
 
   return (
-    <AppDialog
-      open={open}
-      title={explainer.title}
-      onClose={handleClose}
-      wide
-      id="explainer-modal"
-    >
+    <>
       <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
         <span className="badge badge-ok">点开即播 · 100% 离线</span>
         <span className="badge badge-neutral mono">{explainer.durationLabel}</span>
+        {waitingSpeech && <span className="badge badge-info">等待本句朗读完成…</span>}
         <small>{explainer.disclaimer}</small>
       </div>
 
-      {/* 16:9 widescreen animated stage */}
-      <div className="explainer-stage" id="explainer-stage">
+      <div className="explainer-stage" id="explainer-stage" data-lesson={lessonId}>
         <div className="explainer-stage-grid">
-          {/* Left: synchronized dual-track snow slope */}
           <div className="explainer-canvas">
             <div className="explainer-canvas-top">
               <span className="explainer-phase-pill" id="explainer-active-phase">
                 {activeIdx + 1} / {explainer.segments.length} · {activeSeg.phaseLabel}
               </span>
-              {activeSeg.badge && (
-                <span className="explainer-focus-pill">{activeSeg.badge}</span>
-              )}
+              {activeSeg.badge && <span className="explainer-focus-pill">{activeSeg.badge}</span>}
             </div>
 
             <svg
@@ -409,11 +464,6 @@ export function ExplainerModal({
               aria-label={`${explainer.title} 动态路线拆解，当前阶段：${activeSeg.phaseLabel}`}
             >
               <defs>
-                <linearGradient id={snowGradId} x1="0" y1="0" x2="0.9" y2="0.9">
-                  <stop stopColor="#d8ebf9" />
-                  <stop offset="0.45" stopColor="#f7fcff" />
-                  <stop offset="1" stopColor="#dbeaf9" />
-                </linearGradient>
                 <g id={boardSymId}>
                   <ellipse cx="4" cy="5" rx="25" ry="10" fill="#1d4778" opacity="0.24" />
                   <rect x="-24" y="-7" width="50" height="14" rx="7" fill="#102b43" stroke="#fff" strokeWidth="2" />
@@ -422,31 +472,39 @@ export function ExplainerModal({
                   <circle cx="1" cy="-3" r="6.2" fill="#fff" />
                   <circle cx="2" cy="-3" r="4.9" fill="#102b43" />
                 </g>
+                <mask id={maskId}>
+                  <path
+                    ref={maskARef}
+                    d={diagram.tracks[0].path}
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="16"
+                    strokeLinecap="round"
+                  />
+                </mask>
               </defs>
-              <rect width="720" height="410" fill={`url(#${snowGradId})`} opacity="0" />
+
               <line x1="360" y1="42" x2="360" y2="386" stroke="#8fb1d1" strokeWidth="1.2" strokeDasharray="4 6" opacity="0.55" />
 
               {/* Faint ghost tracks */}
-              <g strokeLinecap="round" fill="none" opacity="0.26">
+              <g strokeLinecap="round" fill="none" opacity="0.25">
                 <path ref={pathARef} d={diagram.tracks[0].path} stroke="#466076" strokeWidth="5" strokeDasharray="9 10" />
                 <path ref={pathBRef} d={diagram.tracks[1].path} stroke="#1754df" strokeWidth="7" />
               </g>
 
-              {/* Progressively drawn active trails */}
+              {/* Progressively revealed trails: left stays truly dashed via mask, right stays solid */}
               <g strokeLinecap="round" fill="none">
-                <path ref={drawARef} d={diagram.tracks[0].path} stroke="#526e84" strokeWidth="5.5" />
+                <path
+                  d={diagram.tracks[0].path}
+                  stroke="#526e84"
+                  strokeWidth="5.5"
+                  strokeDasharray="9 10"
+                  mask={`url(#${maskId})`}
+                />
                 <path ref={drawBRef} d={diagram.tracks[1].path} stroke="#1754df" strokeWidth="7.5" />
               </g>
 
-              {/* Highlight halo around reference rider */}
-              <circle
-                ref={pulseBRef}
-                cx="504"
-                cy="67"
-                r="34"
-                fill="#1754df"
-                opacity="0.14"
-              />
+              <circle ref={pulseBRef} cx="504" cy="67" r="34" fill="#1754df" opacity="0.14" />
 
               <g ref={boardARef}>
                 <use href={`#${boardSymId}`} />
@@ -455,7 +513,6 @@ export function ExplainerModal({
                 <use href={`#${boardSymId}`} />
               </g>
 
-              {/* Compact inline legend inside SVG */}
               <g fontSize="14" fontWeight="700" fontFamily="sans-serif">
                 <rect x="82" y="18" width="196" height="28" rx="14" fill="#ffffff" fillOpacity="0.88" />
                 <line x1="98" y1="32" x2="120" y2="32" stroke="#526e84" strokeWidth="3.2" strokeDasharray="5 4" />
@@ -468,13 +525,15 @@ export function ExplainerModal({
             </svg>
           </div>
 
-          {/* Right: live board edge / weight / nose direction HUD */}
           <div className="explainer-hud" aria-label="实时姿态示意">
-            <div className="hud-card">
-              <div className="hud-label">板刃状态（参考线）</div>
-              <svg viewBox="0 0 180 68" className="hud-svg" aria-hidden="true">
-                <line x1="14" y1="54" x2="166" y2="54" stroke="#5b7a96" strokeWidth="2" strokeDasharray="4 4" />
-                <g transform={`translate(90 42) rotate(${(-edgeTilt).toFixed(1)})`}>
+            <div className="hud-card hud-card-edge">
+              <div className="hud-label">
+                <span>板刃状态</span>
+                <span className="hud-sub">{isAcrossSlope ? '单刃示意' : '左脚在前示意'}</span>
+              </div>
+              <svg viewBox="0 0 180 62" className="hud-svg" aria-hidden="true">
+                <line x1="14" y1="49" x2="166" y2="49" stroke="#5b7a96" strokeWidth="2" strokeDasharray="4 4" />
+                <g transform={`translate(90 38) rotate(${(-edgeTilt).toFixed(1)})`}>
                   <rect x="-48" y="-6" width="96" height="12" rx="6" fill="#e6f1fb" stroke="#1754df" strokeWidth="2.5" />
                   <circle cx="-40" cy="0" r="4" fill={activeSeg.edge === 'heel' ? '#fc672b' : '#7b99b5'} />
                   <circle cx="40" cy="0" r="4" fill={activeSeg.edge === 'toe' ? '#fc672b' : '#7b99b5'} />
@@ -488,7 +547,30 @@ export function ExplainerModal({
               <div className="hud-note">{activeSeg.edgeNote}</div>
             </div>
 
-            <div className="hud-card">
+            <div className="hud-card hud-card-dir">
+              <div className="hud-label">
+                <span>{isAcrossSlope ? '滑行方向' : '板头朝向'}</span>
+                <span className="hud-dir-tag" ref={dirLabelRef} />
+              </div>
+              <svg viewBox="0 0 180 60" className="hud-svg" aria-hidden="true">
+                <path d="M26 10 A64 42 0 0 0 154 10" fill="none" stroke="#3c5a75" strokeWidth="1.5" />
+                <line x1="90" y1="10" x2="90" y2="50" stroke="#5b7a96" strokeWidth="1.2" strokeDasharray="3 3" />
+                <g ref={compareArrowRef} transform="translate(90 10) rotate(0)">
+                  <line x1="0" y1="0" x2="0" y2="36" stroke="#9bb3c8" strokeWidth="3" strokeDasharray="4 3" strokeLinecap="round" />
+                </g>
+                <g ref={noseArrowRef} transform="translate(90 10) rotate(0)">
+                  <line x1="0" y1="0" x2="0" y2="38" stroke="#4f8cff" strokeWidth="4" strokeLinecap="round" />
+                  <polygon points="0,44 -5,34 5,34" fill="#4f8cff" />
+                </g>
+                <circle cx="90" cy="10" r="3.5" fill="#ffffff" />
+                <text x="14" y="14" fill="#9bb3c8" fontSize="9">坡侧</text>
+                <text x="146" y="14" fill="#9bb3c8" fontSize="9">坡侧</text>
+                <text x="90" y="58" fill="#9bb3c8" fontSize="8" textAnchor="middle">坡下 ↓</text>
+              </svg>
+              <div className="hud-note">蓝实线=参考 · 灰虚线=对比</div>
+            </div>
+
+            <div className="hud-card hud-card-balance">
               <div className="hud-label">
                 <span>重心分配示意</span>
                 <span className="mono">{frontWeight}% / {backWeight}%</span>
@@ -502,40 +584,14 @@ export function ExplainerModal({
                 <span>后 / 右脚</span>
               </div>
             </div>
-
-            <div className="hud-card">
-              <div className="hud-label">
-                <span>板头朝向</span>
-                <span className="hud-dir-tag">{describeNoseDirection(noseDeg)}</span>
-              </div>
-              <svg viewBox="0 0 180 58" className="hud-svg" aria-hidden="true">
-                <path d="M26 10 A64 42 0 0 0 154 10" fill="none" stroke="#3c5a75" strokeWidth="1.5" />
-                <line x1="90" y1="10" x2="90" y2="52" stroke="#5b7a96" strokeWidth="1.2" strokeDasharray="3 3" />
-                {compareNoseDeg !== undefined && (
-                  <g transform={`translate(90 10) rotate(${(compareNoseDeg - 90).toFixed(1)})`}>
-                    <line x1="0" y1="0" x2="0" y2="38" stroke="#9bb3c8" strokeWidth="3" strokeDasharray="4 3" strokeLinecap="round" />
-                  </g>
-                )}
-                <g transform={`translate(90 10) rotate(${(noseDeg - 90).toFixed(1)})`}>
-                  <line x1="0" y1="0" x2="0" y2="40" stroke="#4f8cff" strokeWidth="4" strokeLinecap="round" />
-                  <polygon points="0,46 -5,36 5,36" fill="#4f8cff" />
-                </g>
-                <circle cx="90" cy="10" r="3.5" fill="#ffffff" />
-                <text x="16" y="14" fill="#9bb3c8" fontSize="9">坡侧</text>
-                <text x="144" y="14" fill="#9bb3c8" fontSize="9">坡侧</text>
-                <text x="90" y="57" fill="#9bb3c8" fontSize="8" textAnchor="middle">坡下 ↓</text>
-              </svg>
-            </div>
           </div>
         </div>
 
-        {/* Synchronized cinema subtitle overlay */}
         <div className="explainer-caption-bar" aria-live="polite" id="explainer-caption">
           <p>{activeSeg.caption}</p>
         </div>
       </div>
 
-      {/* Scrubbable timeline & controls */}
       <div className="explainer-controls">
         <div className="explainer-scrub-row">
           <button
@@ -564,7 +620,7 @@ export function ExplainerModal({
               style={{
                 background: `linear-gradient(to right, var(--blue) ${progressPct}%, var(--line) ${progressPct}%)`,
               }}
-              onChange={(e) => jumpTo(Number(e.target.value), false)}
+              onChange={(e) => jumpTo(Number(e.target.value), false, true)}
             />
             <div className="explainer-ticks" aria-hidden="true">
               {explainer.segments.map((seg) => (
@@ -581,7 +637,7 @@ export function ExplainerModal({
           </span>
         </div>
 
-        <div className="video-tools">
+        <div className="explainer-tools">
           <button
             type="button"
             id="explainer-replay-btn"
@@ -621,12 +677,13 @@ export function ExplainerModal({
               aria-pressed={ttsOn}
               onClick={() => {
                 const next = !ttsOn
+                ttsRef.current = next
                 setTtsOn(next)
                 if (next) {
                   lastSpokenSegRef.current = activeSeg.id
-                  speakCaption(activeSeg.caption, slow)
+                  speakSegment(activeSeg)
                 } else {
-                  cancelSpeech()
+                  clearSpeechState()
                 }
               }}
             >
@@ -637,7 +694,6 @@ export function ExplainerModal({
         </div>
       </div>
 
-      {/* Clickable chapter transcript */}
       <div className="dialog-topic">分秒字幕（点击任意段跳转）</div>
       <div className="explainer-chapters" id="explainer-chapters">
         {explainer.segments.map((seg, idx) => {
@@ -649,11 +705,9 @@ export function ExplainerModal({
               id={`explainer-chapter-${idx}`}
               className={`chapter-btn${isCurrent ? ' is-active' : ''}`}
               aria-current={isCurrent ? 'step' : undefined}
-              onClick={() => jumpTo(seg.startSec, true)}
+              onClick={() => jumpTo(seg.startSec, true, true)}
             >
-              <span className="mono chapter-time">
-                {formatClock(seg.startSec)}
-              </span>
+              <span className="mono chapter-time">{formatClock(seg.startSec)}</span>
               <span className="chapter-text">
                 <strong>{seg.phaseLabel}</strong>
                 <span>{seg.caption}</span>
@@ -671,6 +725,31 @@ export function ExplainerModal({
       )}
 
       <p style={{ fontSize: 12, color: 'var(--quiet)' }}>{explainer.sourceCredit}</p>
+    </>
+  )
+}
+
+export function ExplainerModal({
+  open,
+  lessonId,
+  diagram,
+  explainer,
+  onClose,
+}: ExplainerModalProps) {
+  return (
+    <AppDialog
+      open={open && Boolean(explainer && diagram)}
+      title={explainer?.title ?? ''}
+      onClose={() => {
+        cancelSpeech()
+        onClose()
+      }}
+      wide
+      id="explainer-modal"
+    >
+      {open && diagram && explainer && (
+        <ExplainerBody key={lessonId} lessonId={lessonId} diagram={diagram} explainer={explainer} />
+      )}
     </AppDialog>
   )
 }

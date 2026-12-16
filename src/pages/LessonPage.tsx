@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 import { Icon, VideoThumbArt } from '../components/Icons.tsx'
-import { SlopeDiagram } from '../components/SlopeDiagram.tsx'
+import { SlopeDiagram, type SlopeDiagramHandle } from '../components/SlopeDiagram.tsx'
 import { TEXTBOOKS } from '../data/textbooks.ts'
 import { formatBytes } from '../engine/offline.ts'
 import type {
@@ -14,6 +14,7 @@ import type {
 interface LessonPageProps {
   lesson: LessonPack | null
   catalogItem: LessonCatalogItem
+  fallbackShortTitle?: string
   loading: boolean
   loadError: string | null
   loadSource: 'network' | 'cache' | null
@@ -34,6 +35,7 @@ interface LessonPageProps {
 export function LessonPage({
   lesson,
   catalogItem,
+  fallbackShortTitle,
   loading,
   loadError,
   loadSource,
@@ -50,15 +52,15 @@ export function LessonPage({
   onOpenSaveOffline,
   onRetryLoad,
 }: LessonPageProps) {
-  const [pauseSignal, setPauseSignal] = useState(0)
+  const diagramRef = useRef<SlopeDiagramHandle | null>(null)
 
   const handleOpenExplainer = () => {
-    setPauseSignal((n) => n + 1)
+    diagramRef.current?.pause()
     onOpenExplainer()
   }
 
   const handleOpenRef = (idx: number) => {
-    setPauseSignal((n) => n + 1)
+    diagramRef.current?.pause()
     onOpenReference(idx)
   }
 
@@ -166,11 +168,12 @@ export function LessonPage({
 
       <div className="lesson-layout">
         <SlopeDiagram
+          key={lesson.id}
+          ref={diagramRef}
           lessonId={lesson.id}
           diagram={lesson.diagram}
           phaseIndex={safePhase.index}
           onPhaseChange={onPhaseChange}
-          pauseSignal={pauseSignal}
         />
 
         <div className="explain">
@@ -310,7 +313,7 @@ export function LessonPage({
                 className="link-btn"
                 onClick={() => onOpenLesson(lesson.fallbackLessonId!)}
               >
-                先回看前置课程（{lesson.fallbackLessonId}） →
+                先回看《{fallbackShortTitle ?? lesson.fallbackLessonId}》 →
               </button>
             </div>
           )}

@@ -12,6 +12,7 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
     const published = new Set<string>(PUBLISHED_LESSON_IDS)
 
     for (const lesson of ALL_LESSONS) {
+      expect(lesson.version).toBe('0.2.0')
       expect(lesson.diagram.tracks).toHaveLength(2)
       expect(lesson.diagram.phases).toHaveLength(3)
       expect(lesson.explainer.durationSec).toBeGreaterThanOrEqual(10)
@@ -50,8 +51,10 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
     expect(d2.explainer.title).toBe('把 S 弯拆开看')
   })
 
-  it('enforces B4 as preview_and_coach mode only', () => {
+  it('enforces B4 as preview_and_coach mode with across_slope board orientation and C5 toe->flat->heel edges', () => {
     expect(LESSON_MAP.B4.practiceMode).toBe('preview_and_coach')
+    expect(LESSON_MAP.B4.diagram.tracks.every((t) => t.boardOrientation === 'across_slope')).toBe(true)
+    expect(LESSON_MAP.C5.explainer.segments.map((s) => s.edge)).toEqual(['toe', 'flat', 'heel', 'heel'])
   })
 
   it('keeps public/lessons JSON packs generated and free of .mp4/.pdf', () => {
