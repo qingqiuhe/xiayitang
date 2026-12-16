@@ -2408,6 +2408,10 @@ dialog.app-dialog::backdrop {
   max-height: 62px;
 }
 
+.hud-card-edge .hud-svg {
+  max-height: 70px;
+}
+
 .hud-edge-pills {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2698,6 +2702,10 @@ dialog.app-dialog::backdrop {
     max-height: 48px;
   }
 
+  .hud-card-edge .hud-svg {
+    max-height: 54px;
+  }
+
   .hud-edge-pills span {
     white-space: nowrap;
     font-size: 10px;
@@ -2729,6 +2737,16 @@ dialog.app-dialog::backdrop {
 
   .hud-label {
     font-size: 10px;
+  }
+
+  .hud-label span {
+    white-space: nowrap;
+  }
+
+  .hud-card-dir .hud-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
   }
 
   .hud-dir-tag {

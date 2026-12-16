@@ -51,7 +51,7 @@ export function registerServiceWorker(): void {
     return
   }
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {
       // Service worker unavailable; offline check will report accurately.
     })
   })

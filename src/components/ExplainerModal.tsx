@@ -531,8 +531,8 @@ function ExplainerBody({ lessonId, diagram, explainer }: ExplainerBodyProps) {
                 <span>板刃状态</span>
                 <span className="hud-sub">{isAcrossSlope ? '单刃示意' : '左脚在前示意'}</span>
               </div>
-              <svg viewBox="0 0 180 62" className="hud-svg" aria-hidden="true">
-                <line x1="14" y1="49" x2="166" y2="49" stroke="#5b7a96" strokeWidth="2" strokeDasharray="4 4" />
+              <svg viewBox="0 0 180 76" className="hud-svg" aria-hidden="true">
+                <line x1="14" y1="52" x2="166" y2="52" stroke="#5b7a96" strokeWidth="2" strokeDasharray="4 4" />
                 <g transform={`translate(90 38) rotate(${(-edgeTilt).toFixed(1)})`}>
                   <rect x="-48" y="-6" width="96" height="12" rx="6" fill="#e6f1fb" stroke="#1754df" strokeWidth="2.5" />
                   <circle cx="-40" cy="0" r="4" fill={activeSeg.edge === 'heel' ? '#fc672b' : '#7b99b5'} />
