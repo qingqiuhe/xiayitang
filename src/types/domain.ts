@@ -76,22 +76,44 @@ export interface DiagramSpec {
   phases: [DiagramPhase, DiagramPhase, DiagramPhase]
 }
 
-export interface VideoClipSpec {
-  status: 'verified_local' | 'unverified_pending'
+export type EdgeState = 'heel' | 'flat' | 'toe'
+
+export interface ExplainerSegment {
+  id: string
+  startSec: number
+  endSec: number
+  phaseLabel: string
+  caption: string
+  /** Normalized progress t (0..1) along the diagram tracks at segment start and end. */
+  tStart: number
+  tEnd: number
+  /** Active working edge shown on the cross-section gauge for the reference track. */
+  edge: EdgeState
+  /** Board tilt in degrees (-45..45; positive = heel edge up on toes, negative = toe edge). */
+  edgeTilt: number
+  /** Percentage of weight on lead/left foot (0..100). */
+  frontWeight: number
+  /** Reference track board nose angle in degrees (90 = straight downhill, 0/180 = across slope). */
+  noseDeg: number
+  /** Optional comparison track board nose angle for side-by-side dial display. */
+  compareNoseDeg?: number
+  /** Optional short badge label (e.g. beat count "1 · 2 · 3"). */
+  badge?: string
+  /** Optional key hint highlighted beside the edge gauge. */
+  edgeNote: string
+}
+
+export interface ExplainerSpec {
   title: string
-  lessonLabel: string
-  author?: string
-  sourceVersion?: string
-  expectedFilenameHint?: string
-  /** Case-insensitive tokens used to detect whether the picked local file matches the verified cut. */
-  matchTokens?: string[]
-  startSec?: number
-  endSec?: number
-  timeLabel?: string
-  footageType?: '室内讲解' | '雪上示范' | '图解讲解'
+  eyebrow: string
+  durationSec: number
+  durationLabel: string
+  /** Short honest note clarifying this is an original schematic animation, not on-snow footage. */
+  disclaimer: string
   summary: string
   cueDistinctionNote?: string
-  scope: string
+  sourceCredit: string
+  segments: ExplainerSegment[]
 }
 
 export interface LessonReference {
@@ -173,7 +195,7 @@ export interface LessonPack {
   fallbackHint: string
   commonQuestions: string[]
   diagram: DiagramSpec
-  video: VideoClipSpec
+  explainer: ExplainerSpec
   references: LessonReference[]
   snowCard: SnowCardSpec
   reviewPrompt: string

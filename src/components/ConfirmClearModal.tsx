@@ -31,7 +31,7 @@ export function ConfirmClearModal({
     >
       {step === 1 ? (
         <>
-          <p>此操作仅影响当前浏览器，不会修改你电脑或手机里的教学视频与 PDF 文件。将清除以下内容：</p>
+          <p>此操作仅影响当前浏览器里保存的记录与缓存，不会影响你设备上的其他文件。将清除以下内容：</p>
           <ul className="bullet-list">
             <li>
               <strong>{logCount} 条</strong>练习复盘记录及历史建议快照（清除后无法恢复，如需留存请先导出 JSON）

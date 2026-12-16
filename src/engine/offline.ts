@@ -9,8 +9,8 @@ import {
 } from '../types/domain.ts'
 import { loadOfflineMeta, saveOfflineMeta, type OfflineMetaEntry } from './storage.ts'
 
-export const SHELL_CACHE_NAME = 'xiayitang-shell-v2'
-export const LESSON_CACHE_NAME = 'xiayitang-lessons-v1'
+export const SHELL_CACHE_NAME = 'xiayitang-shell-v3'
+export const LESSON_CACHE_NAME = 'xiayitang-lessons-v2'
 
 interface ShellManifest {
   version: string
@@ -67,6 +67,9 @@ export function isValidLessonPack(data: unknown, expectedId?: LessonId): data is
   const d = o.diagram as Record<string, unknown>
   if (!Array.isArray(d.phases) || d.phases.length !== 3) return false
   if (!Array.isArray(d.tracks) || d.tracks.length !== 2) return false
+  if (!o.explainer || typeof o.explainer !== 'object') return false
+  const ex = o.explainer as Record<string, unknown>
+  if (!Array.isArray(ex.segments) || ex.segments.length < 2) return false
   if (!Array.isArray(o.rules) || o.rules.length < 4) return false
   if (!o.snowCard || typeof o.snowCard !== 'object') return false
   return true
@@ -173,12 +176,12 @@ export async function estimateLessonSave(
     includes: [
       `《${item.shortTitle}》完整文字讲解与前置条件`,
       '三阶段俯视路线图数据与文字替代说明',
+      '内置原创动态拆解演示与分秒字幕（点开即播，无需额外视频文件）',
       '雪场练习卡、安全暂停条件与本课全部复盘规则',
       'CASI 教材书名、章节、印刷页码与中文摘要',
       ...(shellAlreadyCached ? [] : ['应用页面框架（首次保存后其他课程共用）']),
     ],
     excludes: [
-      '教学视频文件（需在个人本机自行选择播放）',
       'CASI 教材 PDF 原文与外部在线网页',
       '雪道安全守则外部网页链接（核心安全提示已内嵌在卡内）',
     ],

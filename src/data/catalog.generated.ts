@@ -34,8 +34,8 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "后刃推坡停不稳",
         "前刃推坡停不稳"
       ],
-      "bytes": 15400,
-      "sha256": "d63429aad3e80366a08e0e492ea6e477290f28a6860a818f006be08e843d5f03",
+      "bytes": 17431,
+      "sha256": "70b7b5e27c735abd4c4a8d17d2c1172438bcadaa41587e558454812bc4ee1157",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
@@ -66,8 +66,8 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "S弯连不起来",
         "不敢换刃"
       ],
-      "bytes": 15508,
-      "sha256": "0cf3d3d648f24aaecc6ac1e4122a346d16298451e9e6316a266c1bccb1bd42a4",
+      "bytes": 17520,
+      "sha256": "c468c099a575a1f921b2c2c4670350360ba783f72dd1a5f43b13dd13df8389a8",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
@@ -96,8 +96,8 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "看懂一个弯",
         "过滚落线是什么意思"
       ],
-      "bytes": 13339,
-      "sha256": "ed90aaf24e2998b09a6eda2935b3b41c46f1e77b01e1c6a9d379d419165f4a8f",
+      "bytes": 15289,
+      "sha256": "53dd00f7b42482908aba2c290daaad0b3048304356b963a2777052c92e75effc",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
@@ -129,8 +129,8 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "S弯越来越快",
         "出弯加速"
       ],
-      "bytes": 16581,
-      "sha256": "2802138498be2d56c70c238d70e420d633b39fce4bbad08e7b8346bdefd3d546",
+      "bytes": 18363,
+      "sha256": "3b74253ac729240fddb6098ed85e6b42b40e32b7802281caf134b203a99a1c94",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
@@ -162,8 +162,8 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "只怕一侧弯",
         "有一边总是滑不好"
       ],
-      "bytes": 14555,
-      "sha256": "dc93ad57b8ae77bcce0b9de4768fcf22b7bb9915cbc107c091ce4b886bcdd6a0",
+      "bytes": 16726,
+      "sha256": "7eb6fe7ce92d5590b33efe0f092d11fd588777e906ec127f907051ba399bcc87",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     },
@@ -193,8 +193,8 @@ export const BUNDLED_CATALOG: LessonCatalog = {
         "左右用时不一样",
         "数数练对称"
       ],
-      "bytes": 14839,
-      "sha256": "c84917737e9ee518d960eb0533a2265ed63a9c1852f085b48bbfb92729b92c44",
+      "bytes": 16820,
+      "sha256": "a454777a9c6bd281392905f1b55eede874c9297479f3b7ed594b89644b22e84d",
       "withdrawn": false,
       "reviewStatus": "待雪上复核（内部评审）"
     }

@@ -9,7 +9,7 @@ export const TEXTBOOKS: Record<TextbookCode, TextbookMeta> = {
     edition: '2025 年 10 月更新版（29 页）',
     fileId: 'Level1_4Day_Translated_EN-CHN_CourseGuide',
     pages: 29,
-    distributionNote: '本应用仅保留章节、印刷页码与原创中文摘要，不随公开包分发教材 PDF。如需查看原文，可自行选择本机持有的 PDF。',
+    distributionNote: '本应用仅保留章节、印刷页码与原创中文摘要，不随公开包分发教材 PDF 原文。',
   },
   RG: {
     code: 'RG',
@@ -20,7 +20,7 @@ export const TEXTBOOKS: Record<TextbookCode, TextbookMeta> = {
     fileId: 'CASI_Reference_Guide_2021',
     pages: 192,
     onlineBaseUrl: 'https://members.casi-acms.com/documents/Ref_Guide.pdf',
-    distributionNote: '支持在线打开 CASI 公开页面或选择本机持有的 PDF；断网或页码跳转受限时，请按下方章节与印刷页码手动查阅。',
+    distributionNote: '支持在线打开 CASI 公开页面；断网或页码跳转受限时，请按下方章节与印刷页码查阅。',
   },
   L2: {
     code: 'L2',
@@ -30,7 +30,7 @@ export const TEXTBOOKS: Record<TextbookCode, TextbookMeta> = {
     edition: '2025 年 10 月更新版（38 页）',
     fileId: 'Level2_5Day_Translated_EN-CHN_CourseGuide',
     pages: 38,
-    distributionNote: '本应用仅保留章节、印刷页码与原创中文摘要，不随公开包分发教材 PDF。如需查看原文，可自行选择本机持有的 PDF。',
+    distributionNote: '本应用仅保留章节、印刷页码与原创中文摘要，不随公开包分发教材 PDF 原文。',
   },
 }
 

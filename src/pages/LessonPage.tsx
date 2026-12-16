@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Icon, VideoThumbArt } from '../components/Icons.tsx'
 import { SlopeDiagram } from '../components/SlopeDiagram.tsx'
-import type { LocalVideoSession } from '../components/VideoModal.tsx'
 import { TEXTBOOKS } from '../data/textbooks.ts'
 import { formatBytes } from '../engine/offline.ts'
 import type {
@@ -23,11 +22,10 @@ interface LessonPageProps {
   offlineStatus: OfflineLessonStatus
   isOnline: boolean
   safety: SafetyStatus
-  videoSession: LocalVideoSession | null
   onBackHome: () => void
   onOpenLesson: (id: LessonId) => void
   onOpenSnow: (id: LessonId) => void
-  onOpenVideo: () => void
+  onOpenExplainer: () => void
   onOpenReference: (refIndex: number) => void
   onOpenSaveOffline: (item: LessonCatalogItem) => void
   onRetryLoad: () => void
@@ -44,20 +42,19 @@ export function LessonPage({
   offlineStatus,
   isOnline,
   safety,
-  videoSession,
   onBackHome,
   onOpenLesson,
   onOpenSnow,
-  onOpenVideo,
+  onOpenExplainer,
   onOpenReference,
   onOpenSaveOffline,
   onRetryLoad,
 }: LessonPageProps) {
   const [pauseSignal, setPauseSignal] = useState(0)
 
-  const handleOpenVideo = () => {
+  const handleOpenExplainer = () => {
     setPauseSignal((n) => n + 1)
-    onOpenVideo()
+    onOpenExplainer()
   }
 
   const handleOpenRef = (idx: number) => {
@@ -118,7 +115,6 @@ export function LessonPage({
   }
 
   const safePhase = lesson.diagram.phases[phaseIndex] ?? lesson.diagram.phases[lesson.diagram.defaultPhase]
-  const hasVerifiedVideo = lesson.video.status === 'verified_local'
 
   return (
     <section id="page-learn" className="wrap">
@@ -192,30 +188,22 @@ export function LessonPage({
 
           <button
             type="button"
-            id="open-video-btn"
+            id="open-explainer-btn"
             className="clip-row"
-            onClick={handleOpenVideo}
+            onClick={handleOpenExplainer}
           >
             <span className="clip-thumb" aria-hidden="true">
-              <VideoThumbArt hasClip={hasVerifiedVideo} />
+              <VideoThumbArt hasClip />
               <span className="clip-play-dot">
                 <Icon name="play" />
               </span>
             </span>
             <span className="clip-meta">
-              <small>{lesson.video.lessonLabel}</small>
-              <span className="clip-title">{lesson.video.title}</span>
+              <small>{lesson.explainer.eyebrow}</small>
+              <span className="clip-title">{lesson.explainer.title}</span>
               <span className="clip-time">
-                {lesson.video.timeLabel ? (
-                  <span className="mono">{lesson.video.timeLabel}</span>
-                ) : (
-                  <small>查看摘要说明</small>
-                )}
-                {hasVerifiedVideo && (
-                  <span className={`badge ${videoSession ? 'badge-ok' : 'badge-neutral'}`}>
-                    {videoSession ? '已载入本机视频' : '需本机视频'}
-                  </span>
-                )}
+                <span className="mono">{lesson.explainer.durationLabel}</span>
+                <span className="badge badge-ok">点开即播 · 离线</span>
               </span>
             </span>
             <Icon name="next" className="ico clip-chevron" />
@@ -295,7 +283,7 @@ export function LessonPage({
           })}
         </div>
         <p className="fine">
-          练习卡和路线图为自学整理。视频讲解、教材要点和个人复盘分别标注；没有视频也能读图并完成练习。
+          练习卡、路线图与动态拆解均为自学整理。动态拆解、教材要点和个人复盘分别标注，离线即可完整使用。
         </p>
       </section>
 

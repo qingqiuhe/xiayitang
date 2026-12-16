@@ -4,8 +4,8 @@
 // src/engine/offline.ts (with explicit save + read-back verification and cache fallback) so
 // unsaved lessons are never silently cached and online fetches bypass SW re-proxying.
 
-const SHELL_CACHE = 'xiayitang-shell-v2'
-const LESSON_CACHE = 'xiayitang-lessons-v1'
+const SHELL_CACHE = 'xiayitang-shell-v3'
+const LESSON_CACHE = 'xiayitang-lessons-v2'
 const KNOWN_CACHES = new Set([SHELL_CACHE, LESSON_CACHE])
 
 self.addEventListener('install', (event) => {

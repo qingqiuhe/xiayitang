@@ -7,7 +7,7 @@ import { ReviewModal } from './components/ReviewModal.tsx'
 import { SafetyResumeModal } from './components/SafetyResumeModal.tsx'
 import { SaveOfflineModal } from './components/SaveOfflineModal.tsx'
 import { Toast, type ToastMessage } from './components/Toast.tsx'
-import { VideoModal, type LocalVideoSession } from './components/VideoModal.tsx'
+import { ExplainerModal } from './components/ExplainerModal.tsx'
 import { BUNDLED_CATALOG } from './data/catalog.generated.ts'
 import {
   clearAllLessonCaches,
@@ -48,7 +48,6 @@ import {
   type OnboardingStopAnswer,
   type PageRoute,
   type PracticeLog,
-  type TextbookCode,
   type UserPrefs,
 } from './types/domain.ts'
 
@@ -143,12 +142,6 @@ export function App() {
   const [clearModalOpen, setClearModalOpen] = useState(false)
   const [toast, setToast] = useState<ToastMessage | null>(null)
 
-  // Personal local media object URLs (session-only, never uploaded)
-  const [videoSession, setVideoSession] = useState<LocalVideoSession | null>(null)
-  const [localPdfUrls, setLocalPdfUrls] = useState<
-    Partial<Record<TextbookCode, { url: string; filename: string }>>
-  >({})
-
   const toastSeq = useRef(1)
   const showToast = useCallback(
     (text: string, tone: 'info' | 'warn' = 'info', action?: { label: string; onAction: () => void }) => {
@@ -160,23 +153,6 @@ export function App() {
         actionLabel: action?.label,
         onAction: action?.onAction,
       })
-    },
-    [],
-  )
-
-  // Revoke object URLs on unmount
-  const videoUrlRef = useRef<string | null>(null)
-  const pdfUrlsRef = useRef<string[]>([])
-  useEffect(() => {
-    videoUrlRef.current = videoSession?.url ?? null
-  }, [videoSession])
-  useEffect(() => {
-    pdfUrlsRef.current = Object.values(localPdfUrls).map((v) => v.url)
-  }, [localPdfUrls])
-  useEffect(
-    () => () => {
-      if (videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current)
-      for (const u of pdfUrlsRef.current) URL.revokeObjectURL(u)
     },
     [],
   )
@@ -631,21 +607,6 @@ export function App() {
     showToast('已清除本机全部记录、偏好与离线缓存，已回到首次使用状态。')
   }
 
-  const handleSelectLocalVideo = (file: File) => {
-    if (videoSession?.url) URL.revokeObjectURL(videoSession.url)
-    const url = URL.createObjectURL(file)
-    setVideoSession({ url, filename: file.name, duration: null })
-  }
-
-  const handleSelectLocalPdf = (code: TextbookCode, file: File) => {
-    setLocalPdfUrls((prev) => {
-      const old = prev[code]
-      if (old) URL.revokeObjectURL(old.url)
-      return { ...prev, [code]: { url: URL.createObjectURL(file), filename: file.name } }
-    })
-    showToast(`已在本机载入 ${code} PDF（仅当前会话本机查看，不上传）。`)
-  }
-
   const currentLessonMatches = loadedLesson && loadedLesson.id === activeLessonId ? loadedLesson : null
   const currentPhaseIndex =
     prefs.lastPhaseByLesson[activeLessonId] ??
@@ -708,11 +669,10 @@ export function App() {
             offlineStatus={offlineMap[activeLessonId]}
             isOnline={isOnline}
             safety={safety}
-            videoSession={videoSession}
             onBackHome={() => navigate('home')}
             onOpenLesson={handleOpenLesson}
             onOpenSnow={handleOpenSnow}
-            onOpenVideo={() => setVideoOpen(true)}
+            onOpenExplainer={() => setVideoOpen(true)}
             onOpenReference={(idx) => setRefIndexOpen(idx)}
             onOpenSaveOffline={handleOpenSaveOffline}
             onRetryLoad={() => setLoadNonce((n) => n + 1)}
@@ -776,14 +736,11 @@ export function App() {
         onSkip={handleOnboardingSkip}
       />
 
-      <VideoModal
+      <ExplainerModal
         open={videoOpen}
-        clip={currentLessonMatches?.video ?? null}
-        videoSession={videoSession}
-        onSelectLocalVideo={handleSelectLocalVideo}
-        onUpdateDuration={(duration) =>
-          setVideoSession((prev) => (prev ? { ...prev, duration } : prev))
-        }
+        lessonId={activeLessonId}
+        diagram={currentLessonMatches?.diagram ?? null}
+        explainer={currentLessonMatches?.explainer ?? null}
         onClose={() => setVideoOpen(false)}
       />
 
@@ -795,8 +752,6 @@ export function App() {
             : null
         }
         isOnline={isOnline}
-        localPdfUrls={localPdfUrls}
-        onSelectLocalPdf={handleSelectLocalPdf}
         onClose={() => setRefIndexOpen(null)}
       />
 

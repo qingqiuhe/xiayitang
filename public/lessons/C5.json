@@ -109,12 +109,75 @@
       }
     ]
   },
-  "video": {
-    "status": "unverified_pending",
-    "title": "暂未绑定经核对的视频片段",
-    "lessonLabel": "视频片段 · 待教研核对",
-    "summary": "为避免引用错段，本课暂未绑定视频时间戳。请结合上方“稳住第一弯 → 过线换刃 → 立稳第二弯”路线图与下方 CASI 教材页码阅读。",
-    "scope": "无绑定片段 · 不自动定位"
+  "explainer": {
+    "title": "12 秒看懂换刃三步与衔接",
+    "eyebrow": "动态拆解 · 原创图解演示",
+    "durationSec": 12,
+    "durationLabel": "00:12",
+    "disclaimer": "原创图解示意 · 非雪上实拍，不代表实际速度",
+    "summary": "对比弯间急停与顺畅衔接的差异，展示「原刃 → 过滚落线短暂放平 → 立稳新刃」的换刃顺序，以及完成第一个弯后再接第二个弯的节奏。",
+    "sourceCredit": "依据 CASI 一级课程指南第 22 页、技术手册第 83–86 页原创整理。",
+    "segments": [
+      {
+        "id": "c5-s1",
+        "startSec": 0,
+        "endSec": 3,
+        "phaseLabel": "稳住第一弯",
+        "caption": "先完成第一个弯并确认速度可控，留一小段横滑缓冲，别急着翻刃。",
+        "tStart": 0,
+        "tEnd": 0.34,
+        "edge": "heel",
+        "edgeTilt": 30,
+        "frontWeight": 54,
+        "noseDeg": 148,
+        "badge": "稳",
+        "edgeNote": "旧刃收稳，速度可控"
+      },
+      {
+        "id": "c5-s2",
+        "startSec": 3,
+        "endSec": 6,
+        "phaseLabel": "过线放平",
+        "caption": "视线看往新方向，重心略向前脚（约 60%），让雪板在滚落线短暂放平。",
+        "tStart": 0.34,
+        "tEnd": 0.56,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 60,
+        "noseDeg": 90,
+        "badge": "平",
+        "edgeNote": "原刃 → 平板（短暂放平）"
+      },
+      {
+        "id": "c5-s3",
+        "startSec": 6,
+        "endSec": 9,
+        "phaseLabel": "立稳新刃",
+        "caption": "顺势立上新刃进入第二个弯，避免突然甩板尾，也别把重心退回后脚。",
+        "tStart": 0.56,
+        "tEnd": 0.82,
+        "edge": "toe",
+        "edgeTilt": -30,
+        "frontWeight": 58,
+        "noseDeg": 34,
+        "badge": "新刃",
+        "edgeNote": "平板 → 新刃，平稳立稳"
+      },
+      {
+        "id": "c5-s4",
+        "startSec": 9,
+        "endSec": 12,
+        "phaseLabel": "收弯停稳",
+        "caption": "重心收回双脚均衡，带出第二个弯并留出停板空间。先只以连两个弯为目标。",
+        "tStart": 0.82,
+        "tEnd": 0.99,
+        "edge": "toe",
+        "edgeTilt": -38,
+        "frontWeight": 50,
+        "noseDeg": 10,
+        "edgeNote": "双脚均衡，随时可停"
+      }
+    ]
   },
   "references": [
     {

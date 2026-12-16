@@ -30,6 +30,12 @@ function validateLesson(lesson: LessonPack, publishedSet: Set<string>) {
   assert(lesson.ruleVersion, `${lesson.id}: missing ruleVersion`)
   assert(lesson.diagram.tracks.length === 2, `${lesson.id}: must have 2 diagram tracks`)
   assert(lesson.diagram.phases.length === 3, `${lesson.id}: must have 3 diagram phases`)
+  assert(lesson.explainer && lesson.explainer.durationSec > 0, `${lesson.id}: missing explainer`)
+  assert(lesson.explainer.segments.length >= 2, `${lesson.id}: explainer needs at least 2 segments`)
+  for (const seg of lesson.explainer.segments) {
+    assert(seg.startSec >= 0 && seg.endSec > seg.startSec && seg.endSec <= lesson.explainer.durationSec, `${lesson.id}/${seg.id}: invalid segment time range`)
+    assert(seg.caption.trim().length > 0, `${lesson.id}/${seg.id}: empty caption`)
+  }
   assert(lesson.references.length >= 1, `${lesson.id}: must have at least 1 reference`)
   assert(lesson.rules.length >= 4, `${lesson.id}: must have review rules`)
   assert(

@@ -29,6 +29,8 @@ export type IconName =
   | 'offline'
   | 'refresh'
   | 'external'
+  | 'volume'
+  | 'volumeOff'
 
 export function Icon({ name, className = 'ico' }: { name: IconName; className?: string }) {
   switch (name) {
@@ -147,6 +149,20 @@ export function Icon({ name, className = 'ico' }: { name: IconName; className?: 
       return (
         <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14 4h6v6M10 14 20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+        </svg>
+      )
+    case 'volume':
+      return (
+        <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4Z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+        </svg>
+      )
+    case 'volumeOff':
+      return (
+        <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4Z" />
+          <path d="m16 9 6 6m0-6-6 6" />
         </svg>
       )
   }

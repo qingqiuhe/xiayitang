@@ -169,7 +169,8 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
     const est1 = await estimateLessonSave(d2Item)
     expect(est1.shellAlreadyCached).toBe(false)
     expect(est1.totalBytes).toBe(d2Item.bytes + SHELL_MANIFEST.totalBytes)
-    expect(est1.excludes.some((x) => x.includes('视频'))).toBe(true)
+    expect(est1.includes.some((x) => x.includes('动态拆解'))).toBe(true)
+    expect(est1.excludes.some((x) => x.includes('PDF'))).toBe(true)
 
     const saved = await saveLessonOffline('D2', d2Item)
     expect(saved.ok).toBe(true)

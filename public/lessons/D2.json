@@ -92,24 +92,78 @@
       }
     ]
   },
-  "video": {
-    "status": "verified_local",
+  "explainer": {
     "title": "把 S 弯拆开看",
-    "lessonLabel": "视频第 11 课 · 室内讲解",
-    "author": "可蓝超爱滑雪",
-    "sourceVersion": "《单板滑雪进阶教程》（Mel-Band RoFormer 人声版）第 11 课",
-    "expectedFilenameHint": "单板滑雪进阶教程（Mel-Band RoFormer 人声版）.mp4",
-    "matchTokens": [
-      "单板滑雪进阶教程",
-      "人声"
-    ],
-    "startSec": 2681,
-    "endSec": 2691,
-    "timeLabel": "44:41 – 44:51",
-    "footageType": "室内讲解",
-    "summary": "本片段为室内讲解（非雪上示范），作者把 S 弯拆成换刃和滑行两部分。看完回到路线图，找出换刃前雪板往哪个方向走。弯尾控速的练法来自对 CASI 教材的整理。",
-    "cueDistinctionNote": "提示区分：若视频中出现“蹲起蹲”等动作口诀，属于作者的体感提示，而非本课必做动作或判断标准。请以实际地形、教材要点及现场教练观察为准。",
-    "scope": "个人本机播放 · 未随公开包分发，不在后台上传"
+    "eyebrow": "10 秒动态拆解 · 原创图解",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非原视频画面或雪上实拍，不代表实际速度",
+    "summary": "将 S 弯拆成“换刃”和“滑行”两步，对比两条路线在入弯、顺坡与出弯的板头朝向差异。弯尾控速的观察切入点整理自 CASI 教材。",
+    "cueDistinctionNote": "提示区分：不同教程常提到的“蹲起蹲”等口诀属于作者的体感提示，而非本课必做动作或判断标准。雪况、坡度和用刃都会影响速度，不能仅凭“滑得快”断定换刃过早。",
+    "sourceCredit": "拆解视角参考《单板滑雪进阶教程》（可蓝超爱滑雪）第 11 课 44:41–44:51 室内讲解；弯尾控速依据 CASI 一级第 22 页与技术手册第 87–88 页原创绘制。",
+    "segments": [
+      {
+        "id": "d2-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "01 入弯",
+        "caption": "把 S 弯拆成“换刃”和“滑行”。两条路线在入弯时都会逐渐转向坡下。",
+        "tStart": 0,
+        "tEnd": 0.14,
+        "edge": "flat",
+        "edgeTilt": 8,
+        "frontWeight": 56,
+        "noseDeg": 32,
+        "compareNoseDeg": 56,
+        "edgeNote": "两条路线均开始转向坡下"
+      },
+      {
+        "id": "d2-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "02 顺坡",
+        "caption": "板头指向坡下时，两条路线都会加速。先别把这一瞬间的加速直接当成失控。",
+        "tStart": 0.14,
+        "tEnd": 0.3,
+        "edge": "toe",
+        "edgeTilt": -22,
+        "frontWeight": 55,
+        "noseDeg": 90,
+        "compareNoseDeg": 90,
+        "edgeNote": "顺坡段均会自然加速"
+      },
+      {
+        "id": "d2-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "03 出弯对比",
+        "caption": "看弯尾：左边虚线板头还朝坡下就切了下一弯；右边实线更圆，转向了坡侧。",
+        "tStart": 0.3,
+        "tEnd": 0.5,
+        "edge": "toe",
+        "edgeTilt": -36,
+        "frontWeight": 52,
+        "noseDeg": 164,
+        "compareNoseDeg": 118,
+        "badge": "看弯尾",
+        "edgeNote": "参考线板头转向坡侧"
+      },
+      {
+        "id": "d2-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "04 上雪观察点",
+        "caption": "换到另一侧同样先看弯尾。停稳后回想：每次出弯速度稳得住吗？哪一侧更快？",
+        "tStart": 0.5,
+        "tEnd": 0.96,
+        "edge": "heel",
+        "edgeTilt": 32,
+        "frontWeight": 52,
+        "noseDeg": 16,
+        "compareNoseDeg": 62,
+        "edgeNote": "对比左右两侧出弯方向"
+      }
+    ]
   },
   "references": [
     {

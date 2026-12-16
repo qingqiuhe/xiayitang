@@ -108,12 +108,79 @@
       }
     ]
   },
-  "video": {
-    "status": "unverified_pending",
-    "title": "暂未绑定经核对的视频片段",
-    "lessonLabel": "视频片段 · 待教研核对",
-    "summary": "为避免引用错段，本课暂未绑定视频时间戳。请结合上方对称性路线图与下方 CASI 教材页码，先用停稳回看雪痕的方式分清两侧差异。",
-    "scope": "无绑定片段 · 不自动定位"
+  "explainer": {
+    "title": "10 秒对比前后刃弯对称性",
+    "eyebrow": "动态拆解 · 原创图解演示",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非雪上实拍，不代表实际速度",
+    "summary": "对比「一侧更早结束（不对称）」与「两侧弧度更接近」的路线差异，展示如何先在安全处停稳回头看雪痕、只找差异而不急着同时改多个部位。",
+    "sourceCredit": "依据 CASI 技术手册第 30–31 页、第 57 页与第 95 页原创整理。",
+    "segments": [
+      {
+        "id": "d3-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "先看第一侧",
+        "caption": "第一侧弯，两条线都划出了较圆润的弧线，板头能够平稳转向坡侧。",
+        "tStart": 0,
+        "tEnd": 0.36,
+        "edge": "toe",
+        "edgeTilt": -30,
+        "frontWeight": 54,
+        "noseDeg": 145,
+        "compareNoseDeg": 142,
+        "badge": "侧A",
+        "edgeNote": "顺手一侧弧度较完整"
+      },
+      {
+        "id": "d3-s2",
+        "startSec": 2.5,
+        "endSec": 5.5,
+        "phaseLabel": "对比另一侧",
+        "caption": "换到另一侧：注意左侧虚线明显偏窄、更早结束，板头还没转回坡侧就切回。",
+        "tStart": 0.36,
+        "tEnd": 0.72,
+        "edge": "heel",
+        "edgeTilt": 30,
+        "frontWeight": 54,
+        "noseDeg": 90,
+        "compareNoseDeg": 96,
+        "badge": "偏窄",
+        "edgeNote": "留意是否更想早点换刃"
+      },
+      {
+        "id": "d3-s3",
+        "startSec": 5.5,
+        "endSec": 8,
+        "phaseLabel": "先找差异",
+        "caption": "对比右侧实线，侧 A 与侧 B 的宽度更接近。先只观察差异，别同时改肩和膝盖。",
+        "tStart": 0.72,
+        "tEnd": 0.9,
+        "edge": "heel",
+        "edgeTilt": 34,
+        "frontWeight": 52,
+        "noseDeg": 22,
+        "compareNoseDeg": 66,
+        "badge": "侧B",
+        "edgeNote": "对比两侧收弯方向"
+      },
+      {
+        "id": "d3-s4",
+        "startSec": 8,
+        "endSec": 10,
+        "phaseLabel": "停稳看雪痕",
+        "caption": "在上方可见、不挡道的位置停稳后回头看雪痕，说清哪一侧更短、更早结束。",
+        "tStart": 0.9,
+        "tEnd": 0.99,
+        "edge": "heel",
+        "edgeTilt": 38,
+        "frontWeight": 50,
+        "noseDeg": 12,
+        "compareNoseDeg": 58,
+        "edgeNote": "带着具体现象继续练或问教练"
+      }
+    ]
   },
   "references": [
     {

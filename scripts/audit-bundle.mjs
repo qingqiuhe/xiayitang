@@ -15,6 +15,7 @@ const FORBIDDEN_TEXT_PATTERNS = [
   { name: 'macOS iCloud path', re: /Library\/Mobile Documents|com~apple~CloudDocs/i },
   { name: 'macOS Downloads relative path', re: /\.\.\/\.\.\/\.\.\/|\/Users\/[^/\s]+\/Downloads/i },
   { name: 'local file URI', re: /file:\/\/\//i },
+  { name: 'local video/PDF picker prompt', re: /选择本机视频|选择本机持有的/ },
 ]
 
 const errors = []
