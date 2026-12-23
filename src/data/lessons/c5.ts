@@ -2,7 +2,7 @@ import type { LessonPack } from '../../types/domain.ts'
 
 export const lessonC5: LessonPack = {
   id: 'C5',
-  version: '0.3.0',
+  version: '1.0.0',
   ruleVersion: 'C5-r1.0',
   stage: 'C',
   stageLabel: '从一个弯到连续转弯',
@@ -11,15 +11,15 @@ export const lessonC5: LessonPack = {
   summary: '把“完成第一个弯、确认控速、在滚落线换刃、立稳第二个弯”接成一组可随时停住的衔接。',
   practiceMode: 'standard',
   prerequisites:
-    '需能用两侧板刃控速并随时停住，且已经能分别完成斜滑降、J 弯、单个前刃弯和单个后刃弯（C1–C4 暂未上线独立课程，若单个弯仍不稳请先在缓坡复习或请教练协助）。',
+    '需能用两侧板刃控速并随时停住，且已经能分别完成斜滑降、J 弯、单个前刃弯和单个后刃弯（B4、C1–C4）。',
   prerequisiteItems: [
     '能用前刃与后刃控制速度并按意愿安全停住（B4）',
-    '能完成斜滑降与 J 弯（C1–C2，暂未上线独立课）',
-    '能分别完成单个前刃弯与单个后刃弯并停稳（C3–C4，暂未上线独立课）',
+    '能完成斜滑降与 J 弯（C1–C2）',
+    '能分别完成单个前刃弯与单个后刃弯并停稳（C3–C4）',
   ],
   prereqShortHint: '需能分别完成单个前/后刃弯并随时停住。',
-  fallbackLessonId: 'B4',
-  fallbackHint: '如接弯时难以停住或不敢过滚落线，先退回单个弯/阶梯状练习或 B4 预习，并请教练协助。',
+  fallbackLessonId: 'C4',
+  fallbackHint: '如接弯时难以停住或不敢过滚落线，先退回单个弯（C3/C4）、阶梯状练习或 B4 预习，并请教练协助。',
   commonQuestions: [
     '换刃接不上',
     '怎么把两个弯连起来',

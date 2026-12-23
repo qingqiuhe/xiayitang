@@ -221,7 +221,7 @@ describe('T08 · Double-click idempotency & undo recomputation', () => {
   })
 })
 
-describe('All 6 lessons rule evaluation', () => {
+describe('All 24 lessons rule evaluation', () => {
   it('evaluates every rule in every lesson cleanly (single and repeated)', () => {
     for (const lesson of ALL_LESSONS) {
       for (const rule of lesson.rules) {

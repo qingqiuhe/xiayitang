@@ -6,13 +6,13 @@ import { ALL_LESSONS, LESSON_MAP } from '../src/data/lessons.ts'
 import { PUBLISHED_LESSON_IDS } from '../src/types/domain.ts'
 
 describe('Lesson schema, built-in explainer, and public boundary', () => {
-  it('publishes strictly the 6 trial lessons with valid cross-references and explainers', () => {
+  it('publishes all 24 lessons with valid cross-references and explainers', () => {
     expect(ALL_LESSONS.map((l) => l.id)).toEqual([...PUBLISHED_LESSON_IDS])
-    expect(BUNDLED_CATALOG.lessons).toHaveLength(6)
+    expect(BUNDLED_CATALOG.lessons).toHaveLength(24)
     const published = new Set<string>(PUBLISHED_LESSON_IDS)
 
     for (const lesson of ALL_LESSONS) {
-      expect(lesson.version).toBe('0.3.0')
+      expect(lesson.version).toBe('1.0.0')
       expect(lesson.diagram.tracks).toHaveLength(2)
       expect(lesson.diagram.phases).toHaveLength(3)
       expect(lesson.explainer.durationSec).toBeGreaterThanOrEqual(10)
@@ -24,6 +24,10 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
         expect(seg.caption.trim().length).toBeGreaterThan(0)
         expect(seg.frontWeight).toBeGreaterThanOrEqual(0)
         expect(seg.frontWeight).toBeLessThanOrEqual(100)
+      }
+
+      if (lesson.fallbackLessonId) {
+        expect(published.has(lesson.fallbackLessonId)).toBe(true)
       }
 
       expect(lesson.rules.some((r) => r.kind === 'unsafe')).toBe(true)
@@ -44,6 +48,18 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
     }
   })
 
+  it('enforces Stage A/B preview_and_coach mode and E5/E6 mandatory coachNotice & switch prerequisites', () => {
+    for (const id of ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4'] as const) {
+      expect(LESSON_MAP[id].practiceMode).toBe('preview_and_coach')
+    }
+    for (const id of ['C1', 'C2', 'C3', 'C4', 'C5', 'D1', 'D2', 'D3', 'D4', 'D5', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'] as const) {
+      expect(LESSON_MAP[id].practiceMode).toBe('standard')
+    }
+    expect(LESSON_MAP.E5.snowCard.coachNotice).toBeTruthy()
+    expect(LESSON_MAP.E6.snowCard.coachNotice).toContain('不能直接沿用惯用')
+    expect(LESSON_MAP.E6.prerequisites).toContain('不能直接沿用惯用')
+  })
+
   it('verifies D2 textbook pages (22, 87-88, 32) and 10s built-in explainer', () => {
     const d2 = LESSON_MAP.D2
     expect(d2.references.map((r) => r.pageLabel)).toEqual(['22', '87–88', '32'])
@@ -57,7 +73,7 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
     expect(LESSON_MAP.C5.explainer.segments.map((s) => s.edge)).toEqual(['toe', 'flat', 'heel', 'heel'])
   })
 
-  it('keeps public/lessons JSON packs and 24 synthesized MP3 clips present and free of .mp4/.pdf', () => {
+  it('keeps public/lessons JSON packs and 96 synthesized MP3 clips present and free of .mp4/.pdf', () => {
     const publicDir = path.resolve(import.meta.dirname, '..', 'public')
     const walk = (dir: string): string[] =>
       fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -83,6 +99,6 @@ describe('Lesson schema, built-in explainer, and public boundary', () => {
         mp3Count += 1
       }
     }
-    expect(mp3Count).toBe(24)
+    expect(mp3Count).toBe(96)
   })
 })

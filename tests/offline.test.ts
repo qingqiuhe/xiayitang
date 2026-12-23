@@ -101,7 +101,7 @@ class FakeLocalStorage {
 const d2Item = BUNDLED_CATALOG.lessons.find((l) => l.id === 'D2')!
 
 const SHELL_MANIFEST = {
-  version: '0.3.0',
+  version: '1.0.0',
   isDev: false,
   assets: [
     { url: './', bytes: 1000 },
@@ -236,7 +236,7 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       if (url.endsWith('/audio/D2/d2-s3.mp3')) return new Response('err', { status: 503 })
       return base(url)
     }
-    const failUpdate = await saveLessonOffline('D2', { ...d2Item, version: '0.4.0' })
+    const failUpdate = await saveLessonOffline('D2', { ...d2Item, version: '1.1.0' })
     expect(failUpdate.ok).toBe(false)
     expect((await reconcileOfflineLessons(BUNDLED_CATALOG)).D2.verified).toBe(true)
   })
@@ -289,13 +289,13 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       return base(url)
     }
 
-    const updateRes = await saveLessonOffline('D2', { ...d2Item, version: '0.4.0' })
+    const updateRes = await saveLessonOffline('D2', { ...d2Item, version: '1.1.0' })
     expect(updateRes.ok).toBe(false)
 
     const stillCached = await loadLessonPack('D2', false)
     expect(stillCached.status).toBe('ok')
     if (stillCached.status === 'ok') {
-      expect(stillCached.lesson.version).toBe('0.3.0')
+      expect(stillCached.lesson.version).toBe('1.0.0')
     }
 
     // Also test HTTP 500
@@ -303,7 +303,7 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       if (url.endsWith('/lessons/D2.json')) return new Response('err', { status: 500 })
       return base(url)
     }
-    const update500 = await saveLessonOffline('D2', { ...d2Item, version: '0.4.0' })
+    const update500 = await saveLessonOffline('D2', { ...d2Item, version: '1.1.0' })
     expect(update500.ok).toBe(false)
     expect((await loadLessonPack('D2', false)).status).toBe('ok')
   })
@@ -314,7 +314,7 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
       ...BUNDLED_CATALOG,
       lessons: BUNDLED_CATALOG.lessons.map((l) =>
         l.id === 'D2'
-          ? { ...l, version: '0.4.0' }
+          ? { ...l, version: '1.1.0' }
           : l.id === 'D3'
             ? { ...l, withdrawn: true, withdrawnReason: '测试撤回' }
             : l,
@@ -337,6 +337,24 @@ describe('T06 · Offline CacheStorage save, verification, rollback, and reconcil
     expect(res.ok).toBe(false)
     const rec = await reconcileOfflineLessons(BUNDLED_CATALOG)
     expect(rec.D2.verified).toBe(false)
+  })
+
+  it('saves, reconciles, and loads expanded Stage A (A1) and Stage E (E6) packs offline', async () => {
+    const a1Item = BUNDLED_CATALOG.lessons.find((l) => l.id === 'A1')!
+    const e6Item = BUNDLED_CATALOG.lessons.find((l) => l.id === 'E6')!
+    expect((await saveLessonOffline('A1', a1Item)).ok).toBe(true)
+    expect((await saveLessonOffline('E6', e6Item)).ok).toBe(true)
+    const rec = await reconcileOfflineLessons(BUNDLED_CATALOG)
+    expect(rec.A1.verified).toBe(true)
+    expect(rec.E6.verified).toBe(true)
+
+    const a1Loaded = await loadLessonPack('A1', false)
+    expect(a1Loaded.status).toBe('ok')
+    if (a1Loaded.status === 'ok') expect(a1Loaded.lesson.id).toBe('A1')
+
+    const e6Loaded = await loadLessonPack('E6', false)
+    expect(e6Loaded.status).toBe('ok')
+    if (e6Loaded.status === 'ok') expect(e6Loaded.lesson.id).toBe('E6')
   })
 
   it('removes a single cached lesson together with its MP3 clips and clears all caches cleanly', async () => {

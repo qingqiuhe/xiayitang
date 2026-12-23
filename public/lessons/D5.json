@@ -1,0 +1,357 @@
+{
+  "id": "D5",
+  "version": "1.0.0",
+  "ruleVersion": "D5-r1.0",
+  "stage": "D",
+  "stageLabel": "稳定连续转弯",
+  "shortTitle": "速度变化与平衡",
+  "title": "速度稍快或坡度微变时，怎么保持居中平衡？",
+  "summary": "在稳定控速和均匀节奏基础上，感受不同速度与微坡变化下的动态平衡，避免一提速就重心后躲。",
+  "practiceMode": "standard",
+  "prerequisites": "需能在熟悉缓坡稳定控制弯形与速度、说清前后刃差异并保持较均匀节奏（D2–D4）。",
+  "prerequisiteItems": [
+    "能在熟悉缓坡稳定控速并随时停住（D2 / B4）",
+    "了解前后刃弯的差异并能观察节奏（D3–D4）"
+  ],
+  "prereqShortHint": "适合已能稳定控速与节奏、想适应速度与微坡变化的人。",
+  "fallbackLessonId": "D4",
+  "fallbackHint": "若一提速就控不住速度，先回到 D2/D4 放慢速度并确认节奏均匀后再试。",
+  "commonQuestions": [
+    "速度一快就后仰",
+    "坡度变化稳不住",
+    "高速平衡",
+    "重心后躲怎么办",
+    "速度变化与平衡",
+    "稍微快一点就慌",
+    "变坡怎么站",
+    "动态平衡练习"
+  ],
+  "diagram": {
+    "seed": 677,
+    "ariaLabel": "速度变化与平衡俯视对比。左侧虚线在微坡加速段重心退后导致弯弧发飘失控；右侧实线随坡度微变保持柔性屈膝和居中平衡，弧线持续可控。",
+    "caption": "路线示意 · 展示速度变化下的动态平衡与弧线稳定，不代表实际速度",
+    "limitation": "不同雪况阻力差别较大，实际练时只选择熟悉且宽阔的绿坡或温和缓坡变化段。",
+    "durationMs": 7200,
+    "defaultPhase": 1,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "lean_back_fast",
+        "label": "提速后重心后躲发飘",
+        "variant": "compare",
+        "path": "M174 66 C268 102 276 178 186 226 C126 258 144 334 218 378",
+        "arrowAt": [
+          0.18,
+          0.5,
+          0.84
+        ],
+        "markers": [
+          {
+            "t": 0.52,
+            "label": "飘"
+          }
+        ]
+      },
+      {
+        "id": "dynamic_center",
+        "label": "柔性屈伸维持居中",
+        "variant": "reference",
+        "path": "M502 66 C618 96 616 190 504 222 C394 252 394 342 504 378",
+        "arrowAt": [
+          0.17,
+          0.48,
+          0.82
+        ],
+        "markers": [
+          {
+            "t": 0.25,
+            "label": "稳"
+          },
+          {
+            "t": 0.54,
+            "label": "沉"
+          },
+          {
+            "t": 0.82,
+            "label": "回"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "居中进段",
+        "t": 0.22,
+        "cycleEnd": 0.34,
+        "heading": "进入速度微变前，先回到居中弹性站姿",
+        "cue": "别等加速了才临时救场。在缓段就让脚踝与膝盖保持轻微弹性，重心稳在双脚中间、视线看远。",
+        "textAlt": "右侧实线在“稳”标记处以均衡弧线平稳进入坡度略变路段。"
+      },
+      {
+        "index": 1,
+        "label": "沉稳吸压",
+        "t": 0.54,
+        "cycleEnd": 0.68,
+        "heading": "提速瞬间，下肢微沉吸收压力而非后躲",
+        "cue": "进入稍快或略陡段时，自然多屈一点脚踝和膝盖把胸口稳在雪板正上方，避免上身往后靠寻找安全感。",
+        "textAlt": "左侧虚线在“飘”标记处弯弧拉变形；右侧实线在“沉”标记处保持贴雪与清晰弯弧。"
+      },
+      {
+        "index": 2,
+        "label": "回中控速",
+        "t": 0.84,
+        "cycleEnd": 1,
+        "heading": "出弯顺畅回到居中并靠弯形稳住速度",
+        "cue": "通过稍快的弯后顺势微收弯尾把速度带回舒适区间，两脚仍保持灵活微调，准备迎接下一个弯。",
+        "textAlt": "右侧实线在“回”标记处平稳完成减速收弯并保持轨迹整齐。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "10 秒看懂速度变化下的居中平衡",
+    "eyebrow": "动态拆解 · 原创图解演示",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非雪上实拍，请仅在可控速度内练习",
+    "summary": "对比提速时重心后躲与柔性屈伸维持居中的差异，演示如何在速度和微坡变化中保住贴雪感与可控弧线。",
+    "sourceCredit": "依据 CASI 技术手册第 43–45、51–53 页与二级课程指南第 31–32 页原创整理。",
+    "segments": [
+      {
+        "id": "d5-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "弹性进段",
+        "caption": "在平缓段先让脚踝膝盖保持弹性，重心稳在双脚中间抬头看远。",
+        "tStart": 0,
+        "tEnd": 0.25,
+        "edge": "toe",
+        "edgeTilt": -26,
+        "frontWeight": 52,
+        "badge": "稳",
+        "edgeNote": "居中准备迎接变化",
+        "audioUrl": "./audio/D5/d5-s1.mp3",
+        "audioBytes": 54052,
+        "audioDurationSec": 6.74
+      },
+      {
+        "id": "d5-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "抵抗后躲",
+        "caption": "坡度稍陡或速度微升时，别靠后仰找安全感，小腿保持轻贴鞋舌。",
+        "tStart": 0.25,
+        "tEnd": 0.54,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 56,
+        "badge": "不后躲",
+        "edgeNote": "短暂放平稳住中心",
+        "audioUrl": "./audio/D5/d5-s2.mp3",
+        "audioBytes": 56978,
+        "audioDurationSec": 7.11
+      },
+      {
+        "id": "d5-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "柔性吸压",
+        "caption": "弯中顺势微微屈膝沉腰吸收离心力与雪面压力，让雪板贴住雪面。",
+        "tStart": 0.54,
+        "tEnd": 0.8,
+        "edge": "heel",
+        "edgeTilt": 32,
+        "frontWeight": 52,
+        "badge": "沉",
+        "edgeNote": "膝踝柔性承受压力",
+        "audioUrl": "./audio/D5/d5-s3.mp3",
+        "audioBytes": 58023,
+        "audioDurationSec": 7.24
+      },
+      {
+        "id": "d5-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "回中控速",
+        "caption": "出弯把弯形收向坡侧稳回舒适速度，重新确认随时都能刹停。",
+        "tStart": 0.8,
+        "tEnd": 0.96,
+        "edge": "heel",
+        "edgeTilt": 36,
+        "frontWeight": 50,
+        "edgeNote": "速度始终在控制内",
+        "audioUrl": "./audio/D5/d5-s4.mp3",
+        "audioBytes": 53007,
+        "audioDurationSec": 6.61
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "RG",
+      "title": "多平面动态平衡原理",
+      "pageLabel": "43–45",
+      "pageNumber": 43,
+      "chapter": "Chapter 4 · The Skills Concept",
+      "englishTerm": "POSITION & BALANCE · PLANES OF MOVEMENT",
+      "summary": "说明速度与地形不断变化时，滑手需在前后（Nose-Tail）与左右（Toe-Heel）平面持续调节站姿，保持放松居中。",
+      "application": "一觉变快就别僵住不动，让踝膝髋做柔和的小幅屈伸去跟着雪面走。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=43"
+    },
+    {
+      "book": "RG",
+      "title": "利用压力控制管理速度",
+      "pageLabel": "51–53",
+      "pageNumber": 53,
+      "chapter": "Chapter 4 · Pressure",
+      "englishTerm": "PRESSURE CONTROL FOR SPEED MANAGEMENT",
+      "summary": "说明更熟练的滑手会在转弯弧线更早阶段建立稳定压力，并通过下肢屈伸（含下沉释压）适应更高速度下的力变化。",
+      "application": "练的是“稍快一点仍能保持居中”，不是盲目冲刺极限速度。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=53"
+    },
+    {
+      "book": "L2",
+      "title": "中级站姿与平衡巩固",
+      "pageLabel": "31–32",
+      "pageNumber": 32,
+      "chapter": "Developing Intermediate Skills",
+      "englishTerm": "POSITION & BALANCE / PRESSURE",
+      "summary": "二级指南在进阶练习清单中强调在变化速度和地形中保持下肢弹性与均衡平衡。",
+      "application": "确认在快慢两种速度下都能随时刹停，再考虑选学 E 阶段。"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "这一趟只记一件事",
+    "mantra": "提速不后躲，微屈膝贴住鞋舌。",
+    "conditions": "熟悉、开阔、人少、略有缓急变化的绿坡压雪道。必须能随时控制速度并停住。",
+    "focus": "对比慢速与稍快一点（仍在舒适可控范围内）时，前脚和后脚的压力是否还能保持均衡居中。",
+    "howTo": "先按平时舒服的速度滑 2 个弯，再略微晚半拍收弯体验稍快一点点的节奏，注意下肢微屈吸压，最后完整收弯停稳。",
+    "checkQuestion": "速度稍微上来那一下，你的重心还留在板子中间吗，还是不自觉往后靠了？",
+    "pauseCondition": "若出现失控加速、视野收窄、人群靠近或心理明显发慌，立刻增大弯尾收坡减速并停稳。"
+  },
+  "reviewPrompt": "稍微变化速度后，站姿平衡怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "立即降速停稳，找现场教练确认双刃控速与安全停板能力后再考虑继续。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地、停板与前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "lean_back_on_speed",
+      "label": "稍微快一点就忍不住往后躲",
+      "kind": "issue",
+      "single": {
+        "headline": "把速度再放慢一档，只练小腿轻靠鞋舌",
+        "detail": "一提速就退重心是常见本能。先降回完全舒适的速度，在弯中刻意感受前脚鞋舌的轻触。",
+        "reason": "提速导致后躲时，继续加速只会放大不稳感。",
+        "condition": "回到更平缓、宽敞的段落。",
+        "targetLessonId": "D5",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "降回舒适速度，弯中轻靠鞋舌。",
+        "nextCardHowTo": "不刻意加速，只在熟悉的弯里微屈脚踝与膝盖，感受前脚和后脚同时踩实雪面。",
+        "nextCardCheck": "这一趟出弯时前脚还能踩稳吗？",
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "连续两次后躲，先回到 D2 稳住弯形与控速",
+        "detail": "提速心理紧张时先回归基础控速和均匀节奏，或预约教练在缓坡观察站姿。",
+        "reason": "同一天连续两次一提速就重心后躲。",
+        "condition": "可回到 D2 或请教练观察。",
+        "targetLessonId": "D2",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "legs_stiff",
+      "label": "过微坡起伏时腿部发僵、雪板发飘",
+      "kind": "issue",
+      "single": {
+        "headline": "试着把腰背放稳、让膝盖做减震器",
+        "detail": "遇到轻微凸起或加速压力时主动微屈一点膝盖，别把腿蹬得笔直。",
+        "reason": "下肢僵直会把雪面起伏直接传到上身并打断边刃贴合。",
+        "condition": "留在熟悉宽阔的压雪道。",
+        "targetLessonId": "D5",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "上身保持安静，膝盖随坡柔屈。",
+        "nextCardHowTo": "在起伏或速度微升处主动轻轻呼气屈膝，出弯后再平稳回展。",
+        "nextCardCheck": "雪板贴在雪面上的感觉是不是更稳了？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "连续两次发僵，可自选“压力变化（E3）”或请教练看",
+        "detail": "若速度已可控但总觉发抖，放慢节奏并重点练习屈伸吸震会更有帮助。",
+        "reason": "同一天连续两次出现下肢发僵。",
+        "condition": "确保速度仍在安全可控范围内。",
+        "targetLessonId": "D5",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "stable",
+      "label": "快慢变化时都能保持居中且随时停稳",
+      "kind": "stable",
+      "single": {
+        "headline": "再试一趟不同节奏组合，确认可重复",
+        "detail": "在同一段雪道先慢滑两个弯、再略快两个弯、再慢收两个弯，检查是否始终居中。",
+        "reason": "可主动快慢切换比单次稳住更能体现动态平衡。",
+        "condition": "留在人少且坡度均匀的熟悉雪道。",
+        "targetLessonId": "D5",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "D 阶段已稳，可按目标选学 E 阶段",
+        "detail": "同一天连续两次快慢切换平衡稳定。你可留在 D 阶段巩固，或自行查看 E1“搓雪与走刃”开始探索进阶选择。",
+        "reason": "同一天连续两次动态平衡稳定（不代表通过认证）。",
+        "condition": "进入 E 阶段前请逐课阅读新的地形与指导要求。",
+        "targetLessonId": "E1",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "雪道太挤没机会感受速度变化",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次等雪道空档充足再做对比",
+        "detail": "不要在人多时试着提速，挑一段开阔无人的短段再对比慢与稍快。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续次数。",
+        "condition": "留在 D5，安全间距优先。",
+        "targetLessonId": "D5",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-23",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

@@ -2,7 +2,7 @@ import type { LessonPack } from '../../types/domain.ts'
 
 export const lessonD4: LessonPack = {
   id: 'D4',
-  version: '0.3.0',
+  version: '1.0.0',
   ruleVersion: 'D4-r1.0',
   stage: 'D',
   stageLabel: '稳定连续转弯',
@@ -331,12 +331,12 @@ export const lessonD4: LessonPack = {
         refIndex: 0,
       },
       repeated: {
-        headline: '已完成本轮六课试用观察，可继续巩固',
-        detail: '同一天连续两次两侧拍数均匀且速度稳定。你可以在熟悉缓坡继续巩固，或回看“复盘记录”总结本次收获。更进阶的课程（如 D5 与 E 阶段）尚未在六课试用版上线，如需进一步提升建议预约现场教练。',
-        reason: '同一天连续两次记录均匀稳定（此为试用期提示门槛，不代表已掌握或通过 CASI 考级）。',
-        condition: '保持在熟悉压雪道滑行；换坡或换雪况后请重新观察。',
-        targetLessonId: 'D4',
-        targetMode: 'stay',
+        headline: '左右节奏稳定，可进入“速度变化与平衡”',
+        detail: '同一天连续两次两侧拍数均匀且速度稳定。你可以在熟悉缓坡继续巩固，也可以自行查看 D5“速度变化与平衡”探索微坡与速度变化下的动态平衡。',
+        reason: '同一天连续两次记录均匀稳定（不代表已掌握或通过 CASI 考级）。',
+        condition: '进入 D5 仍需保持在熟悉、开阔且可控的压雪道。',
+        targetLessonId: 'D5',
+        targetMode: 'optional_advance',
         coachSuggested: false,
         refIndex: 1,
       },

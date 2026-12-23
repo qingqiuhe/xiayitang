@@ -215,6 +215,19 @@
 }
 
 /* Lesson Directory */
+.stage-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.stage-filter-bar .chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
 .stage-block {
   padding-top: 20px;
   margin-top: 20px;

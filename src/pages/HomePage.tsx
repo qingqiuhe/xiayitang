@@ -16,6 +16,7 @@ import type {
   PracticeLog,
   SafetyRecoveryRecord,
   SafetyStatus,
+  StageCode,
 } from '../types/domain.ts'
 
 interface HomePageProps {
@@ -51,6 +52,7 @@ export function HomePage({
 }: HomePageProps) {
   const [query, setQuery] = useState('')
   const [selectedStageId, setSelectedStageId] = useState<string | null>(null)
+  const [stageFilter, setStageFilter] = useState<'ALL' | StageCode>('ALL')
 
   const byId = useMemo(
     () => new Map<LessonId, LessonCatalogItem>(catalog.lessons.map((l) => [l.id, l])),
@@ -70,21 +72,23 @@ export function HomePage({
   const hasQuery = searchResult.query.length > 0
   const queryState = !hasQuery ? 'idle' : searchResult.matches.length > 0 ? 'matched' : 'unknown'
   const selectedStage = UNKNOWN_SEARCH_STAGES.find((s) => s.id === selectedStageId) ?? null
+  const visibleStageGroups =
+    stageFilter === 'ALL' ? STAGE_GROUPS : STAGE_GROUPS.filter((g) => g.code === stageFilter)
 
   const onboardingHint = useMemo(() => {
     if (!onboarding.completed || onboarding.canStop === 'skipped') return null
     if (onboarding.canStop === 'no' || onboarding.canStop === 'unsure') {
       return {
-        text: '暂不确定能否随时停住，建议先看预习并在现场教练协助下练习。',
-        lessonId: 'B4' as LessonId,
-        cta: '先看预习',
+        text: '暂不确定能否随时停住，建议先从上雪准备与规则开始，并在教练协助下练习。',
+        lessonId: 'A1' as LessonId,
+        cta: '从上雪准备开始',
       }
     }
     if (onboarding.canStop === 'yes' && onboarding.canLinkTurns === 'no') {
       return {
-        text: '已能安全停住，可从单弯与换刃衔接开始。',
-        lessonId: 'C5' as LessonId,
-        cta: '看连接两个弯',
+        text: '已能安全停住，可从单个弯与换刃衔接开始。',
+        lessonId: 'C3' as LessonId,
+        cta: '看单个前刃弯',
       }
     }
     if (onboarding.canStop === 'yes' && onboarding.canLinkTurns === 'yes') {
@@ -276,7 +280,7 @@ export function HomePage({
                 id="problem-search-input"
                 type="search"
                 className="search-input"
-                placeholder="输入感受，如“后刃快”“换刃接不上”"
+                placeholder="输入感受，如“后刃快”“换刃接不上”“反脚”"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value)
@@ -386,6 +390,7 @@ export function HomePage({
           id="home-directory-section"
           className="card section-card"
           aria-labelledby="home-directory-title"
+          data-stage-filter={stageFilter}
         >
           <div className="space row-wrap section-head">
             <h2 id="home-directory-title">按顺序学</h2>
@@ -412,7 +417,31 @@ export function HomePage({
             </div>
           )}
 
-          {STAGE_GROUPS.map((group) => (
+          <div className="stage-filter-bar" role="group" aria-label="按阶段筛选课程">
+            <button
+              type="button"
+              id="stage-filter-ALL"
+              className={`chip${stageFilter === 'ALL' ? ' is-selected' : ''}`}
+              aria-pressed={stageFilter === 'ALL'}
+              onClick={() => setStageFilter('ALL')}
+            >
+              全部 {catalog.lessons.length}
+            </button>
+            {STAGE_GROUPS.map((g) => (
+              <button
+                key={g.code}
+                type="button"
+                id={`stage-filter-${g.code}`}
+                className={`chip${stageFilter === g.code ? ' is-selected' : ''}`}
+                aria-pressed={stageFilter === g.code}
+                onClick={() => setStageFilter(g.code)}
+              >
+                {g.code} {g.shortLabel}
+              </button>
+            ))}
+          </div>
+
+          {visibleStageGroups.map((group) => (
             <div key={group.code} className="stage-block">
               <div className="stage-header">
                 <div className="stage-title-row">
@@ -423,7 +452,7 @@ export function HomePage({
                 </div>
               </div>
               <p className="stage-checkpoint">{group.checkpoint}</p>
-              <p className="stage-prereq-note">{group.missingPrereqNote}</p>
+              {group.note && <p className="stage-prereq-note">{group.note}</p>}
               <div className="lesson-grid">
                 {group.lessonIds.map((id) => {
                   const item = byId.get(id)
@@ -436,7 +465,7 @@ export function HomePage({
 
         <footer className="home-footer">
           <p>
-            仅适用成人压雪道自学练习（不含儿童、野雪、公园或竞速）；当前为六课试用版，未开放章节不设空入口。
+            仅适用成人压雪道自学练习（不含儿童、野雪、公园或竞速）；共 5 阶段 24 课，E6 反脚单列前置条件。
           </p>
           <p>
             仅作练习观察记录，不判断雪道安全，不替代现场教练、不用于水平认证，非 CASI 官方考级标准。

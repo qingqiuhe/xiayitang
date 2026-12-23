@@ -2,7 +2,7 @@ import type { LessonPack } from '../../types/domain.ts'
 
 export const lessonD1: LessonPack = {
   id: 'D1',
-  version: '0.3.0',
+  version: '1.0.0',
   ruleVersion: 'D1-r1.0',
   stage: 'D',
   stageLabel: '稳定连续转弯',

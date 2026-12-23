@@ -1,0 +1,358 @@
+{
+  "id": "B3",
+  "version": "1.0.0",
+  "ruleVersion": "B3-r1.0",
+  "stage": "B",
+  "stageLabel": "方向与停止",
+  "shortTitle": "前刃推坡",
+  "title": "双脚面朝坡上，怎么用前刃安全推坡并停住？",
+  "summary": "学习前刃（脚尖侧）跪姿起身与推坡控速，重点养成先回头看清坡下盲区的习惯并保持髋部前送。",
+  "practiceMode": "preview_and_coach",
+  "prerequisites": "需完成规则确认、站姿与后刃推坡（A1–A4、B1–B2），并在现场教练指导下练习前刃起身与控速。",
+  "prerequisiteItems": [
+    "已能用后刃稳稳控制速度并停住（B2）",
+    "知道前刃背对坡下时存在视野盲区（A1）",
+    "处于人少开阔的平缓初学区，有教练现场协助"
+  ],
+  "prereqShortHint": "仅作预习及教练指导练习：面朝坡上，先看清坡下再微松脚跟控速。",
+  "fallbackLessonId": "B2",
+  "fallbackHint": "若跪姿起身困难或害怕倒滑，请先停在初学区请教练协助，不要强行背对坡下滑行。",
+  "commonQuestions": [
+    "前刃推坡怎么练",
+    "脚尖侧推坡",
+    "前刃怎么起身",
+    "前刃总跪倒",
+    "前刃推坡看不到后面",
+    "面朝坡上刹车",
+    "前刃怎么停",
+    "toeside sideslip"
+  ],
+  "diagram": {
+    "seed": 209,
+    "ariaLabel": "前刃推坡俯视对比。左侧虚线未确认坡下盲区且撅臀失衡歪斜；右侧实线先观察坡下与上方、保持雪板横向均匀微降脚跟缓滑并平稳刹停。",
+    "caption": "路线示意 · 展示前刃推坡与盲区观察，不代表实际速度",
+    "limitation": "俯视图无法显示身体前倾与小腿靠鞋舌的幅度，请结合动态拆解横截面与现场教练指导体会。",
+    "durationMs": 7000,
+    "defaultPhase": 0,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "blind_toe",
+        "label": "撅臀低头未看下方",
+        "variant": "compare",
+        "path": "M188 72 C156 144 218 214 166 286 C158 320 200 352 214 378",
+        "arrowAt": [
+          0.22,
+          0.56,
+          0.85
+        ]
+      },
+      {
+        "id": "smooth_toe",
+        "label": "先观察再均匀前刃滑",
+        "variant": "reference",
+        "path": "M486 74 C486 146 486 218 486 290 C486 324 486 350 486 376",
+        "arrowAt": [
+          0.2,
+          0.52,
+          0.82
+        ],
+        "boardOrientation": "across_slope",
+        "markers": [
+          {
+            "t": 0.24,
+            "label": "看"
+          },
+          {
+            "t": 0.56,
+            "label": "滑"
+          },
+          {
+            "t": 0.88,
+            "label": "停"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "先看盲区",
+        "t": 0.22,
+        "cycleEnd": 0.34,
+        "heading": "背对坡下前，先转头确认下方和两侧无人",
+        "cue": "前刃推坡面朝坡上，正后方是视野盲区。起步前先分别转头看清左后方、右后方与坡下方滑行路线是否畅通。",
+        "textAlt": "左侧虚线未做观察直接后滑；右侧实线在“看”标记处先确认盲区安全。"
+      },
+      {
+        "index": 1,
+        "label": "微放脚跟",
+        "t": 0.55,
+        "cycleEnd": 0.68,
+        "heading": "双脚均匀站稳，小腿轻贴鞋舌再微松脚跟",
+        "cue": "髋部轻向前带（别向后撅臀），眼睛平视坡面保持放松。同步让两只脚的脚跟略微下降一点点，缓慢向坡下搓滑。",
+        "textAlt": "右侧实线在“滑”标记处保持板身水平垂直于坡向匀速缓降。"
+      },
+      {
+        "index": 2,
+        "label": "稳压停住",
+        "t": 0.86,
+        "cycleEnd": 1,
+        "heading": "轻压小腿与脚尖，增加前刃角稳稳停住",
+        "cue": "想停时不要往坡上扑跪，只需温柔提一点脚跟并让小腿轻靠鞋舌增加立刃角，雪板即可平稳刹停。",
+        "textAlt": "右侧实线在“停”标记处稳稳停在雪面。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "10 秒看懂前刃推坡控速",
+    "eyebrow": "动态拆解 · 预习与教练指导",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非雪上实拍，请先在教练指导下练习",
+    "summary": "演示面朝坡上的前刃推坡流程：跪姿稳稳切刃起身、先确认坡下盲区、同步微降脚跟缓滑以及轻提脚跟稳停。",
+    "sourceCredit": "依据 CASI 一级课程指南第 22 页、技术手册第 77–78 页与第 12 页原创整理。",
+    "segments": [
+      {
+        "id": "b3-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "起身看盲区",
+        "caption": "面朝坡上切住前刃站稳，先回头看清身后和两侧有没有滑手。",
+        "tStart": 0,
+        "tEnd": 0.24,
+        "edge": "toe",
+        "edgeTilt": -38,
+        "frontWeight": 50,
+        "noseDeg": 180,
+        "badge": "看盲区",
+        "edgeNote": "前刃吃雪，先确认身后",
+        "audioUrl": "./audio/B3/b3-s1.mp3",
+        "audioBytes": 49246,
+        "audioDurationSec": 6.14
+      },
+      {
+        "id": "b3-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "微降脚跟",
+        "caption": "髋部略向前带别撅臀，两只脚跟同步轻降一点点开始缓滑。",
+        "tStart": 0.24,
+        "tEnd": 0.52,
+        "edge": "toe",
+        "edgeTilt": -18,
+        "frontWeight": 50,
+        "noseDeg": 180,
+        "badge": "缓滑",
+        "edgeNote": "双脚均匀减小立刃角",
+        "audioUrl": "./audio/B3/b3-s2.mp3",
+        "audioBytes": 52589,
+        "audioDurationSec": 6.56
+      },
+      {
+        "id": "b3-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "小腿贴鞋舌",
+        "caption": "滑行中小腿温柔靠住鞋舌，保持肩膀和雪板平行不要扭腰。",
+        "tStart": 0.52,
+        "tEnd": 0.74,
+        "edge": "toe",
+        "edgeTilt": -22,
+        "frontWeight": 50,
+        "noseDeg": 180,
+        "edgeNote": "保持 50/50 居中平衡",
+        "audioUrl": "./audio/B3/b3-s3.mp3",
+        "audioBytes": 51544,
+        "audioDurationSec": 6.43
+      },
+      {
+        "id": "b3-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "提跟停稳",
+        "caption": "想停时轻提脚跟压稳脚尖，平稳刹停而不要突然往前跪倒。",
+        "tStart": 0.74,
+        "tEnd": 0.96,
+        "edge": "toe",
+        "edgeTilt": -40,
+        "frontWeight": 50,
+        "noseDeg": 180,
+        "badge": "停",
+        "edgeNote": "增加前刃角刹停",
+        "audioUrl": "./audio/B3/b3-s4.mp3",
+        "audioBytes": 54052,
+        "audioDurationSec": 6.74
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "L1",
+      "title": "双刃推坡的目标要求",
+      "pageLabel": "22",
+      "pageNumber": 22,
+      "chapter": "QuickRide III · CONTROL（控制）",
+      "englishTerm": "SIDESLIPPING (TOESIDE)",
+      "summary": "在进入左右钟摆滑行之前，需要双脚穿板在前刃与后刃两侧都能主动调节速度与停稳。",
+      "application": "前刃推坡和后刃一样重要，缺一侧就不要着急练习钟摆或换刃。"
+    },
+    {
+      "book": "RG",
+      "title": "前刃起身与推坡控制要点",
+      "pageLabel": "77–78",
+      "pageNumber": 77,
+      "chapter": "Chapter 5 · 3. Control",
+      "englishTerm": "TOESIDE STANDING UP & SIDESLIPPING",
+      "summary": "说明从坐姿翻滚到跪姿起身的方法，以及推坡时保持居中、双眼平视前方雪面、均匀调控立刃角。",
+      "application": "起身时把重心稳在双膝上方，站起后先确认脚尖刃切稳再轻放脚跟。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=77"
+    },
+    {
+      "book": "RG",
+      "title": "前刃视野盲区提醒",
+      "pageLabel": "12",
+      "pageNumber": 12,
+      "chapter": "Chapter 2 · Blind Spot Awareness",
+      "englishTerm": "BLIND SPOTS",
+      "summary": "明确指出前刃与后刃滑行具有不同的盲区，紧张会进一步收窄周边视野。",
+      "application": "每次背对坡下滑动前，养成先回头扫视左右与正后方的安全习惯。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=12"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "预习与教练指导练习",
+    "mantra": "先看身后盲区，再轻放脚跟缓滑。",
+    "conditions": "平缓、开阔、人少的初学区。建议在现场教练看护下方与盲区时练习。",
+    "focus": "面朝坡上保持居中与髋部前送，先看清身后无人再轻降脚跟缓滑两三米并停稳。",
+    "howTo": "翻滚跪姿站稳后，转头看清身后与两侧路线。小腿轻贴鞋舌，同步微降双脚脚跟滑两米，再轻提脚跟停稳。",
+    "checkQuestion": "下滑两三米停稳时，臀部有没有往后撅，或者小腿有没有发酸发僵？",
+    "pauseCondition": "感觉后面有人、速度加快、身体失控或手腕/膝盖不适时立即停下，必要时寻求教练协助。",
+    "coachNotice": "本课仅作预习及教练指导下的练习，前刃盲区大，初学阶段建议有同伴或教练帮助观察。"
+  },
+  "reviewPrompt": "在教练指导下试完前刃推坡，感觉怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停上雪练习",
+        "detail": "立即停稳在安全位置，由现场教练协助在平缓区确认双刃推坡与停板。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地、停板与前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "hinge_waist",
+      "label": "总爱撅臀弯腰，脚踝累或刹不住",
+      "kind": "issue",
+      "single": {
+        "headline": "把髋部轻轻往前带一点",
+        "detail": "面朝坡上时容易害怕而把臀部往坡下撅。想象肚脐轻靠近雪板上方，用膝盖贴鞋舌去控制立刃。",
+        "reason": "撅臀会让你难以均匀把重量压到前脚掌上，既累脚踝又容易失控。",
+        "condition": "在平缓初学区，由教练扶手确认直背微屈膝姿势。",
+        "targetLessonId": "B3",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "胸背立直，髋部轻向前带。",
+        "nextCardHowTo": "站稳后先收紧一点腹部、别往后撅臀；小腿温柔贴住鞋舌，每次只滑一两米就提跟停稳。",
+        "nextCardCheck": "这一次脚踝和小腿是不是更轻松、板刃更听话了？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "连续两次撅臀发累，请教练从侧面帮忙调整",
+        "detail": "前刃推坡非常吃站姿，教练从侧面轻轻提示髋部位置能立刻轻松很多。",
+        "reason": "同一天连续两次出现前刃站姿折叠撅臀。",
+        "condition": "由现场教练协助调整后继续。",
+        "targetLessonId": "B3",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "afraid_blind",
+      "label": "因为看不到身后所以紧张不敢动",
+      "kind": "issue",
+      "single": {
+        "headline": "缩短滑程，让教练或同伴帮看盲区",
+        "detail": "每次滑前先彻底转头看清身后无人，只选极短极缓的一米半练习微放与停住。",
+        "reason": "面对盲区紧张是人之常情，缩小不确定性就能自然放松。",
+        "condition": "在开阔人少的初学区有教练陪同。",
+        "targetLessonId": "B3",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "确认身后空旷，只滑一米半停稳。",
+        "nextCardHowTo": "请教练确认下方空旷并提示口令；你先回头看一遍，再慢慢松一点脚跟滑一小步就停。",
+        "nextCardCheck": "短距试完后是不是没那么紧张了？",
+        "refIndex": 2
+      },
+      "repeated": {
+        "headline": "先在更平缓处由教练牵手建立信心",
+        "detail": "不必着急独自后滑，教练面对面轻扶双臂可以帮助你很快找到前刃刹车手感。",
+        "reason": "同一天连续两次因盲区紧张难以执行。",
+        "condition": "由现场教练陪同保护。",
+        "targetLessonId": "B3",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "stable",
+      "label": "能先观察再均匀前刃缓滑并稳停",
+      "kind": "stable",
+      "single": {
+        "headline": "再试两轮确认双脚同步稳停",
+        "detail": "在同一段平缓区再练两次短距前刃推坡，确认每次都会先观察盲区。",
+        "reason": "单次稳住后需再确认可重复性与观察习惯。",
+        "condition": "保持在平缓开阔的初学区。",
+        "targetLessonId": "B3",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "双刃推坡已稳，可预习“钟摆与定点停板”",
+        "detail": "同一天连续两次前刃推坡稳定。可在教练指导下进入 B4 学习单刃左右钟摆移动。",
+        "reason": "同一天连续两次前刃推坡稳定。",
+        "condition": "B4 仍仅作预习与教练指导复习。",
+        "targetLessonId": "B4",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "起身耗费力气或滑得太短没体会到",
+      "kind": "unclear",
+      "single": {
+        "headline": "先休息两分钟，下次只试一次轻放轻停",
+        "detail": "跪姿起身后先深呼吸歇一拍，不要急着马上滑；等腿放松了再试一次两米缓降。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续次数。",
+        "condition": "留在 B3 平缓区休息后重试。",
+        "targetLessonId": "B3",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-23",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

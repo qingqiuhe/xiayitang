@@ -73,7 +73,7 @@ export function DataManagementPanel({
   return (
     <details className="meta-details data-mgmt" id="log-data-mgmt">
       <summary>
-        <span>记录与离线数据管理（已离线 {savedCount} / 6 课）</span>
+        <span>记录与离线数据管理（已离线 {savedCount} / {PUBLISHED_LESSON_IDS.length} 课）</span>
         <Icon name="next" />
       </summary>
 

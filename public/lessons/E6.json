@@ -1,0 +1,361 @@
+{
+  "id": "E6",
+  "version": "1.0.0",
+  "ruleVersion": "E6-r1.0",
+  "stage": "E",
+  "stageLabel": "进阶选择",
+  "shortTitle": "反脚基础",
+  "title": "切换成不常用脚在前时，怎么从头建立平衡和控速？",
+  "summary": "把反脚（Switch）当作全新的初学方向：回到平缓初学区，按反脚直滑 → 反脚钟摆 → 反脚斜滑 → 反脚单弯的顺序重走一遍。",
+  "practiceMode": "standard",
+  "prerequisites": "反脚练习拥有独立前置条件，不能直接沿用惯用方向的自评。即使惯用脚已能稳定连弯或刻滑，仍需回到平缓开阔的初学区，重新确认反脚居中站姿、反脚推坡/钟摆及反脚斜滑都能随时安全停住。",
+  "prerequisiteItems": [
+    "【独立前置】不能沿用惯用脚方向的熟练度自评",
+    "已在平缓初学区重新确认反脚居中站姿与上下方向辨认",
+    "已在反脚方向重新确认能用前后刃推坡与钟摆随时安全停住（对照 B4）",
+    "练习场地为开阔、人少的绿坡初学区，必要时请现场教练观察"
+  ],
+  "prereqShortHint": "独立前置：反脚不能沿用惯用方向自评，请回到缓坡从反脚基础与停板重来。",
+  "fallbackLessonId": "B4",
+  "fallbackHint": "若反脚一滑动就慌张或停不住，请立刻切回惯用脚停稳，或退回缓坡重新练习反脚钟摆与推坡（参考 B4）并请教练协助。",
+  "commonQuestions": [
+    "反脚怎么练",
+    "反脚基础",
+    "switch riding",
+    "怎么适应反脚",
+    "反脚总往旧前脚靠",
+    "反脚转弯怎么起步",
+    "反脚停不住怎么办",
+    "反脚和正脚切换"
+  ],
+  "diagram": {
+    "seed": 769,
+    "ariaLabel": "反脚基础俯视对比。左侧虚线仍按惯用脚重心偏向旧前脚导致轨迹发飘失衡；右侧实线回到缓坡，将重心温和移向新的前脚，按反脚直滑、钟摆斜移到单个浅弯稳步推进。",
+    "caption": "路线示意 · 展示反脚方向下的新前脚导向与缓坡阶梯，不代表实际速度",
+    "limitation": "反脚初期速度感与视野方向与惯用脚镜像相反，请仅在最平缓开阔的绿坡区练习。",
+    "durationMs": 7200,
+    "defaultPhase": 0,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "old_front_weight",
+        "label": "重心留在旧前脚发飘",
+        "variant": "compare",
+        "path": "M186 70 C142 138 228 214 156 286 C138 320 202 352 216 378",
+        "arrowAt": [
+          0.22,
+          0.56,
+          0.85
+        ],
+        "markers": [
+          {
+            "t": 0.48,
+            "label": "偏"
+          }
+        ]
+      },
+      {
+        "id": "switch_ladder",
+        "label": "新前脚导向阶梯练习",
+        "variant": "reference",
+        "path": "M486 72 C538 118 556 176 488 226 C432 268 444 334 506 376",
+        "arrowAt": [
+          0.18,
+          0.5,
+          0.84
+        ],
+        "markers": [
+          {
+            "t": 0.24,
+            "label": "中"
+          },
+          {
+            "t": 0.56,
+            "label": "摆"
+          },
+          {
+            "t": 0.86,
+            "label": "弯"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "重置站姿",
+        "t": 0.22,
+        "cycleEnd": 0.34,
+        "heading": "把反脚当第一天：先确认新的前脚和居中",
+        "cue": "转到反脚方向后，惯用脚变成了后脚，不要下意识把重量留在旧前脚上。抬头看往新的行进方向，双脚 50/50 站稳。",
+        "textAlt": "左侧虚线因重心偏后而晃动；右侧实线在“中”标记处稳稳居中出发。"
+      },
+      {
+        "index": 1,
+        "label": "反脚钟摆",
+        "t": 0.56,
+        "cycleEnd": 0.68,
+        "heading": "在平缓区重走一遍反脚钟摆与斜滑",
+        "cue": "先按慢速完成反脚短直滑、反脚前后刃钟摆和反脚斜滑，确认每一下都能凭意愿减速并停稳在目标点。",
+        "textAlt": "右侧实线在“摆”标记处平滑斜移并具备随时刹停余地。"
+      },
+      {
+        "index": 2,
+        "label": "单弯过渡",
+        "t": 0.84,
+        "cycleEnd": 1,
+        "heading": "停板稳了，再试滚落线放平与反脚单弯",
+        "cue": "只有反脚推坡与斜滑都完全踏实后，才慢慢试一个滚落线换刃或单个反脚弯；一旦不顺，随时切回惯用脚安全停住。",
+        "textAlt": "右侧实线在“弯”标记处循序渐进划出一个温和反脚弧线。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "10 秒看懂反脚基础阶梯",
+    "eyebrow": "动态拆解 · 独立前置评估",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 反脚不能沿用惯用脚自评，请回到缓坡重走基础",
+    "summary": "演示 CASI 反脚入门阶梯：将重心移向新前脚重置站姿、在缓坡重练反脚钟摆与斜滑，再过渡到浅反脚单弯。",
+    "sourceCredit": "依据 CASI 技术手册第 101–102、45、86 页原创整理。",
+    "segments": [
+      {
+        "id": "e6-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "重置居中",
+        "caption": "把反脚当成全新起点，双脚回到 50/50 居中，别把重量留在旧前脚。",
+        "tStart": 0,
+        "tEnd": 0.25,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 50,
+        "badge": "新前脚",
+        "edgeNote": "抬头看往反脚行进侧",
+        "audioUrl": "./audio/E6/e6-s1.mp3",
+        "audioBytes": 57605,
+        "audioDurationSec": 7.18
+      },
+      {
+        "id": "e6-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "反脚钟摆",
+        "caption": "回到平缓初学区，先重新确认反脚推坡与钟摆停板都能稳稳停住。",
+        "tStart": 0.25,
+        "tEnd": 0.56,
+        "edge": "heel",
+        "edgeTilt": 26,
+        "frontWeight": 56,
+        "badge": "钟摆",
+        "edgeNote": "重新确认反脚控速",
+        "audioUrl": "./audio/E6/e6-s2.mp3",
+        "audioBytes": 54052,
+        "audioDurationSec": 6.74
+      },
+      {
+        "id": "e6-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "反脚斜滑",
+        "caption": "用新的前脚轻带方向滑出反脚斜滑，确认前后刃两侧视野都清楚。",
+        "tStart": 0.56,
+        "tEnd": 0.8,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 58,
+        "edgeNote": "过渡时勿退回旧前脚",
+        "audioUrl": "./audio/E6/e6-s3.mp3",
+        "audioBytes": 53007,
+        "audioDurationSec": 6.61
+      },
+      {
+        "id": "e6-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "反脚单弯",
+        "caption": "稳住后再试一次温和的反脚单弯并停稳，速度不对随时切回停住。",
+        "tStart": 0.8,
+        "tEnd": 0.96,
+        "edge": "toe",
+        "edgeTilt": -30,
+        "frontWeight": 52,
+        "badge": "停稳",
+        "edgeNote": "循序渐进不赶速度",
+        "audioUrl": "./audio/E6/e6-s4.mp3",
+        "audioBytes": 49873,
+        "audioDurationSec": 6.22
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "RG",
+      "title": "反脚入门阶梯与站姿重置",
+      "pageLabel": "101–102",
+      "pageNumber": 101,
+      "chapter": "Chapter 6 · Freestyle · Introducing Switch Riding",
+      "englishTerm": "INTRODUCING SWITCH RIDING & PROGRESSION",
+      "summary": "手册建议反脚从最平缓的地形按阶梯重来：反脚直滑 → 钟摆 → 反脚斜滑 → 滚落线换刃（Moustache），并强调回到居中放松站姿。",
+      "application": "无论惯用脚滑得多熟，第一次练反脚都请严格从平缓初学区第一步开始。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=101"
+    },
+    {
+      "book": "RG",
+      "title": "居中站姿对称性基础",
+      "pageLabel": "45",
+      "pageNumber": 45,
+      "chapter": "Chapter 4 · Position & Balance",
+      "englishTerm": "NEUTRAL RIDING POSITION",
+      "summary": "指出居中、放松且对称的运动站姿是能在反脚或变化地形中保持平衡与应变的前提。",
+      "application": "固定器角度若极度单向偏前，反脚练习时会感到别扭，请在安全的前提下放慢节奏。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=45"
+    },
+    {
+      "book": "RG",
+      "title": "滚落线换刃辅助练习",
+      "pageLabel": "86",
+      "pageNumber": 86,
+      "chapter": "Chapter 5 · 4. Turning · Other Tactics",
+      "englishTerm": "FALL LINE EDGE CHANGE",
+      "summary": "提供在滚落线附近小幅放平并换刃的练习法，适合用来建立反脚方向下初过滚落线的手感。",
+      "application": "在反脚斜滑稳住后，先做小幅度“放平—立回”过渡再滑完整单弯。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=86"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "进阶选择 · 独立前置",
+    "mantra": "当成第一天学，重心交给新前脚。",
+    "conditions": "开阔、平缓、人少的绿坡初学区。反脚须单独重新确认站姿与停板，不能沿用惯用脚自评。",
+    "focus": "按“反脚居中 → 反脚钟摆 → 反脚斜滑 → 单个浅弯”逐级推进，每一步确认能稳停再往下一步。",
+    "howTo": "先转到反脚站稳、抬头看往新方向。做 2 次反脚钟摆与短斜滑确认控速踏实，再在无人缓坡试 1 个慢速反脚单弯并停稳。",
+    "checkQuestion": "反脚滑行时，你的重心有没有悄悄缩回旧前脚（现在的后脚）上？",
+    "pauseCondition": "一旦感觉失衡、视野别扭、周围有人或无法按意愿刹停，立即降速切回惯用脚安全停稳。",
+    "coachNotice": "反脚（Switch）有独立前置条件，不能直接沿用惯用方向的自评。请回到开阔、人少的缓坡初学区从反脚直线与钟摆重走一遍，必要时请现场教练观察。"
+  },
+  "reviewPrompt": "今天在缓坡练反脚基础，感觉怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "立即安全停稳，退回平缓初学区由现场教练协助重新确认双刃控速与停板安全。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地、停板与前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "weight_old_front",
+      "label": "重心总忍不住退回旧前脚，板头晃动",
+      "kind": "issue",
+      "single": {
+        "headline": "回到反脚钟摆，刻意轻压新前脚",
+        "detail": "这是练反脚最常见的身体记忆。先停在缓坡重新把视线和胸口转向新前脚一侧，每次只斜滑几米停稳。",
+        "reason": "重心滞留在旧前脚会让板尾变成导引端，导致雪板失控偏飘。",
+        "condition": "退回最平缓、人少的初学区。",
+        "targetLessonId": "E6",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "视线看新方向，先轻靠新前脚鞋舌。",
+        "nextCardHowTo": "先不练反脚转弯，只在极缓坡做 3 次短距反脚钟摆，每次出发前默念“重心移向新前脚”。",
+        "nextCardCheck": "这一趟新前脚踩在雪上的踏实感有没有多一点？",
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "连续两次退回旧前脚，建议请教练现场看一眼站姿",
+        "detail": "也可以检查固定器角度是否过于偏单向（影响反脚对称站姿），再由教练带练一次。",
+        "reason": "同一天连续两次反脚重心退回旧前脚。",
+        "condition": "可请教练核查站姿或先退回 B4 思路复习钟摆。",
+        "targetLessonId": "E6",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "cant_stop_switch",
+      "label": "反脚方向一滑起来就慌、不容易停稳",
+      "kind": "issue",
+      "single": {
+        "headline": "先退回更平缓处重做反脚推坡与停板",
+        "detail": "不要因为惯用脚很熟就跳步。把反脚的速度降到比散步快一点点，先练稳反脚钟摆。",
+        "reason": "反脚方向的控速信心需要从零建立，跳步只会加重紧张。",
+        "condition": "回到最平缓的绿坡初学区。",
+        "targetLessonId": "B4",
+        "targetMode": "review",
+        "coachSuggested": false,
+        "nextCardMantra": "放慢到最低速，先稳反脚钟摆。",
+        "nextCardHowTo": "在极缓初学区只用反脚做两三米斜移并回中刹停，确认前刃和后刃都能按点停住。",
+        "nextCardCheck": "反脚刹停时心里是不是踏实多了？",
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "连续两次反脚停板紧张，建议预约教练带练反脚入门",
+        "detail": "在教练视线内完成反脚推坡与短斜滑确认，比自己硬撑安全得多。",
+        "reason": "同一天连续两次反脚控速紧张。",
+        "condition": "由现场教练协助保护与指导。",
+        "targetLessonId": "B4",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "stable",
+      "label": "反脚钟摆、斜滑和单个浅弯都能稳稳停住",
+      "kind": "stable",
+      "single": {
+        "headline": "再试一轮反脚双向斜滑与单弯确认可重复",
+        "detail": "确保反脚前刃与后刃两个方向都一样踏实，不要只挑顺手的那一边。",
+        "reason": "反脚单次稳定后需确认双向都能安全停住。",
+        "condition": "保持在熟悉、开阔的绿坡初学区。",
+        "targetLessonId": "E6",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "反脚基础已稳，可继续巩固或自选回看 E1–E5",
+        "detail": "同一天连续两次反脚基础稳定。恭喜完成 24 节全部课程探索！你可以继续巩固反脚连续转弯，或随时回到任一阶段复习薄弱环节。",
+        "reason": "同一天连续两次反脚基础稳定（不代表掌握反脚高级滑行或通过认证）。",
+        "condition": "换到更陡雪道时请重新从反脚慢速斜滑开始验证。",
+        "targetLessonId": "E1",
+        "targetMode": "optional_switch",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "滑行距离太短或还没适应反脚方向感",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次只选最简单的反脚直滑或短钟摆",
+        "detail": "别给自己塞太多目标，一次只感受“新前脚稳稳带我滑出去两三米并停稳”。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续次数。",
+        "condition": "留在 E6 平缓初学区。",
+        "targetLessonId": "E6",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-23",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

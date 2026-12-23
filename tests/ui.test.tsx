@@ -8,6 +8,7 @@ import { ReviewModal } from '../src/components/ReviewModal.tsx'
 import { BUNDLED_CATALOG } from '../src/data/catalog.generated.ts'
 import { lessonB4 } from '../src/data/lessons/b4.ts'
 import { lessonD2 } from '../src/data/lessons/d2.ts'
+import { lessonE6 } from '../src/data/lessons/e6.ts'
 import { ALPINE_CODE_URL } from '../src/data/textbooks.ts'
 import { computeSafetyStatus, evaluateAndCreateLog } from '../src/engine/recommender.ts'
 import { createDefaultPrefs } from '../src/engine/storage.ts'
@@ -89,7 +90,7 @@ describe('UI refactor invariants and DOM contract', () => {
     expect(container.querySelector('#header-offline-badge')).not.toBeNull()
   })
 
-  it('HomePage trims clutter, keeps 6 clickable lessons, live-searches, and handles safety pause', () => {
+  it('HomePage trims clutter, keeps 24 clickable lessons, filters by stage, live-searches, and handles safety pause', () => {
     const prefs = createDefaultPrefs()
     const offlineMap = createOfflineMap(['D2'])
     const normalSafety = computeSafetyStatus([], null, [])
@@ -116,8 +117,24 @@ describe('UI refactor invariants and DOM contract', () => {
     expect(container.querySelector('#problem-search-submit')).toBeNull()
     expect(container.querySelector('.lesson-item-foot')).toBeNull()
     const cards = container.querySelectorAll('#home-directory-section .lesson-item')
+    expect(cards.length).toBe(24)
     expect(cards.length).toBe(PUBLISHED_LESSON_IDS.length)
+    expect(container.querySelector('#home-directory-section')?.getAttribute('data-stage-filter')).toBe('ALL')
     expect(container.querySelector('#lesson-card-D2')?.getAttribute('data-offline-saved')).toBe('true')
+
+    const stageEBtn = container.querySelector('#stage-filter-E') as HTMLButtonElement
+    act(() => {
+      stageEBtn.click()
+    })
+    expect(container.querySelector('#home-directory-section')?.getAttribute('data-stage-filter')).toBe('E')
+    expect(container.querySelectorAll('#home-directory-section .lesson-item').length).toBe(6)
+
+    const stageAllBtn = container.querySelector('#stage-filter-ALL') as HTMLButtonElement
+    act(() => {
+      stageAllBtn.click()
+    })
+    expect(container.querySelector('#home-directory-section')?.getAttribute('data-stage-filter')).toBe('ALL')
+    expect(container.querySelectorAll('#home-directory-section .lesson-item').length).toBe(24)
 
     const input = container.querySelector('#problem-search-input') as HTMLInputElement
     act(() => {
@@ -339,6 +356,8 @@ describe('UI refactor invariants and DOM contract', () => {
     expect(container.querySelector('#log-filter-lesson')).toBeNull()
     expect(container.querySelector('#log-data-mgmt')).not.toBeNull()
 
+    expect(container.querySelector('#log-data-mgmt')?.textContent).toContain('/ 24 课')
+
     render(
       <LogPage
         catalog={BUNDLED_CATALOG}
@@ -364,5 +383,38 @@ describe('UI refactor invariants and DOM contract', () => {
       />,
     )
     expect(container.querySelector('#log-filter-lesson')).not.toBeNull()
+  })
+
+  it('SnowCardPage displays E6 standalone switch prerequisite coachNotice', () => {
+    const prefs = createDefaultPrefs()
+    const e6Catalog = BUNDLED_CATALOG.lessons.find((l) => l.id === 'E6')!
+    const normalSafety = computeSafetyStatus([], null, [])
+
+    render(
+      <SnowCardPage
+        lesson={lessonE6}
+        catalogItem={e6Catalog}
+        loading={false}
+        loadError={null}
+        latestLog={null}
+        safety={normalSafety}
+        onboarding={prefs.onboarding}
+        offlineStatus={createOfflineMap().E6}
+        isOnline
+        terrainChangedPending={false}
+        confirmedTerrainDate={undefined}
+        onConfirmTerrain={() => {}}
+        onToggleTerrainChanged={() => {}}
+        onOpenLesson={() => {}}
+        onOpenReview={() => {}}
+        onOpenSafetyResume={() => {}}
+        onOpenSaveOffline={() => {}}
+        onBackHome={() => {}}
+        onRetryLoad={() => {}}
+      />,
+    )
+
+    expect(container.querySelector('#page-snow')?.getAttribute('data-mode')).toBe('standard')
+    expect(container.querySelector('#snow-card-active .callout-info')?.textContent).toContain('独立前置条件')
   })
 })

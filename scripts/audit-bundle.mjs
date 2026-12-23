@@ -48,6 +48,14 @@ for (const file of files) {
   }
 }
 
+const LESSON_IDS = [
+  'A1', 'A2', 'A3', 'A4',
+  'B1', 'B2', 'B3', 'B4',
+  'C1', 'C2', 'C3', 'C4', 'C5',
+  'D1', 'D2', 'D3', 'D4', 'D5',
+  'E1', 'E2', 'E3', 'E4', 'E5', 'E6',
+]
+
 const required = [
   'index.html',
   'manifest.webmanifest',
@@ -58,12 +66,7 @@ const required = [
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'lessons/catalog.json',
-  'lessons/B4.json',
-  'lessons/C5.json',
-  'lessons/D1.json',
-  'lessons/D2.json',
-  'lessons/D3.json',
-  'lessons/D4.json',
+  ...LESSON_IDS.map((id) => `lessons/${id}.json`),
 ]
 
 for (const rel of required) {
@@ -93,11 +96,17 @@ if (fs.existsSync(shellManifestPath)) {
   }
 }
 
-// Verify all declared lesson narration MP3 files are shipped in dist/
+// Verify all declared lesson narration MP3 files (96 clips across 24 lessons) are shipped in dist/
 const audioManifestPath = path.join(distDir, 'audio', 'manifest.json')
-if (fs.existsSync(audioManifestPath)) {
+if (!fs.existsSync(audioManifestPath)) {
+  errors.push('Missing audio/manifest.json in dist/')
+} else {
   const am = JSON.parse(fs.readFileSync(audioManifestPath, 'utf-8'))
-  for (const clip of Object.values(am.clips || {})) {
+  const clips = Object.values(am.clips || {})
+  if (clips.length !== 96) {
+    errors.push(`Expected 96 narration audio clips in audio/manifest.json, found ${clips.length}`)
+  }
+  for (const clip of clips) {
     const rel = String(clip.url || '').replace(/^\.\//, '')
     const full = path.join(distDir, rel)
     if (!fs.existsSync(full) || fs.statSync(full).size < 512) {

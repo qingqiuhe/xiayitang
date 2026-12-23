@@ -189,9 +189,9 @@ for (const lesson of ALL_LESSONS) {
 
 const catalog: LessonCatalog = {
   schemaVersion: 2,
-  appVersion: '0.3.0',
-  generatedAt: '2026-12-16T00:00:00.000Z',
-  trialNote: '当前为六课试用版（B4、C5、D1–D4）。阶段与检查点为产品编排，不能用作 CASI 考级标准。',
+  appVersion: '1.0.0',
+  generatedAt: '2026-12-23T00:00:00.000Z',
+  trialNote: '正式版 24 节完整课程（A1–A4、B1–B4、C1–C5、D1–D5、E1–E6）。阶段与检查点为产品编排，不能用作 CASI 考级标准。',
   lessons: catalogItems,
 }
 
