@@ -1,0 +1,358 @@
+{
+  "id": "C4",
+  "version": "1.0.0",
+  "ruleVersion": "C4-r1.0",
+  "stage": "C",
+  "stageLabel": "从一个弯到连续转弯",
+  "shortTitle": "单个后刃弯",
+  "title": "怎么从前刃斜滑过滚落线，完成一个后刃弯？",
+  "summary": "把“前刃斜滑 → 滚落线短暂放平 → 立上后刃收弯停稳”拆成清晰三步，完成一次独立完整的后刃弯。",
+  "practiceMode": "standard",
+  "prerequisites": "需能用前后刃稳稳控速停住，并已能完成斜滑降、J 弯和单个前刃弯（B4、C1–C3）。",
+  "prerequisiteItems": [
+    "能用前后刃随时停住（B4）",
+    "完成斜滑降（C1）、J 弯（C2）及单个前刃弯（C3）"
+  ],
+  "prereqShortHint": "需已掌握单个前刃弯与双侧控速，在宽阔缓坡练单个完整后刃弯。",
+  "fallbackLessonId": "C3",
+  "fallbackHint": "若过滚落线时重心后坐或难以立上后刃，请退回 C2 后刃 J 弯或阶梯状练习并请教练协助。",
+  "commonQuestions": [
+    "单个后刃弯怎么练",
+    "前刃转后刃",
+    "后刃弯转不过来",
+    "过滚落线总坐倒",
+    "beginner heelside turn",
+    "后刃单弯",
+    "前刃换后刃卡住",
+    "后刃收不住"
+  ],
+  "diagram": {
+    "seed": 313,
+    "ariaLabel": "单个后刃弯俯视对比。左侧虚线过滚落线时重心后坐导致偏离弧线；右侧实线从前刃斜滑经平板顺坡过线，顺利立上后刃划弧并稳稳停住。",
+    "caption": "路线示意 · 展示前刃经平板切入单个后刃弯，不代表实际速度",
+    "limitation": "不同坡度下放平与立后刃的节奏略有差异，请先在熟悉宽阔的绿坡练习。",
+    "durationMs": 7200,
+    "defaultPhase": 1,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "sit_back_heel",
+        "label": "过线后坐偏离弧线",
+        "variant": "compare",
+        "path": "M252 72 C196 106 168 158 192 214 C216 266 248 314 276 348",
+        "arrowAt": [
+          0.22,
+          0.56,
+          0.85
+        ],
+        "markers": [
+          {
+            "t": 0.52,
+            "label": "坐"
+          }
+        ]
+      },
+      {
+        "id": "single_heel_turn",
+        "label": "平板过线立后刃收停",
+        "variant": "reference",
+        "path": "M592 70 C498 100 448 156 476 216 C502 274 548 318 596 344",
+        "arrowAt": [
+          0.18,
+          0.5,
+          0.84
+        ],
+        "markers": [
+          {
+            "t": 0.22,
+            "label": "前"
+          },
+          {
+            "t": 0.52,
+            "label": "平"
+          },
+          {
+            "t": 0.84,
+            "label": "后"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "前刃出发",
+        "t": 0.22,
+        "cycleEnd": 0.34,
+        "heading": "先在前刃斜滑里确认视线与空间",
+        "cue": "确认身后与坡下空旷。从匀速前刃斜滑出发，先把目光温和转往即将进入的坡下弯位，保持背直微屈膝。",
+        "textAlt": "右侧实线在“前”标记处从平稳的前刃斜线切入。"
+      },
+      {
+        "index": 1,
+        "label": "平板过线",
+        "t": 0.52,
+        "cycleEnd": 0.68,
+        "heading": "轻放脚跟短暂放平，胸口稳在板上方",
+        "cue": "轻放脚跟让雪板在滚落线短暂放平，前脚保持略多承重（约 60/40），不要提前往坡上仰身或坐下去。",
+        "textAlt": "左侧虚线在“坐”标记处失去弧线；右侧实线在“平”标记处顺畅穿过滚落线。"
+      },
+      {
+        "index": 2,
+        "label": "立后刃收停",
+        "t": 0.84,
+        "cycleEnd": 1,
+        "heading": "板头过线后轻抬脚尖立上后刃停稳",
+        "cue": "板头转向坡下后再用膝踝温和抬起脚尖立上后刃，沿饱满弧线带向坡侧，重心回中稳稳停住。",
+        "textAlt": "右侧实线在“后”标记处划出清楚的后刃弧线并安全刹停。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "10 秒看懂单个后刃弯",
+    "eyebrow": "动态拆解 · 原创图解演示",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非雪上实拍，不代表实际速度",
+    "summary": "演示从前刃斜滑出发，经由“前刃 → 滚落线短暂放平 → 立上后刃收停”完成单个完整后刃弯的三步顺序。",
+    "sourceCredit": "依据 CASI 一级课程指南第 22 页、技术手册第 83–86 页原创整理。",
+    "segments": [
+      {
+        "id": "c4-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "前刃斜滑",
+        "caption": "先在前刃斜滑里走稳，提前转头看清坡下方要滑去的弯位。",
+        "tStart": 0,
+        "tEnd": 0.28,
+        "edge": "toe",
+        "edgeTilt": -28,
+        "frontWeight": 54,
+        "badge": "前刃",
+        "edgeNote": "旧刃滑稳准备换刃",
+        "audioUrl": "./audio/C4/c4-s1.mp3",
+        "audioBytes": 46947,
+        "audioDurationSec": 5.85
+      },
+      {
+        "id": "c4-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "滚落线放平",
+        "caption": "重心略放前脚（约 60%），轻放脚跟让雪板在滚落线短暂放平。",
+        "tStart": 0.28,
+        "tEnd": 0.56,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 60,
+        "badge": "平板",
+        "edgeNote": "别提前仰身往后坐",
+        "audioUrl": "./audio/C4/c4-s2.mp3",
+        "audioBytes": 54888,
+        "audioDurationSec": 6.84
+      },
+      {
+        "id": "c4-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "立上后刃",
+        "caption": "板头过线后柔和旋转膝踝、轻抬脚尖立上后刃，让弧线顺畅带出。",
+        "tStart": 0.56,
+        "tEnd": 0.82,
+        "edge": "heel",
+        "edgeTilt": 30,
+        "frontWeight": 56,
+        "badge": "后刃",
+        "edgeNote": "膝踝协同切入后刃",
+        "audioUrl": "./audio/C4/c4-s3.mp3",
+        "audioBytes": 56560,
+        "audioDurationSec": 7.05
+      },
+      {
+        "id": "c4-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "收弯停稳",
+        "caption": "转回坡侧后重心回到双脚均衡，加一点后刃角平稳刹停。",
+        "tStart": 0.82,
+        "tEnd": 0.96,
+        "edge": "heel",
+        "edgeTilt": 38,
+        "frontWeight": 50,
+        "badge": "停",
+        "edgeNote": "完成单个后刃弯",
+        "audioUrl": "./audio/C4/c4-s4.mp3",
+        "audioBytes": 48201,
+        "audioDurationSec": 6.01
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "L1",
+      "title": "初学者转弯阶段目标",
+      "pageLabel": "22",
+      "pageNumber": 22,
+      "chapter": "QuickRide IV · TURNING（转弯）",
+      "englishTerm": "BEGINNER TURNS",
+      "summary": "在滚落线完成前刃与后刃两种方向的单个换刃，是连接连续转弯（C5）前的最后一块拼图。",
+      "application": "单个前刃弯和单个后刃弯都能各自稳停后，再把两者接起来。"
+    },
+    {
+      "book": "RG",
+      "title": "初学者后刃弯动作顺序",
+      "pageLabel": "83–85",
+      "pageNumber": 84,
+      "chapter": "Chapter 5 · 4. Turning",
+      "englishTerm": "HEELSIDE TURN & EDGE CHANGE SEQUENCE",
+      "summary": "指出经平板过滚落线后，通过前膝与脚踝的协调旋转立上后刃，保持髋部随弯转出并避免突然坐倒或只晃头臂。",
+      "application": "记住“先放平过线，再抬脚尖立后刃”，切忌一害怕就直接蹲坐。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=84"
+    },
+    {
+      "book": "RG",
+      "title": "滚落线换刃辅助练习",
+      "pageLabel": "86",
+      "pageNumber": 86,
+      "chapter": "Chapter 5 · 4. Turning · Other Tactics",
+      "englishTerm": "FALL LINE EDGE CHANGE",
+      "summary": "提供在滚落线附近感受平板过渡与轻量换刃的辅助方法，降低对失控下坠的心理压力。",
+      "application": "如果后刃收得太慢，先在极缓坡单独多做几次滚落线放平与抬脚尖。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=86"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "这一趟只记一件事",
+    "mantra": "放平过滚落线，轻抬脚尖停稳。",
+    "conditions": "熟悉、开阔、人少的绿坡压雪道。先看清下方与两侧空间再出发。",
+    "focus": "从前刃斜滑出发，经短暂平板通过滚落线，顺势立上后刃划出一个完整圆弧并停稳。",
+    "howTo": "稳稳前刃斜滑两米。看往坡下弯位，重心略靠前脚并轻放脚跟过滚落线，过线后轻抬脚尖立后刃收弯停稳。",
+    "checkQuestion": "过滚落线切换后刃那一下，你的臀部是保持立直居中，还是坐下去了？",
+    "pauseCondition": "若感觉速度失控、身后盲区不清或周围人多，立即控速停稳并寻求教练协助。"
+  },
+  "reviewPrompt": "试完这一个后刃弯，感觉怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "立即停稳，找现场教练协助退回平缓区确认双刃推坡与停板。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地、停板与前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "sit_back",
+      "label": "一换到后刃就容易往后坐倒",
+      "kind": "issue",
+      "single": {
+        "headline": "胸口先稳在板上方，用脚尖微抬代替蹲坐",
+        "detail": "过线时别急着往地上缩，保持背直、先轻放平板，转出方向后再温和抬起脚尖刹车。",
+        "reason": "提前坐倒会让板刃卡住或突然打滑失去支撑。",
+        "condition": "留在熟悉开阔的绿坡。",
+        "targetLessonId": "C4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "胸背立直，温和抬脚尖收弯。",
+        "nextCardHowTo": "起步前深呼吸放松肩背，过线时只把目光转向坡侧，等板头指过坡下再慢慢抬脚尖停稳。",
+        "nextCardCheck": "这一趟停稳时臀部还离雪面稳稳的吗？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "连续两次坐倒，建议先回看 C2 或请教练观察",
+        "detail": "回到更缓的坡复习后刃 J 弯与后刃停稳手感，避免养成后坐习惯。",
+        "reason": "同一天连续两次后刃弯坐倒。",
+        "condition": "可回到 C2 巩固或请教练观察。",
+        "targetLessonId": "C2",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "cant_turn_around",
+      "label": "过了滚落线觉得雪板拐不过来",
+      "kind": "issue",
+      "single": {
+        "headline": "视线再早一步转向坡侧目标",
+        "detail": "不要等板子一直冲着坡下才想转，过线同时就温和转开视线并让前脚膝盖带出方向。",
+        "reason": "提前引导视线与前脚能让下肢更快跟上换刃节奏。",
+        "condition": "在视野开阔的缓坡练习。",
+        "targetLessonId": "C4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "视线先到坡侧，前膝跟着带出。",
+        "nextCardHowTo": "在雪道对侧选好一个固定参照物，一放平就开始看向它，顺势轻抬脚尖立上后刃。",
+        "nextCardCheck": "这一趟弯弧是不是转得更圆顺了？",
+        "refIndex": 2
+      },
+      "repeated": {
+        "headline": "连续两次拐不过来，建议请教练现场看一眼前脚引导",
+        "detail": "教练站在坡下观察旋转顺序，很快就能指出是重心偏后还是视线停在脚下。",
+        "reason": "同一天连续两次过线后难以收弯。",
+        "condition": "在教练协助下复核后刃弯。",
+        "targetLessonId": "C4",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "stable",
+      "label": "能稳稳完成单个后刃弯并停住",
+      "kind": "stable",
+      "single": {
+        "headline": "再完成一次，确认两个方向的单弯都稳",
+        "detail": "在同一段绿坡上再完整做一次单个后刃弯，感受与单个前刃弯的衔接节奏。",
+        "reason": "确认双向单弯都可重复，再把它们接起来。",
+        "condition": "保持在熟悉绿坡。",
+        "targetLessonId": "C4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "双向单弯都已稳，可进入“连接两个弯”",
+        "detail": "同一天连续两次完成单个后刃弯并稳停。可自行进入 C5 把前刃弯与后刃弯连成一组。",
+        "reason": "同一天连续两次单个后刃弯稳定。",
+        "condition": "C5 需确保前方空间足够连续做两个弯并留出停板距离。",
+        "targetLessonId": "C5",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "被打断或节奏太快没分辨出三步",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次只专注做这一个弯并停住复盘",
+        "detail": "选一个安静空档，慢慢从前刃斜滑开始，体会放平与抬脚尖两个小节点。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续次数。",
+        "condition": "留在 C4 开阔绿坡。",
+        "targetLessonId": "C4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-23",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

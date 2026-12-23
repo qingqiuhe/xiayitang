@@ -1,0 +1,391 @@
+{
+  "id": "B4",
+  "version": "1.0.0",
+  "ruleVersion": "B4-r1.0",
+  "stage": "B",
+  "stageLabel": "方向与停止",
+  "shortTitle": "钟摆与定点停板",
+  "title": "单刃滑行时，怎样稳稳移向两侧并停住？",
+  "summary": "通过左右钟摆练习双脚重心分配与停板位置控制。本课仅作预习及教练指导下的复习。",
+  "practiceMode": "preview_and_coach",
+  "prerequisites": "需先完成雪道规则与场地选择、装备检查与求助、前后刃认识与基本站姿，并在合适场地完成单脚移动与前/后刃推坡。",
+  "prerequisiteItems": [
+    "了解雪道安全守则，能指出安全停留处（A1–A2）",
+    "分清前刃与后刃，能在平地保持基本居中站姿（A3–A4）",
+    "在平缓初学区可完成单脚移动与双脚前/后刃推坡（B1–B3）"
+  ],
+  "prereqShortHint": "仅作预习及教练指导下的复习。需先能在初学区完成双刃推坡。",
+  "fallbackLessonId": "B2",
+  "fallbackHint": "如双刃推坡仍不稳或无法停住，请回到 B2/B3 平缓初学区，由现场教练一对一协助。",
+  "commonQuestions": [
+    "停不住",
+    "怎么刹车停板",
+    "推坡一直往下掉",
+    "落叶飘",
+    "钟摆滑行",
+    "往左右移动不了",
+    "后刃推坡停不稳",
+    "前刃推坡停不稳"
+  ],
+  "diagram": {
+    "seed": 211,
+    "ariaLabel": "两条单刃俯视路线示意。左侧虚线表示重心未回中、板尾持续向坡下直溜；右侧实线表示钟摆滑行，在两侧斜移后于预定点回中停稳。橙色小人同步展示移动方向。",
+    "caption": "路线示意 · 仅展示单刃横向移动与停板，不代表实际速度",
+    "limitation": "本图以单一板刃的平面斜移示意钟摆路线，未展示板刃立刃角度大小；实际练习需前后刃分别在教练指导下确认。",
+    "durationMs": 7000,
+    "defaultPhase": 0,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "drift",
+        "label": "直接向坡下溜",
+        "variant": "compare",
+        "path": "M186 72 C202 150 184 226 206 302 C214 332 218 356 220 380",
+        "arrowAt": [
+          0.22,
+          0.56,
+          0.86
+        ],
+        "boardOrientation": "across_slope"
+      },
+      {
+        "id": "pendulum",
+        "label": "钟摆斜移与停稳",
+        "variant": "reference",
+        "path": "M486 78 C430 112 382 142 364 166 C398 188 532 222 576 254 C542 280 436 318 386 354",
+        "arrowAt": [
+          0.16,
+          0.48,
+          0.82
+        ],
+        "boardOrientation": "across_slope",
+        "markers": [
+          {
+            "t": 0.31,
+            "label": "停"
+          },
+          {
+            "t": 0.67,
+            "label": "停"
+          },
+          {
+            "t": 0.99,
+            "label": "停"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "移向一侧",
+        "t": 0.14,
+        "cycleEnd": 0.34,
+        "heading": "先选好目标，重心微移",
+        "cue": "从横跨雪道的推坡开始。视线看向打算去的一侧，将重心轻微移向行进方向的脚（约 60/40），略微放松该脚脚踝，让雪板斜向移动。",
+        "textAlt": "左侧虚线几乎笔直朝坡下滑动；右侧实线先往左前方斜向带出，朝向预选的左侧参考点。"
+      },
+      {
+        "index": 1,
+        "label": "回中停稳",
+        "t": 0.31,
+        "cycleEnd": 0.66,
+        "heading": "到点之前，把重心收回来",
+        "cue": "接近预定停板位置时，将重心收回双脚均衡，适当增加立刃角让雪板减速并停稳在水平位置。前后刃都要分别练熟。",
+        "textAlt": "左侧虚线继续向下滑动没有停顿；右侧实线在第一个“停”标记处横向减速并停稳。"
+      },
+      {
+        "index": 2,
+        "label": "换向再移",
+        "t": 0.56,
+        "cycleEnd": 1,
+        "heading": "看清另一侧，再向反方向移动",
+        "cue": "确认另一侧和上方都没有来人后，把视线与重心移向另一只脚，沿斜线滑向对侧参考点，再回中停稳。全程保持在同一条板刃上，不急着换刃。",
+        "textAlt": "右侧实线从左侧停顿点折返，斜向滑向右侧第二个“停”标记，形成清晰的左右钟摆轨迹。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "12 秒看懂钟摆与回中停板",
+    "eyebrow": "动态拆解 · 预习与教练指导",
+    "durationSec": 12,
+    "durationLabel": "00:12",
+    "disclaimer": "原创图解示意 · 非雪上实拍，不代表实际速度",
+    "summary": "演示单刃钟摆（Pendulum）的完整循环：重心微移带动斜滑、接近目标点前回中并增加立刃停稳，以及确认安全后的反方向折返。实际练习需前后刃分别在教练指导下确认。",
+    "sourceCredit": "依据 CASI 一级课程指南第 22 页、技术手册第 79–80 页与第 10 页原创整理。",
+    "segments": [
+      {
+        "id": "b4-s1",
+        "startSec": 0,
+        "endSec": 3,
+        "phaseLabel": "移向一侧",
+        "caption": "先选好雪道旁的目标点，把重心微移向前进脚（约 60/40）。",
+        "tStart": 0,
+        "tEnd": 0.2,
+        "edge": "heel",
+        "edgeTilt": 26,
+        "frontWeight": 62,
+        "noseDeg": 148,
+        "edgeNote": "保持同一条板刃，轻移重心",
+        "audioUrl": "./audio/B4/b4-s1.mp3",
+        "audioBytes": 48065,
+        "audioDurationSec": 6.01
+      },
+      {
+        "id": "b4-s2",
+        "startSec": 3,
+        "endSec": 6,
+        "phaseLabel": "保持斜移",
+        "caption": "略微放松引导脚脚踝，让雪板沿斜线滑向目标，不要直冲坡下。",
+        "tStart": 0.2,
+        "tEnd": 0.29,
+        "edge": "heel",
+        "edgeTilt": 19,
+        "frontWeight": 60,
+        "noseDeg": 142,
+        "compareNoseDeg": 92,
+        "edgeNote": "略微减小引导脚立刃角",
+        "audioUrl": "./audio/B4/b4-s2.mp3",
+        "audioBytes": 52871,
+        "audioDurationSec": 6.61
+      },
+      {
+        "id": "b4-s3",
+        "startSec": 6,
+        "endSec": 9,
+        "phaseLabel": "回中停稳",
+        "caption": "快到点前，把重心收回双脚均衡（50/50），增加立刃角减速停稳。",
+        "tStart": 0.29,
+        "tEnd": 0.34,
+        "edge": "heel",
+        "edgeTilt": 40,
+        "frontWeight": 50,
+        "noseDeg": 178,
+        "compareNoseDeg": 92,
+        "badge": "停",
+        "edgeNote": "重心回中，增加立刃角",
+        "audioUrl": "./audio/B4/b4-s3.mp3",
+        "audioBytes": 53916,
+        "audioDurationSec": 6.74
+      },
+      {
+        "id": "b4-s4",
+        "startSec": 9,
+        "endSec": 12,
+        "phaseLabel": "换向再移",
+        "caption": "确认上方和另一侧安全后，重心移向另一只脚折返。前后刃需分别练习。",
+        "tStart": 0.34,
+        "tEnd": 0.67,
+        "edge": "heel",
+        "edgeTilt": 24,
+        "frontWeight": 38,
+        "noseDeg": 32,
+        "edgeNote": "换向仍保持同一条板刃",
+        "audioUrl": "./audio/B4/b4-s4.mp3",
+        "audioBytes": 55797,
+        "audioDurationSec": 6.97
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "L1",
+      "title": "双脚穿板后的速度与方向控制",
+      "pageLabel": "22",
+      "pageNumber": 22,
+      "chapter": "QuickRide III · CONTROL（控制）",
+      "englishTerm": "SIDESLIPPING / PENDULUM",
+      "summary": "指南将推坡滑行（Sideslipping）、左右钟摆式滑行（Pendulum）与加强型钟摆（Power Pendulum）放在 QuickRide 第三阶段，目标是双脚穿板后能控制速度与方向。",
+      "application": "若还不能稳稳停住，先停留在这一阶段预习并与教练确认，不要提前尝试连续换刃。"
+    },
+    {
+      "book": "RG",
+      "title": "钟摆练习的做法与观察点",
+      "pageLabel": "79–80",
+      "pageNumber": 79,
+      "chapter": "Chapter 5 · 3. Control · The Pendulum",
+      "englishTerm": "PRESSURE DISTRIBUTION",
+      "summary": "第 79 页说明先从推坡开始，将约 60/40 的重心移向行进脚并微放该脚立刃角，带动雪板斜向滑行；重心回到双脚均衡即可减速停住。第 80 页强调明确起止点，且前刃与后刃都要分别练习。",
+      "application": "练习前先在雪道旁选定清晰参考点，不要一直盯着脚下。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=79"
+    },
+    {
+      "book": "RG",
+      "title": "雪道安全守则与停留位置",
+      "pageLabel": "10",
+      "pageNumber": 10,
+      "chapter": "Chapter 2 · Risk Management",
+      "englishTerm": "ALPINE RESPONSIBILITY CODE",
+      "summary": "列出 10 条雪道安全守则：始终保持控制并能停住避让；前方滑手享有优先权；不在挡道或上方看不见的位置停留；起步或汇入雪道前先观察上方并让行。",
+      "application": "每次钟摆换向或看手机前，先确认停在上方可见且不挡道的位置。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=10"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "预习与教练指导复习",
+    "mantra": "先看清停点，再移动重心。",
+    "conditions": "平缓、开阔、人少的初学区。需已能完成单刃推坡，并在现场教练指导下练习。",
+    "focus": "每次只用同一条板刃斜向移向预选点，到点前把重心收回双脚均衡并增加立刃停稳。",
+    "howTo": "先选好雪道旁的一个固定参照物。确认上方无人后，重心微移向前进脚斜滑几米，到点前重心回中停住。前刃与后刃分别练习。",
+    "checkQuestion": "前刃和后刃两侧，都能停在自己预先选好的位置附近吗？",
+    "pauseCondition": "速度变快、感觉失去平衡、视线受阻或周围人多时立即停下。没有把握停住时请教练现场协助。",
+    "coachNotice": "本课仅作预习及教练指导下的复习，不建议在无法稳定停板时独自尝试。"
+  },
+  "reviewPrompt": "在教练指导下试完这趟，控速和停板怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "请立即在安全位置停下，由现场教练在更平缓的初学区协助确认前后刃推坡与停板。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地合适、双刃都能随时停住，并符合课程前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "drift_down",
+      "label": "总忍不住直接往坡下溜",
+      "kind": "issue",
+      "single": {
+        "headline": "缩短每次斜移的距离",
+        "detail": "下一趟在更短的距离内完成停板，先看清横侧参照物，别让板头直指坡下。",
+        "reason": "记录显示容易向坡下溜行，缩小幅度更容易先确认重心回中与立刃。",
+        "condition": "仅在平缓初学区与教练视线内继续复习。",
+        "targetLessonId": "B4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "缩短距离，先看横侧再动。",
+        "nextCardHowTo": "在平缓初学区，把目标点放近一些。斜移两三米就主动把重心收回双脚，增加立刃停稳。",
+        "nextCardCheck": "这一次有没有在接近坡下前先稳稳停住？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "先暂停钟摆，请教练观察立刃",
+        "detail": "同一天连续两次出现直接向坡下溜，建议先退回原地双刃推坡，请教练现场检查立刃角度与视线。",
+        "reason": "同一天同一课连续两次出现相同问题。",
+        "condition": "请由现场教练确认推坡能随时停住后再继续。",
+        "targetLessonId": "B4",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "heel_weak",
+      "label": "后刃一侧停得不够稳",
+      "kind": "issue",
+      "single": {
+        "headline": "先只复习后刃斜移与停板",
+        "detail": "这一趟只练后刃（脚跟侧）。到点前先让双脚重心回到中间，再平稳加立刃停稳。",
+        "reason": "记录指出后刃停板不够稳，先单侧缩小范围更容易观察。",
+        "condition": "留在平缓初学区，在教练指导下进行。",
+        "targetLessonId": "B4",
+        "targetMode": "stay",
+        "focusSide": "heel",
+        "coachSuggested": false,
+        "nextCardMantra": "只练后刃，到点先回中。",
+        "nextCardHowTo": "保持在后刃，面向坡下确认前方安全。斜移几米后，把重心收回到双脚中间，平稳立刃停住。",
+        "nextCardCheck": "后刃停稳时，双脚受力是否更接近均匀？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "后刃连续两次不稳，先退回“后刃推坡”",
+        "detail": "建议回到 B2 基础后刃推坡，请教练现场查看站姿与脚踝立刃。",
+        "reason": "同一天连续两次记录后刃停板不够稳。",
+        "condition": "待教练确认后刃控速稳定后再继续钟摆。",
+        "targetLessonId": "B2",
+        "targetMode": "review",
+        "focusSide": "heel",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "toe_weak",
+      "label": "前刃一侧停得不够稳",
+      "kind": "issue",
+      "single": {
+        "headline": "先只复习前刃斜移与停板",
+        "detail": "这一趟只练前刃（脚尖侧）。起步前先看清行进方向与上方来人，到点前重心回中停稳。",
+        "reason": "记录指出前刃停板不够稳，先单侧缩小范围更容易观察。",
+        "condition": "留在平缓初学区，在教练指导下进行。",
+        "targetLessonId": "B4",
+        "targetMode": "stay",
+        "focusSide": "toe",
+        "coachSuggested": false,
+        "nextCardMantra": "只练前刃，到点先回中。",
+        "nextCardHowTo": "保持在前刃，先观察行进侧与上方安全。斜移几米后，把重心收回到双脚中间，平稳立刃停住。",
+        "nextCardCheck": "前刃停稳时，有没有觉得稳住了速度？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "前刃连续两次不稳，先退回“前刃推坡”",
+        "detail": "建议回到 B3 基础前刃推坡，请教练现场查看前脚掌重心与膝盖位置。",
+        "reason": "同一天连续两次记录前刃停板不够稳。",
+        "condition": "待教练确认前刃控速稳定后再继续钟摆。",
+        "targetLessonId": "B3",
+        "targetMode": "review",
+        "focusSide": "toe",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "stable",
+      "label": "两侧都能按预期停住",
+      "kind": "stable",
+      "single": {
+        "headline": "再试一趟，确认能否重复",
+        "detail": "在同一段平缓初学区再做一次前刃与后刃钟摆。能重复稳住，再决定下一步。",
+        "reason": "单次稳定不能替代可重复的观察结果。",
+        "condition": "留在同一平缓初学区；如换了场地请重新计数。",
+        "targetLessonId": "B4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "钟摆停板已稳，可进入“斜滑降”",
+        "detail": "同一天连续两次两侧停板稳定。你可继续在 B4 巩固，或自行查看 C1“斜滑降”练习稳定横穿与收坡停稳。",
+        "reason": "同一天连续两次记录两侧都能按预期停住（不代表已掌握或通过考级）。",
+        "condition": "进入 C1 仍需先确认上方来人与开阔绿坡条件。",
+        "targetLessonId": "C1",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "不确定刚才停在哪个位置或有没有偏掉",
+      "kind": "unclear",
+      "single": {
+        "headline": "没关系，下次把目标放近一点",
+        "detail": "先选一个离自己更近的参照物，只观察“到点前有没有停稳”这一件事，也可以先重看路线图。",
+        "reason": "本次记录为“没看清”，不推断动作原因，也不计入连续稳定次数。",
+        "condition": "留在 B4，仍需在教练指导与合适场地内进行。",
+        "targetLessonId": "B4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-16",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

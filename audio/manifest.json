@@ -1,0 +1,882 @@
+{
+  "schemaVersion": 1,
+  "provider": "Fish Audio",
+  "model": "s3-pro-free",
+  "voiceName": "Adrian",
+  "voiceAuthor": "Fish Official",
+  "voiceId": "bf322df2096a46f18c579d0baa36f41d",
+  "format": "mp3",
+  "bitrateKbps": 64,
+  "sampleRate": 44100,
+  "speed": 1.1,
+  "generatedAt": "2026-12-23T16:39:44.453Z",
+  "clipCount": 96,
+  "totalBytes": 5248026,
+  "totalDurationSec": 654.86,
+  "clips": {
+    "a1-s1": {
+      "lessonId": "A1",
+      "segmentId": "a1-s1",
+      "url": "./audio/A1/a1-s1.mp3",
+      "bytes": 69726,
+      "durationSec": 8.7,
+      "sha256": "160cd77f2ba3ae720918ed58080e0f6f39f5297f2cf5db78395dad983cfbacad",
+      "captionHash": "8ba1f92adc8a9f33"
+    },
+    "a1-s2": {
+      "lessonId": "A1",
+      "segmentId": "a1-s2",
+      "url": "./audio/A1/a1-s2.mp3",
+      "bytes": 54052,
+      "durationSec": 6.74,
+      "sha256": "f499cdce23a5a0bf0c7b8b731165a73e800f15b106eeb9ebfad27cf9a617f705",
+      "captionHash": "ed6f1d57ccf42271"
+    },
+    "a1-s3": {
+      "lessonId": "A1",
+      "segmentId": "a1-s3",
+      "url": "./audio/A1/a1-s3.mp3",
+      "bytes": 52589,
+      "durationSec": 6.56,
+      "sha256": "e3040690cf64b767159023f774e814535aa01d683310eb0e5d7ed620bdb52082",
+      "captionHash": "92f845f7975fdd68"
+    },
+    "a1-s4": {
+      "lessonId": "A1",
+      "segmentId": "a1-s4",
+      "url": "./audio/A1/a1-s4.mp3",
+      "bytes": 54888,
+      "durationSec": 6.84,
+      "sha256": "950102f2fd93dbd6f3d3ce2420a354d4fbf04371a9e8734924a0463ae2cc2b69",
+      "captionHash": "a1eaf4eb6bec6104"
+    },
+    "a2-s1": {
+      "lessonId": "A2",
+      "segmentId": "a2-s1",
+      "url": "./audio/A2/a2-s1.mp3",
+      "bytes": 56351,
+      "durationSec": 7.03,
+      "sha256": "32612ffd5a6071b887b868d7ec85bd1dafcbe13d0d444b047d69850c578babe7",
+      "captionHash": "cae40b61c60d7565"
+    },
+    "a2-s2": {
+      "lessonId": "A2",
+      "segmentId": "a2-s2",
+      "url": "./audio/A2/a2-s2.mp3",
+      "bytes": 53634,
+      "durationSec": 6.69,
+      "sha256": "a1bb85e2fa4a2fbf334154939a00d0abe749b2b70607f8b2067272e0cb605880",
+      "captionHash": "95750e6fc9ad5965"
+    },
+    "a2-s3": {
+      "lessonId": "A2",
+      "segmentId": "a2-s3",
+      "url": "./audio/A2/a2-s3.mp3",
+      "bytes": 60740,
+      "durationSec": 7.58,
+      "sha256": "0b4c03768f6f882fe5d11706cda14fc27cfdd74bd631e53492e89d4fae5194b8",
+      "captionHash": "2d7ed97c816e3c44"
+    },
+    "a2-s4": {
+      "lessonId": "A2",
+      "segmentId": "a2-s4",
+      "url": "./audio/A2/a2-s4.mp3",
+      "bytes": 55724,
+      "durationSec": 6.95,
+      "sha256": "c00000fc9a10239aa5325507187c6019d1f0790d6f9a39774796cde3240aed6e",
+      "captionHash": "8a5e622d94647947"
+    },
+    "a3-s1": {
+      "lessonId": "A3",
+      "segmentId": "a3-s1",
+      "url": "./audio/A3/a3-s1.mp3",
+      "bytes": 48619,
+      "durationSec": 6.06,
+      "sha256": "9e9a9b3573f43c8da91747dd0df308d933bd1499e651696930bdb15b4203cb50",
+      "captionHash": "94e0388b5393bf83"
+    },
+    "a3-s2": {
+      "lessonId": "A3",
+      "segmentId": "a3-s2",
+      "url": "./audio/A3/a3-s2.mp3",
+      "bytes": 50918,
+      "durationSec": 6.35,
+      "sha256": "b56169af6a01c7fd3edccd774804316f5f611e3a7f8c960e5142b47e8a30a132",
+      "captionHash": "6b8192a524981de5"
+    },
+    "a3-s3": {
+      "lessonId": "A3",
+      "segmentId": "a3-s3",
+      "url": "./audio/A3/a3-s3.mp3",
+      "bytes": 59068,
+      "durationSec": 7.37,
+      "sha256": "043167e81d16adec901708f3179a26252ddf7ea1cb0169862022cfbdb6fa7776",
+      "captionHash": "86ae5a55eb435857"
+    },
+    "a3-s4": {
+      "lessonId": "A3",
+      "segmentId": "a3-s4",
+      "url": "./audio/A3/a3-s4.mp3",
+      "bytes": 53216,
+      "durationSec": 6.64,
+      "sha256": "6a47ee18733c158cb5509a208dd2ec4ef7db7ad70199de6e7741e30a0341d320",
+      "captionHash": "b4c2c02b3ccfe7ed"
+    },
+    "a4-s1": {
+      "lessonId": "A4",
+      "segmentId": "a4-s1",
+      "url": "./audio/A4/a4-s1.mp3",
+      "bytes": 54888,
+      "durationSec": 6.84,
+      "sha256": "187192166490b65988058fffed7ab99cde004933e7d818377df288cccbf91964",
+      "captionHash": "9589796cc69594e8"
+    },
+    "a4-s2": {
+      "lessonId": "A4",
+      "segmentId": "a4-s2",
+      "url": "./audio/A4/a4-s2.mp3",
+      "bytes": 57605,
+      "durationSec": 7.18,
+      "sha256": "9d4e9dda2105ef9e1034ce60736a8542f8c6ca0b36cdf50d72b0d3360be4f36d",
+      "captionHash": "c2d9de41728f702d"
+    },
+    "a4-s3": {
+      "lessonId": "A4",
+      "segmentId": "a4-s3",
+      "url": "./audio/A4/a4-s3.mp3",
+      "bytes": 58650,
+      "durationSec": 7.31,
+      "sha256": "32488f0ea9422ab43b632edeca7a4cc095e5e74362b459e5e1282d0ef9e9a04f",
+      "captionHash": "bae6532aa73f9db6"
+    },
+    "a4-s4": {
+      "lessonId": "A4",
+      "segmentId": "a4-s4",
+      "url": "./audio/A4/a4-s4.mp3",
+      "bytes": 60113,
+      "durationSec": 7.5,
+      "sha256": "6935ed619ee4695e06f7a53dda87c58d28c3f8bad87ef579506d406272d273e2",
+      "captionHash": "5c35c1b0e8de894d"
+    },
+    "b1-s1": {
+      "lessonId": "B1",
+      "segmentId": "b1-s1",
+      "url": "./audio/B1/b1-s1.mp3",
+      "bytes": 50291,
+      "durationSec": 6.27,
+      "sha256": "77982af76632aea703ce28a487c9b7d76925322259873899d9d1153fe25243b9",
+      "captionHash": "29e4a1c017c0d471"
+    },
+    "b1-s2": {
+      "lessonId": "B1",
+      "segmentId": "b1-s2",
+      "url": "./audio/B1/b1-s2.mp3",
+      "bytes": 43394,
+      "durationSec": 5.41,
+      "sha256": "0d39a79facb2673064ac72097780d383ee105116d202f200ed4d3b08a0ea6f9c",
+      "captionHash": "c1ed8c68bc1a1a9b"
+    },
+    "b1-s3": {
+      "lessonId": "B1",
+      "segmentId": "b1-s3",
+      "url": "./audio/B1/b1-s3.mp3",
+      "bytes": 54261,
+      "durationSec": 6.77,
+      "sha256": "c99ec47eb2c218066819d67d6414b4ecc5600e35db24d98d7499f3550cc094f5",
+      "captionHash": "25270ffe05e27648"
+    },
+    "b1-s4": {
+      "lessonId": "B1",
+      "segmentId": "b1-s4",
+      "url": "./audio/B1/b1-s4.mp3",
+      "bytes": 63456,
+      "durationSec": 7.92,
+      "sha256": "52ab4c6bd0894dbb010ae272974bf6f3607852874f63204ddf9787d2070e3942",
+      "captionHash": "5a716b9e6ba8e3aa"
+    },
+    "b2-s1": {
+      "lessonId": "B2",
+      "segmentId": "b2-s1",
+      "url": "./audio/B2/b2-s1.mp3",
+      "bytes": 51962,
+      "durationSec": 6.48,
+      "sha256": "0c0ec0ad0979addda06a24299237f7c50262154124909fb71c2d5a4531ca782a",
+      "captionHash": "e139203d5a718058"
+    },
+    "b2-s2": {
+      "lessonId": "B2",
+      "segmentId": "b2-s2",
+      "url": "./audio/B2/b2-s2.mp3",
+      "bytes": 55306,
+      "durationSec": 6.9,
+      "sha256": "cb7d50389547878f556321a9028935baaa1243c5556bbe4a8619189950681225",
+      "captionHash": "66178242209d54e1"
+    },
+    "b2-s3": {
+      "lessonId": "B2",
+      "segmentId": "b2-s3",
+      "url": "./audio/B2/b2-s3.mp3",
+      "bytes": 54888,
+      "durationSec": 6.84,
+      "sha256": "2512d0534f11bb085d617bb07fb5d4455829f8bdf8658fa843b864505dfe767a",
+      "captionHash": "6c6cff3ac86f2be5"
+    },
+    "b2-s4": {
+      "lessonId": "B2",
+      "segmentId": "b2-s4",
+      "url": "./audio/B2/b2-s4.mp3",
+      "bytes": 53007,
+      "durationSec": 6.61,
+      "sha256": "d34e4e15b543b40c0001751fdc5825c6273978ce9d0b81ad0166fa6a862ae106",
+      "captionHash": "d728160c6f584fa7"
+    },
+    "b3-s1": {
+      "lessonId": "B3",
+      "segmentId": "b3-s1",
+      "url": "./audio/B3/b3-s1.mp3",
+      "bytes": 49246,
+      "durationSec": 6.14,
+      "sha256": "623197940472aaf7cae61f3c0ff2ac6bf4fc67dcb485d7a242348f82c8b1bd11",
+      "captionHash": "d22e3c1e1c535edc"
+    },
+    "b3-s2": {
+      "lessonId": "B3",
+      "segmentId": "b3-s2",
+      "url": "./audio/B3/b3-s2.mp3",
+      "bytes": 52589,
+      "durationSec": 6.56,
+      "sha256": "fde2c91bee92c9affcfe71ced29d319a790d9a8c082a3457a031191c38667abf",
+      "captionHash": "b7b98bd493e578b1"
+    },
+    "b3-s3": {
+      "lessonId": "B3",
+      "segmentId": "b3-s3",
+      "url": "./audio/B3/b3-s3.mp3",
+      "bytes": 51544,
+      "durationSec": 6.43,
+      "sha256": "d5d4e66a4ae2e8bdad74248002dd7f7b519fb204c2e0d202b3fdff23ce6ad54a",
+      "captionHash": "ade01f4ce9b1af45"
+    },
+    "b3-s4": {
+      "lessonId": "B3",
+      "segmentId": "b3-s4",
+      "url": "./audio/B3/b3-s4.mp3",
+      "bytes": 54052,
+      "durationSec": 6.74,
+      "sha256": "519da0fe2f874ea9b057d707b6363d69799e18d5b40ebce98c613b5bbb5f9d95",
+      "captionHash": "c9ea2654c461733d"
+    },
+    "b4-s1": {
+      "lessonId": "B4",
+      "segmentId": "b4-s1",
+      "url": "./audio/B4/b4-s1.mp3",
+      "bytes": 48065,
+      "durationSec": 6.01,
+      "sha256": "aacaf659002a896b0c40b4f7dc590ab9bceceb545474c05244e0ff5e90b2ef72",
+      "captionHash": "ddc9c7c62d5bda33"
+    },
+    "b4-s2": {
+      "lessonId": "B4",
+      "segmentId": "b4-s2",
+      "url": "./audio/B4/b4-s2.mp3",
+      "bytes": 52871,
+      "durationSec": 6.61,
+      "sha256": "6ae21b1bab64da23b2cb98c3c17ae5be5219824c5f6a9d9344c48934d9db8ca1",
+      "captionHash": "893d27ca2d8af553"
+    },
+    "b4-s3": {
+      "lessonId": "B4",
+      "segmentId": "b4-s3",
+      "url": "./audio/B4/b4-s3.mp3",
+      "bytes": 53916,
+      "durationSec": 6.74,
+      "sha256": "c12d4d0c218dfb9d009ee10efc45183557216561b26bf88e638b4da68c5503a2",
+      "captionHash": "92d896ac1d687289"
+    },
+    "b4-s4": {
+      "lessonId": "B4",
+      "segmentId": "b4-s4",
+      "url": "./audio/B4/b4-s4.mp3",
+      "bytes": 55797,
+      "durationSec": 6.97,
+      "sha256": "e66e5a10ce905855b0b7d08a2cb3e24cc8953549a82d0e04bd1f1d53aff8dc70",
+      "captionHash": "c1919f0325f5655e"
+    },
+    "c1-s1": {
+      "lessonId": "C1",
+      "segmentId": "c1-s1",
+      "url": "./audio/C1/c1-s1.mp3",
+      "bytes": 59695,
+      "durationSec": 7.44,
+      "sha256": "a29154fb1e46a7f3ce6a6305766ac007842fbe4084289b415f2e1bdcd0604e13",
+      "captionHash": "74719751cda8a53c"
+    },
+    "c1-s2": {
+      "lessonId": "C1",
+      "segmentId": "c1-s2",
+      "url": "./audio/C1/c1-s2.mp3",
+      "bytes": 59277,
+      "durationSec": 7.39,
+      "sha256": "e212c2711bde1ca68e9a5100714a17083fd44451dd375f93fbf2f11aa07a2996",
+      "captionHash": "fc81d92c57708954"
+    },
+    "c1-s3": {
+      "lessonId": "C1",
+      "segmentId": "c1-s3",
+      "url": "./audio/C1/c1-s3.mp3",
+      "bytes": 46529,
+      "durationSec": 5.8,
+      "sha256": "8e12dc67c59a852b449b7508e120fb98d8bcafe4e1a871d5c22ccf845e4d3c69",
+      "captionHash": "237bf35f04ff12fb"
+    },
+    "c1-s4": {
+      "lessonId": "C1",
+      "segmentId": "c1-s4",
+      "url": "./audio/C1/c1-s4.mp3",
+      "bytes": 53007,
+      "durationSec": 6.61,
+      "sha256": "293e29ce05c12b43fbc13a7ebef17343c69815dc46171e26135fe832912fdc3e",
+      "captionHash": "e495fd9ce19d9e27"
+    },
+    "c2-s1": {
+      "lessonId": "C2",
+      "segmentId": "c2-s1",
+      "url": "./audio/C2/c2-s1.mp3",
+      "bytes": 48828,
+      "durationSec": 6.09,
+      "sha256": "ead1b0503be23f390fcc71ecffdeb39df3ad3d7f2b3cbce336cc0c11ede51d35",
+      "captionHash": "19937fa6d196edaa"
+    },
+    "c2-s2": {
+      "lessonId": "C2",
+      "segmentId": "c2-s2",
+      "url": "./audio/C2/c2-s2.mp3",
+      "bytes": 51544,
+      "durationSec": 6.43,
+      "sha256": "4b39fcbd8b94175998706d06293e9e4952eaa477e953f1935816c279cb89a93c",
+      "captionHash": "1455b51808b66920"
+    },
+    "c2-s3": {
+      "lessonId": "C2",
+      "segmentId": "c2-s3",
+      "url": "./audio/C2/c2-s3.mp3",
+      "bytes": 52589,
+      "durationSec": 6.56,
+      "sha256": "c7af9a66b4648c91c1e389988f547e0a54df6d8bf1687989eef20e60bc8e03f7",
+      "captionHash": "809263b59a4548ea"
+    },
+    "c2-s4": {
+      "lessonId": "C2",
+      "segmentId": "c2-s4",
+      "url": "./audio/C2/c2-s4.mp3",
+      "bytes": 55306,
+      "durationSec": 6.9,
+      "sha256": "6025a6f6baae21759c4a32d946cd783a6b60188f7136b07e79f1eda13fcf0eb6",
+      "captionHash": "3979954a31115c51"
+    },
+    "c3-s1": {
+      "lessonId": "C3",
+      "segmentId": "c3-s1",
+      "url": "./audio/C3/c3-s1.mp3",
+      "bytes": 46529,
+      "durationSec": 5.8,
+      "sha256": "0ccb2fd5a2d4b735b6410cc3a0b18df2e52bf847affa9c64762321fade6d03e6",
+      "captionHash": "2e4f720301638643"
+    },
+    "c3-s2": {
+      "lessonId": "C3",
+      "segmentId": "c3-s2",
+      "url": "./audio/C3/c3-s2.mp3",
+      "bytes": 60322,
+      "durationSec": 7.52,
+      "sha256": "e4fa9f9d6d178c03c650ca40b8044618916aa3e25c65bff0798cfb2c75e0fc8a",
+      "captionHash": "b2edde8ed0bb678c"
+    },
+    "c3-s3": {
+      "lessonId": "C3",
+      "segmentId": "c3-s3",
+      "url": "./audio/C3/c3-s3.mp3",
+      "bytes": 56560,
+      "durationSec": 7.05,
+      "sha256": "03cac0325938a669027ddf87945322e6b03ad15ea9f016594318b1de6294b984",
+      "captionHash": "ec992139a151f188"
+    },
+    "c3-s4": {
+      "lessonId": "C3",
+      "segmentId": "c3-s4",
+      "url": "./audio/C3/c3-s4.mp3",
+      "bytes": 48201,
+      "durationSec": 6.01,
+      "sha256": "57a4eac6f81fc997c8343246f8c433042b5aa061431f539fc4afda00ddd7790c",
+      "captionHash": "1d348911c70cc89b"
+    },
+    "c4-s1": {
+      "lessonId": "C4",
+      "segmentId": "c4-s1",
+      "url": "./audio/C4/c4-s1.mp3",
+      "bytes": 46947,
+      "durationSec": 5.85,
+      "sha256": "8468f7b46ef50f8fb29b82d83348f2ebceef462fb440423aeaaac098d8f4a0d6",
+      "captionHash": "cdb3375f32f6a167"
+    },
+    "c4-s2": {
+      "lessonId": "C4",
+      "segmentId": "c4-s2",
+      "url": "./audio/C4/c4-s2.mp3",
+      "bytes": 54888,
+      "durationSec": 6.84,
+      "sha256": "2683bee684b56445656c97210fa8000e7ba1271ac54b6a3b32d02dc92fdd40c1",
+      "captionHash": "036cab14b6843e97"
+    },
+    "c4-s3": {
+      "lessonId": "C4",
+      "segmentId": "c4-s3",
+      "url": "./audio/C4/c4-s3.mp3",
+      "bytes": 56560,
+      "durationSec": 7.05,
+      "sha256": "62bb52cbbc8e3d90f3ae75ce24441f003bb311d9d10a231316e07b9c9b446050",
+      "captionHash": "7a39e34dd5e24273"
+    },
+    "c4-s4": {
+      "lessonId": "C4",
+      "segmentId": "c4-s4",
+      "url": "./audio/C4/c4-s4.mp3",
+      "bytes": 48201,
+      "durationSec": 6.01,
+      "sha256": "1fa514d8ef88a1e95fa93c7b3276f3cdbcd3cf3f4ec58517e213266991085be7",
+      "captionHash": "7f34d5b85f67ffb7"
+    },
+    "c5-s1": {
+      "lessonId": "C5",
+      "segmentId": "c5-s1",
+      "url": "./audio/C5/c5-s1.mp3",
+      "bytes": 52871,
+      "durationSec": 6.61,
+      "sha256": "66b5c97793e22629309a268ffecceb5bb3b8698fe01002488475a3f1f63d4cf8",
+      "captionHash": "b8b319f4c9743085"
+    },
+    "c5-s2": {
+      "lessonId": "C5",
+      "segmentId": "c5-s2",
+      "url": "./audio/C5/c5-s2.mp3",
+      "bytes": 61231,
+      "durationSec": 7.65,
+      "sha256": "dd364e850bb24595b9517e45674d7dc2b5152289059854a584e39109d50966cf",
+      "captionHash": "35ae0d364848ac3a"
+    },
+    "c5-s3": {
+      "lessonId": "C5",
+      "segmentId": "c5-s3",
+      "url": "./audio/C5/c5-s3.mp3",
+      "bytes": 52871,
+      "durationSec": 6.61,
+      "sha256": "c0554bd8266e8c8fd6be4e1420b6db2ae260260dc7b0c71d436d99bfb3766240",
+      "captionHash": "4731bab4a8f01756"
+    },
+    "c5-s4": {
+      "lessonId": "C5",
+      "segmentId": "c5-s4",
+      "url": "./audio/C5/c5-s4.mp3",
+      "bytes": 61231,
+      "durationSec": 7.65,
+      "sha256": "a9edc79d3423b8f6035501259c3ad6b0ec44cbb839685be2c4a03b8862b76276",
+      "captionHash": "f87f0eda017225af"
+    },
+    "d1-s1": {
+      "lessonId": "D1",
+      "segmentId": "d1-s1",
+      "url": "./audio/D1/d1-s1.mp3",
+      "bytes": 56215,
+      "durationSec": 7.03,
+      "sha256": "6274d817ace7c3311fc66ec30cbbad3204e483f809dba25f010d469f6ba0a5f7",
+      "captionHash": "b45ca0ae90a90515"
+    },
+    "d1-s2": {
+      "lessonId": "D1",
+      "segmentId": "d1-s2",
+      "url": "./audio/D1/d1-s2.mp3",
+      "bytes": 54543,
+      "durationSec": 6.82,
+      "sha256": "82c69d9c9256d8cd32172a6e32295a275fa7e1c0a9926f2dc6a4ce79e51f6f56",
+      "captionHash": "17fb901388fab63d"
+    },
+    "d1-s3": {
+      "lessonId": "D1",
+      "segmentId": "d1-s3",
+      "url": "./audio/D1/d1-s3.mp3",
+      "bytes": 45348,
+      "durationSec": 5.67,
+      "sha256": "41b5030bef1cee1f87a01cae7c2b15c57d996a68809e056a85456c6517db1459",
+      "captionHash": "644be9c981e45e51"
+    },
+    "d1-s4": {
+      "lessonId": "D1",
+      "segmentId": "d1-s4",
+      "url": "./audio/D1/d1-s4.mp3",
+      "bytes": 57887,
+      "durationSec": 7.24,
+      "sha256": "dcc7903079499793bc7de0ef933189d8e1f6f0a26a240ca94029433f44170474",
+      "captionHash": "120f84811b7db21e"
+    },
+    "d2-s1": {
+      "lessonId": "D2",
+      "segmentId": "d2-s1",
+      "url": "./audio/D2/d2-s1.mp3",
+      "bytes": 57260,
+      "durationSec": 7.16,
+      "sha256": "b21c9f7f759485257046ad9cc55b8c20f961aaca0f297d8cdeb4c3de5830b021",
+      "captionHash": "1995a844739fab3d"
+    },
+    "d2-s2": {
+      "lessonId": "D2",
+      "segmentId": "d2-s2",
+      "url": "./audio/D2/d2-s2.mp3",
+      "bytes": 57469,
+      "durationSec": 7.18,
+      "sha256": "5e4a61a9ab0e10d0886dd5c64dc9f3a741eecaa9def8916d303d12b0de72d847",
+      "captionHash": "e2752cb5e482782c"
+    },
+    "d2-s3": {
+      "lessonId": "D2",
+      "segmentId": "d2-s3",
+      "url": "./audio/D2/d2-s3.mp3",
+      "bytes": 65201,
+      "durationSec": 8.15,
+      "sha256": "1875e816b3bde66e3a7ba5d99662fd216fa3b2fb6fafaf52452f5cca1d5e2676",
+      "captionHash": "295785bd104db3bf"
+    },
+    "d2-s4": {
+      "lessonId": "D2",
+      "segmentId": "d2-s4",
+      "url": "./audio/D2/d2-s4.mp3",
+      "bytes": 63529,
+      "durationSec": 7.94,
+      "sha256": "4b80ff571e90ee9a9cdf28c17d2d3112e7b563782df8f77bec130e315f764b3f",
+      "captionHash": "9c093ea6e2f8cbc2"
+    },
+    "d3-s1": {
+      "lessonId": "D3",
+      "segmentId": "d3-s1",
+      "url": "./audio/D3/d3-s1.mp3",
+      "bytes": 54543,
+      "durationSec": 6.82,
+      "sha256": "b48617946225527aef4eee6f05c9ed2b2381c4dab69004a78b5f6a1e0f1e229e",
+      "captionHash": "5b56c8e01fb07704"
+    },
+    "d3-s2": {
+      "lessonId": "D3",
+      "segmentId": "d3-s2",
+      "url": "./audio/D3/d3-s2.mp3",
+      "bytes": 59141,
+      "durationSec": 7.39,
+      "sha256": "1311417e9f5b5923068b1f6a5e1ee87dc4aa39a1d5aff302b33bc505eb91de10",
+      "captionHash": "ad2f0a098e30ea0a"
+    },
+    "d3-s3": {
+      "lessonId": "D3",
+      "segmentId": "d3-s3",
+      "url": "./audio/D3/d3-s3.mp3",
+      "bytes": 63947,
+      "durationSec": 7.99,
+      "sha256": "048faa6fb971f31133c63e0227aa0cbb829faa9113325c8b63a388a92fc54a8f",
+      "captionHash": "5379914fa3ba2839"
+    },
+    "d3-s4": {
+      "lessonId": "D3",
+      "segmentId": "d3-s4",
+      "url": "./audio/D3/d3-s4.mp3",
+      "bytes": 56842,
+      "durationSec": 7.11,
+      "sha256": "406e5bf3f80a90c7b9a192761d588b1a16b9e8eb4abb60b1d453ead2ff210232",
+      "captionHash": "ff7c5ebda11ca686"
+    },
+    "d4-s1": {
+      "lessonId": "D4",
+      "segmentId": "d4-s1",
+      "url": "./audio/D4/d4-s1.mp3",
+      "bytes": 67291,
+      "durationSec": 8.41,
+      "sha256": "89ca6b36e74c75443703b73ab18e50cb8badec469aa31edebcec8fce0f66486d",
+      "captionHash": "32c8fa6f5481a621"
+    },
+    "d4-s2": {
+      "lessonId": "D4",
+      "segmentId": "d4-s2",
+      "url": "./audio/D4/d4-s2.mp3",
+      "bytes": 62275,
+      "durationSec": 7.78,
+      "sha256": "60550122a0e92caf0655e83665a5def9a05b78a37040771fa0694a73718e41d9",
+      "captionHash": "0c2e17cfd14a90c1"
+    },
+    "d4-s3": {
+      "lessonId": "D4",
+      "segmentId": "d4-s3",
+      "url": "./audio/D4/d4-s3.mp3",
+      "bytes": 60813,
+      "durationSec": 7.6,
+      "sha256": "86c6041aaf0dcd180dca1d5d0e680b5708c77b4e73fca736c482100b774d0182",
+      "captionHash": "74cdc63c950fa55b"
+    },
+    "d4-s4": {
+      "lessonId": "D4",
+      "segmentId": "d4-s4",
+      "url": "./audio/D4/d4-s4.mp3",
+      "bytes": 41377,
+      "durationSec": 5.17,
+      "sha256": "c1567a1888d6a736cad362fa884aed54ce075fb940f62f31a0ba5516d33dad02",
+      "captionHash": "2a117c99d7fd6ea4"
+    },
+    "d5-s1": {
+      "lessonId": "D5",
+      "segmentId": "d5-s1",
+      "url": "./audio/D5/d5-s1.mp3",
+      "bytes": 54052,
+      "durationSec": 6.74,
+      "sha256": "27d932dc4207a74e9c4df43afcb0c50a14b85f45311eb0b77f0feb4a2910d051",
+      "captionHash": "ed7f5fd5845e06b6"
+    },
+    "d5-s2": {
+      "lessonId": "D5",
+      "segmentId": "d5-s2",
+      "url": "./audio/D5/d5-s2.mp3",
+      "bytes": 56978,
+      "durationSec": 7.11,
+      "sha256": "6e68a95e61e2781c11cf149a69e8232306a8adbfa2ae1f809063a76fb3a0f264",
+      "captionHash": "950b39791e63fe9d"
+    },
+    "d5-s3": {
+      "lessonId": "D5",
+      "segmentId": "d5-s3",
+      "url": "./audio/D5/d5-s3.mp3",
+      "bytes": 58023,
+      "durationSec": 7.24,
+      "sha256": "c1211680f062028e42636613dd90852ef56ac08e75323f829f8e93708fe020f1",
+      "captionHash": "4024951e0e490e3a"
+    },
+    "d5-s4": {
+      "lessonId": "D5",
+      "segmentId": "d5-s4",
+      "url": "./audio/D5/d5-s4.mp3",
+      "bytes": 53007,
+      "durationSec": 6.61,
+      "sha256": "7e49ed806cac1b9f964625dd6e8ab6e6f1f60e7ff2232c817c3ecf367f6077a6",
+      "captionHash": "ee687879f31feb34"
+    },
+    "e1-s1": {
+      "lessonId": "E1",
+      "segmentId": "e1-s1",
+      "url": "./audio/E1/e1-s1.mp3",
+      "bytes": 60740,
+      "durationSec": 7.58,
+      "sha256": "c7a49488737a7677e7bd1086b8fbfd26a0a98c0e1bcd6bb019ad0e4082389ca8",
+      "captionHash": "247613f940ce7da1"
+    },
+    "e1-s2": {
+      "lessonId": "E1",
+      "segmentId": "e1-s2",
+      "url": "./audio/E1/e1-s2.mp3",
+      "bytes": 49873,
+      "durationSec": 6.22,
+      "sha256": "d7a5dfba321dcc1aaf04660f07388ff3279ba3f2a80e22ebf6b8f78010ac7670",
+      "captionHash": "34a9ebb74383288f"
+    },
+    "e1-s3": {
+      "lessonId": "E1",
+      "segmentId": "e1-s3",
+      "url": "./audio/E1/e1-s3.mp3",
+      "bytes": 60113,
+      "durationSec": 7.5,
+      "sha256": "116e6f93462db543e3af9315e3b58dd3608128b7f9647e4eccdadfb238a7be5e",
+      "captionHash": "3e16ca0d3dc7e609"
+    },
+    "e1-s4": {
+      "lessonId": "E1",
+      "segmentId": "e1-s4",
+      "url": "./audio/E1/e1-s4.mp3",
+      "bytes": 50918,
+      "durationSec": 6.35,
+      "sha256": "1e69ff25c2687c544c7464f7c02b24a47516d0351c71c60f38d94452bf42c678",
+      "captionHash": "be6a5f6a8b8b02b5"
+    },
+    "e2-s1": {
+      "lessonId": "E2",
+      "segmentId": "e2-s1",
+      "url": "./audio/E2/e2-s1.mp3",
+      "bytes": 50291,
+      "durationSec": 6.27,
+      "sha256": "8f563b0e11fe440037812fee410d0b0d4fe25bb86f0fecf42d0d95b32cd3a356",
+      "captionHash": "4b7436d465d650b4"
+    },
+    "e2-s2": {
+      "lessonId": "E2",
+      "segmentId": "e2-s2",
+      "url": "./audio/E2/e2-s2.mp3",
+      "bytes": 46529,
+      "durationSec": 5.8,
+      "sha256": "bbe7932bd1b9c092c1452defb9620b60a3d12b6aef058ae81bb704945c977143",
+      "captionHash": "000da64bb5ec1028"
+    },
+    "e2-s3": {
+      "lessonId": "E2",
+      "segmentId": "e2-s3",
+      "url": "./audio/E2/e2-s3.mp3",
+      "bytes": 45484,
+      "durationSec": 5.67,
+      "sha256": "eb45032fe4522bf8c9a12b376c1190155f09cf9d84b25f74cba1e3033ae3e82e",
+      "captionHash": "117d748c9fd64e67"
+    },
+    "e2-s4": {
+      "lessonId": "E2",
+      "segmentId": "e2-s4",
+      "url": "./audio/E2/e2-s4.mp3",
+      "bytes": 51962,
+      "durationSec": 6.48,
+      "sha256": "8202e379c9fa56b36f88e1910e1a26072f5ac216e5993cd0e2e99a28c5ba4192",
+      "captionHash": "8ab2792303d088f2"
+    },
+    "e3-s1": {
+      "lessonId": "E3",
+      "segmentId": "e3-s1",
+      "url": "./audio/E3/e3-s1.mp3",
+      "bytes": 47156,
+      "durationSec": 5.88,
+      "sha256": "7e6e57c68d674b033944efc5bf8b67bd3fdb7365273b9f2320776d5c922d504a",
+      "captionHash": "62cb5a0a5d5d46ec"
+    },
+    "e3-s2": {
+      "lessonId": "E3",
+      "segmentId": "e3-s2",
+      "url": "./audio/E3/e3-s2.mp3",
+      "bytes": 60949,
+      "durationSec": 7.6,
+      "sha256": "b5fd37a65a0b5a685209f5d1c0336b6c4fe3eac71697f11810b1fd3f426542f5",
+      "captionHash": "743fd3a4875d2b7c"
+    },
+    "e3-s3": {
+      "lessonId": "E3",
+      "segmentId": "e3-s3",
+      "url": "./audio/E3/e3-s3.mp3",
+      "bytes": 56560,
+      "durationSec": 7.05,
+      "sha256": "30448e89a261ff1a95d76b0b5a3e44f28b8f47ac1b56288e024ac858f185f67b",
+      "captionHash": "017095e950adab30"
+    },
+    "e3-s4": {
+      "lessonId": "E3",
+      "segmentId": "e3-s4",
+      "url": "./audio/E3/e3-s4.mp3",
+      "bytes": 50500,
+      "durationSec": 6.3,
+      "sha256": "b96c5cff852c56a0a45e68881d52f0f50b2255a8f5b17075a738c52d669dc804",
+      "captionHash": "ce319cc449d52e0e"
+    },
+    "e4-s1": {
+      "lessonId": "E4",
+      "segmentId": "e4-s1",
+      "url": "./audio/E4/e4-s1.mp3",
+      "bytes": 54261,
+      "durationSec": 6.77,
+      "sha256": "7c43cec571adcdab198b47ecbfb31a66109ea6bd8bed93bf9237b9b7276013bf",
+      "captionHash": "5ff77b4fc53cd161"
+    },
+    "e4-s2": {
+      "lessonId": "E4",
+      "segmentId": "e4-s2",
+      "url": "./audio/E4/e4-s2.mp3",
+      "bytes": 55306,
+      "durationSec": 6.9,
+      "sha256": "4a7dfa2669afaf5e207ea5575cbf95270089f9ff69ae46aa21f6f25816a63bbb",
+      "captionHash": "30a5790141b112de"
+    },
+    "e4-s3": {
+      "lessonId": "E4",
+      "segmentId": "e4-s3",
+      "url": "./audio/E4/e4-s3.mp3",
+      "bytes": 58650,
+      "durationSec": 7.31,
+      "sha256": "b16fe5984b294b04ae0ab97807b600d012578b2760c5ffa1c4eb5a2c16a37743",
+      "captionHash": "492dcc6d4031c6e9"
+    },
+    "e4-s4": {
+      "lessonId": "E4",
+      "segmentId": "e4-s4",
+      "url": "./audio/E4/e4-s4.mp3",
+      "bytes": 49873,
+      "durationSec": 6.22,
+      "sha256": "02931c0d22ae23976692ac35f3b9579ba39bdc5c6a8fa7dc58cd6157bddafc71",
+      "captionHash": "35d5ab6895624f42"
+    },
+    "e5-s1": {
+      "lessonId": "E5",
+      "segmentId": "e5-s1",
+      "url": "./audio/E5/e5-s1.mp3",
+      "bytes": 63456,
+      "durationSec": 7.92,
+      "sha256": "fd84b7bdbbc38ac80b122ff4755242f478653e04c5c21a66f74f6ebd86c4cd0a",
+      "captionHash": "64ed9bdf17d18530"
+    },
+    "e5-s2": {
+      "lessonId": "E5",
+      "segmentId": "e5-s2",
+      "url": "./audio/E5/e5-s2.mp3",
+      "bytes": 54052,
+      "durationSec": 6.74,
+      "sha256": "8e7b9efd0c62d699910e7b61655257c4629b1772dea1bc6b72c82263d874cd61",
+      "captionHash": "648895c66a2dfebe"
+    },
+    "e5-s3": {
+      "lessonId": "E5",
+      "segmentId": "e5-s3",
+      "url": "./audio/E5/e5-s3.mp3",
+      "bytes": 48828,
+      "durationSec": 6.09,
+      "sha256": "66f31ac4407692e4bbe23fbd9ba60df0c5ba213c10aa4052a52b10d9c2ff3d50",
+      "captionHash": "ef852090dcb504f9"
+    },
+    "e5-s4": {
+      "lessonId": "E5",
+      "segmentId": "e5-s4",
+      "url": "./audio/E5/e5-s4.mp3",
+      "bytes": 53634,
+      "durationSec": 6.69,
+      "sha256": "b3b8ba3dec783fa5a4428f668635ac807700aeeb0ea09869dded73baf4a17f18",
+      "captionHash": "2cd5b94de402742d"
+    },
+    "e6-s1": {
+      "lessonId": "E6",
+      "segmentId": "e6-s1",
+      "url": "./audio/E6/e6-s1.mp3",
+      "bytes": 57605,
+      "durationSec": 7.18,
+      "sha256": "9bb3af45cf893bea9e1e9199956cab2db8cf0909dd261d721d76b3bf50321944",
+      "captionHash": "bb1939cd0cdb2fbb"
+    },
+    "e6-s2": {
+      "lessonId": "E6",
+      "segmentId": "e6-s2",
+      "url": "./audio/E6/e6-s2.mp3",
+      "bytes": 54052,
+      "durationSec": 6.74,
+      "sha256": "4d5cb82da613d9ede1d18394a9748106b61d9ef9c954b921f9154a02322042d6",
+      "captionHash": "f8d441178734b6f8"
+    },
+    "e6-s3": {
+      "lessonId": "E6",
+      "segmentId": "e6-s3",
+      "url": "./audio/E6/e6-s3.mp3",
+      "bytes": 53007,
+      "durationSec": 6.61,
+      "sha256": "226e31a2ed136fcb0a931c71b4a21c3c19f8b6fcedaf00f6519824b644de30f0",
+      "captionHash": "53b8bd6130cc0dbb"
+    },
+    "e6-s4": {
+      "lessonId": "E6",
+      "segmentId": "e6-s4",
+      "url": "./audio/E6/e6-s4.mp3",
+      "bytes": 49873,
+      "durationSec": 6.22,
+      "sha256": "771db582be6ac85d53e75911da2457e52c33c24682f4356986fd96d11f3608d3",
+      "captionHash": "9cb5265288828da2"
+    }
+  }
+}

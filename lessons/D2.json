@@ -1,0 +1,390 @@
+{
+  "id": "D2",
+  "version": "1.0.0",
+  "ruleVersion": "D2-r1.0",
+  "stage": "D",
+  "stageLabel": "稳定连续转弯",
+  "shortTitle": "弯形与控速",
+  "title": "连着转弯，怎么越滑越快？",
+  "summary": "比较出弯时板头偏向坡下与转向坡侧两条路线，在熟悉缓坡上观察每次出弯的速度是否稳得住。",
+  "practiceMode": "standard",
+  "prerequisites": "能在熟悉缓坡上连续向两侧转弯、按需要停住。未满足时仍可查看本课讲解；无法停住时请优先遵循安全提示。",
+  "prerequisiteItems": [
+    "能在熟悉缓坡上连续向两侧转弯（C5）",
+    "在需要时能随时控制速度并安全停住（B4）"
+  ],
+  "prereqShortHint": "适合在缓坡能连续换刃、随时停住的人。",
+  "fallbackLessonId": "C5",
+  "fallbackHint": "若连续换刃还不够稳，可回看“连接两个弯”；若没把握停住，请先暂停并寻求教练协助。",
+  "commonQuestions": [
+    "越滑越快",
+    "连着转弯控制不住速度",
+    "后刃快",
+    "脚跟侧快",
+    "前刃快",
+    "脚尖侧快",
+    "弯尾收不住",
+    "怎么用弯形控速",
+    "S弯越来越快",
+    "出弯加速"
+  ],
+  "diagram": {
+    "seed": 103,
+    "ariaLabel": "两条 S 弯俯视路线，左边虚线出弯时板头仍偏向坡下，右边实线出弯时路线更圆、转向坡侧。橙色小人同步展示滑行方向。",
+    "caption": "路线示意 · 不代表实际速度",
+    "limitation": "两条雪上路线是编辑绘制的示意图，不推算也不展示实测速度。雪况、坡度和用刃也会影响速度，不能仅凭“滑得快”断定换刃过早。",
+    "durationMs": 6500,
+    "defaultPhase": 2,
+    "cycles": 2,
+    "tracks": [
+      {
+        "id": "loose",
+        "label": "弯尾偏向坡下",
+        "variant": "compare",
+        "path": "M198 67C255 145 255 155 198 225S141 305 198 383",
+        "arrowAt": [
+          0.15,
+          0.37,
+          0.65,
+          0.87
+        ]
+      },
+      {
+        "id": "rounder",
+        "label": "弯尾转向坡侧",
+        "variant": "reference",
+        "path": "M504 67C665 88 665 204 504 225S343 362 504 383",
+        "arrowAt": [
+          0.15,
+          0.37,
+          0.65,
+          0.87
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "入弯",
+        "t": 0.06,
+        "cycleEnd": 0.16,
+        "heading": "刚开始转，先别急着下结论",
+        "cue": "两条路线都会逐渐转向坡下。回想自己的上一趟，前一个弯结束时，你已经稳住速度了吗？",
+        "textAlt": "左侧虚线与右侧实线在入弯时均开始偏离横向，准备转入新弯。"
+      },
+      {
+        "index": 1,
+        "label": "顺坡",
+        "t": 0.25,
+        "cycleEnd": 0.34,
+        "heading": "板头朝下，速度会变快",
+        "cue": "两条路线都有这一段。先别把这一瞬间的加速当成失控，关键看每个弯结束时，速度还能不能回到舒服的范围。",
+        "textAlt": "左侧虚线与右侧实线此时板头均指向坡下（滚落线附近），属于正常加速段。"
+      },
+      {
+        "index": 2,
+        "label": "出弯",
+        "t": 0.49,
+        "cycleEnd": 0.5,
+        "heading": "回想最近几个弯，出弯时板头更常朝哪里？",
+        "cue": "左边的虚线板头还朝着坡下，就接了下一个弯。右边的实线弯更圆，板头转向坡侧。你的路线更像哪一条？",
+        "textAlt": "左侧虚线（弯尾偏向坡下）在板头仍偏向下坡时就切入下一弯；右侧实线（弯尾转向坡侧）弧度更圆，出弯时板头明显指向坡侧。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "把 S 弯拆开看",
+    "eyebrow": "10 秒动态拆解 · 原创图解",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非原视频画面或雪上实拍，不代表实际速度",
+    "summary": "将 S 弯拆成“换刃”和“滑行”两步，对比两条路线在入弯、顺坡与出弯的板头朝向差异。弯尾控速的观察切入点整理自 CASI 教材。",
+    "cueDistinctionNote": "提示区分：不同教程常提到的“蹲起蹲”等口诀属于作者的体感提示，而非本课必做动作或判断标准。雪况、坡度和用刃都会影响速度，不能仅凭“滑得快”断定换刃过早。",
+    "sourceCredit": "拆解视角参考《单板滑雪进阶教程》（可蓝超爱滑雪）第 11 课 44:41–44:51 室内讲解；弯尾控速依据 CASI 一级第 22 页与技术手册第 87–88 页原创绘制。",
+    "segments": [
+      {
+        "id": "d2-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "01 入弯",
+        "caption": "把 S 弯拆成“换刃”和“滑行”。两条路线在入弯时都会逐渐转向坡下。",
+        "tStart": 0,
+        "tEnd": 0.14,
+        "edge": "flat",
+        "edgeTilt": 8,
+        "frontWeight": 56,
+        "noseDeg": 32,
+        "compareNoseDeg": 56,
+        "edgeNote": "两条路线均开始转向坡下",
+        "audioUrl": "./audio/D2/d2-s1.mp3",
+        "audioBytes": 57260,
+        "audioDurationSec": 7.16
+      },
+      {
+        "id": "d2-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "02 顺坡",
+        "caption": "板头指向坡下时，两条路线都会加速。先别把这一瞬间的加速直接当成失控。",
+        "tStart": 0.14,
+        "tEnd": 0.3,
+        "edge": "toe",
+        "edgeTilt": -22,
+        "frontWeight": 55,
+        "noseDeg": 90,
+        "compareNoseDeg": 90,
+        "edgeNote": "顺坡段均会自然加速",
+        "audioUrl": "./audio/D2/d2-s2.mp3",
+        "audioBytes": 57469,
+        "audioDurationSec": 7.18
+      },
+      {
+        "id": "d2-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "03 出弯对比",
+        "caption": "看弯尾：左边虚线板头还朝坡下就切了下一弯；右边实线更圆，转向了坡侧。",
+        "tStart": 0.3,
+        "tEnd": 0.5,
+        "edge": "toe",
+        "edgeTilt": -36,
+        "frontWeight": 52,
+        "noseDeg": 164,
+        "compareNoseDeg": 118,
+        "badge": "看弯尾",
+        "edgeNote": "参考线板头转向坡侧",
+        "audioUrl": "./audio/D2/d2-s3.mp3",
+        "audioBytes": 65201,
+        "audioDurationSec": 8.15
+      },
+      {
+        "id": "d2-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "04 上雪观察点",
+        "caption": "换到另一侧同样先看弯尾。停稳后回想：每次出弯速度稳得住吗？哪一侧更快？",
+        "tStart": 0.5,
+        "tEnd": 0.96,
+        "edge": "heel",
+        "edgeTilt": 32,
+        "frontWeight": 52,
+        "noseDeg": 16,
+        "compareNoseDeg": 62,
+        "edgeNote": "对比左右两侧出弯方向",
+        "audioUrl": "./audio/D2/d2-s4.mp3",
+        "audioBytes": 63529,
+        "audioDurationSec": 7.94
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "L1",
+      "title": "先会转弯，再练控速",
+      "pageLabel": "22",
+      "pageNumber": 22,
+      "chapter": "QuickRide V · FLOW（流畅滑行）",
+      "englishTerm": "FLOW · 流畅滑行",
+      "summary": "指南在初学者转弯之后安排了流畅滑行。练习包括在两个弯之间加入横向滑行，以及用弯的形状（Shape）、大小（Size）和坡度（Slope）来调节速度。",
+      "application": "已经能连续换刃、随时停住，再试着看弯尾。留在自己的安全范围内，不横穿雪道。"
+    },
+    {
+      "book": "RG",
+      "title": "为什么要看弯尾",
+      "pageLabel": "87–88",
+      "pageNumber": 87,
+      "chapter": "Chapter 5 · 5. Flow · Speed Control",
+      "englishTerm": "FLOW / SPEED CONTROL",
+      "summary": "第 87 页讲弯间横滑（Adding a Traverse Between Turns）与从一个弯过渡到下一个弯；第 88 页把速度与弯形、弯的大小和坡度（Speed = Shape + Size + Slope）放在一起讨论。相同地形下，更圆、更收的弯有助于降低速度。观察出弯方向是本课选取的切入点。",
+      "application": "这张图只比较路线。雪况、坡度和用刃也会影响速度。看两条线时，只比较同一阶段的方向。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=87"
+    },
+    {
+      "book": "L2",
+      "title": "两边的节奏一样吗",
+      "pageLabel": "32",
+      "pageNumber": 32,
+      "chapter": "Developing Intermediate Skills",
+      "englishTerm": "TIMING & COORDINATION",
+      "summary": "指南第 32 页有用计数（Counting for symmetry and quickness）观察弯形对称性和换刃节奏的练习，对应 D4。另注：第 24 页也列出了 4S 控速（速度 = 弯形、大小、坡度）的练习。",
+      "application": "等速度稳定后，在同一段熟悉缓坡上，分别默数前刃弯和后刃弯的时长。只找差异，不用强求相同。"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "这一趟只记一件事",
+    "mantra": "出弯时，留意板头是否还明显朝着坡下。",
+    "conditions": "熟悉、开阔、人少的缓坡。能连续换刃，也能随时停住。",
+    "focus": "出弯时，留意板头是否还明显朝着坡下。保持安全间距，不横穿雪道。",
+    "howTo": "在熟悉、开阔、人少的缓坡上，比较每次出弯的速度。留意出弯时板头是否还明显朝着坡下；保持安全间距，不横穿雪道。",
+    "checkQuestion": "连续几个弯后，每次出弯的速度能稳住吗？哪一侧更快？",
+    "pauseCondition": "速度开始超出控制、视线差或空间不足时停止本项练习。没有把握停住时寻求现场指导。"
+  },
+  "reviewPrompt": "这趟出弯时，速度怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "先暂停这项练习。找现场教练确认两侧都能控制速度并安全停住。",
+        "reason": "当前记录为“没把握随时停住”，暂停条件对所有上雪卡生效，换课、刷新或断网都不能绕开。",
+        "condition": "恢复前需主动再次确认场地、停板和该课前置条件。期间仅提供安全提示和 B4 预习。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "both_faster",
+      "label": "两边都越滑越快",
+      "kind": "issue",
+      "single": {
+        "headline": "先回到能轻松停住的缓坡",
+        "detail": "先回到能轻松停住的缓坡。如果仍越来越快，结束这项练习。",
+        "reason": "两侧出弯都在加速时，应先降低坡度与速度负荷，而不是在原坡加大动作。",
+        "condition": "回到能轻松停住的更缓坡段；如换了场地请标记“换了场地”。",
+        "targetLessonId": "D2",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "先换回更缓、能轻松停住的坡。",
+        "nextCardHowTo": "回到能轻松停住的熟悉缓坡，缩短练习距离。如果仍越来越快，直接结束这项练习。",
+        "nextCardCheck": "在更缓的坡上，每个弯结束时速度稳得住吗？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "建议停止试练，并请教练观察",
+        "detail": "同一天连续两次“两边都越滑越快”。建议今天先停止这项试练，不要硬撑，找现场教练观察你的控速方式。",
+        "reason": "同一天同一课连续两次记录“两边都越滑越快”。",
+        "condition": "先停止本项试练，待现场教练确认安全控速后再继续。",
+        "targetLessonId": "D2",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "nextCardMantra": "先停止试练，找教练观察。",
+        "nextCardHowTo": "在更缓的雪道保持轻松可控滑行，预约或请教现场教练查看出弯控速，先不再加大弯形难度。",
+        "nextCardCheck": "是否已由教练确认当前地形与控速安全？",
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "toe_faster",
+      "label": "前刃弯后更快",
+      "sublabel": "脚尖侧出弯后感觉明显加速",
+      "kind": "issue",
+      "single": {
+        "headline": "只比较脚尖侧的弯尾",
+        "detail": "只比较脚尖侧的弯尾，看看这一侧是否更早结束。先观察，别同时改肩膀和膝盖。",
+        "reason": "记录显示前刃弯后更快，先锁定单侧弯尾缩小观察范围（不直接断定动作原因）。",
+        "condition": "保留在 D2，留在熟悉、开阔的缓坡。",
+        "targetLessonId": "D2",
+        "targetMode": "stay",
+        "focusSide": "toe",
+        "coachSuggested": false,
+        "nextCardMantra": "只比较脚尖侧的弯尾。",
+        "nextCardHowTo": "在同一段缓坡上，只留意前刃（脚尖侧）的弯尾，看看这一侧是否比后刃更早结束。先观察，不急着同时改动作。",
+        "nextCardCheck": "前刃弯结束时，板头是否还明显朝着坡下？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "前刃弯后更快重复出现，可选 D3 对比",
+        "detail": "同一天连续两次“前刃弯后更快”。你可以继续留在 D2 观察脚尖侧弯尾，也可以自行进入“前后刃弯不对称（D3）”对比两侧差异。",
+        "reason": "同一天同一课连续两次记录前刃弯后更快。",
+        "condition": "可留在 D2 或自行选择 D3；仍需保持在熟悉缓坡。",
+        "targetLessonId": "D3",
+        "targetMode": "optional_switch",
+        "focusSide": "toe",
+        "coachSuggested": false,
+        "nextCardMantra": "继续留意脚尖侧，或去 D3 对比两侧。",
+        "nextCardHowTo": "若留在 D2，只观察脚尖侧弯尾是否更早结束；也可以打开 D3 专门对比前刃与后刃的弧度。",
+        "nextCardCheck": "停稳后能说清前刃和后刃最明显的区别吗？",
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "heel_faster",
+      "label": "后刃弯后更快",
+      "sublabel": "脚跟侧出弯后感觉明显加速",
+      "kind": "issue",
+      "single": {
+        "headline": "只比较脚跟侧的弯尾",
+        "detail": "只比较脚跟侧的弯尾，看看这一侧是否更早结束。只比较路线，先别加大动作。",
+        "reason": "记录显示后刃弯后更快，先锁定单侧弯尾缩小观察范围（不直接断定动作原因）。",
+        "condition": "保留在 D2，留在熟悉、开阔的缓坡。",
+        "targetLessonId": "D2",
+        "targetMode": "stay",
+        "focusSide": "heel",
+        "coachSuggested": false,
+        "nextCardMantra": "只比较脚跟侧的弯尾。",
+        "nextCardHowTo": "在同一段缓坡上，只留意后刃（脚跟侧）的弯尾，看看这一侧是不是比前刃更早结束。只比较路线，先别加大动作。",
+        "nextCardCheck": "后刃弯结束时，板头是否还明显朝着坡下？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "后刃弯后更快重复出现，可选 D3 对比",
+        "detail": "同一天连续两次“后刃弯后更快”。你可以继续留在 D2 观察脚跟侧弯尾，也可以自行进入“前后刃弯不对称（D3）”对比两侧差异。",
+        "reason": "同一天同一课连续两次记录后刃弯后更快。",
+        "condition": "可留在 D2 或自行选择 D3；仍需保持在熟悉缓坡。",
+        "targetLessonId": "D3",
+        "targetMode": "optional_switch",
+        "focusSide": "heel",
+        "coachSuggested": false,
+        "nextCardMantra": "继续留意脚跟侧，或去 D3 对比两侧。",
+        "nextCardHowTo": "若留在 D2，只观察脚跟侧弯尾是否更早结束；也可以打开 D3 专门对比前刃与后刃的弧度。",
+        "nextCardCheck": "停稳后能说清后刃和前刃最明显的区别吗？",
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "stable",
+      "label": "两边都能稳住",
+      "kind": "stable",
+      "single": {
+        "headline": "再试一趟，看能否重复",
+        "detail": "再试一趟，看能否重复。若连续两次稳定，会提示你可以比较左右节奏。",
+        "reason": "单次稳住不能自动标成“已掌握”，需要看在相同条件下能否重复。",
+        "condition": "留在同一熟悉缓坡；换课、隔天、换了场地或选“没看清”会重新计数。",
+        "targetLessonId": "D2",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "连续两次稳定，可以比较左右节奏",
+        "detail": "你可以继续留在 D2 巩固，也可以自行选择进入“转弯节奏（D4）”比较左右节拍。本应用不自动提升等级，也不自动标为“已掌握”。",
+        "reason": "同一天连续两次记录“两边都能稳住”（“连续两次”是试用阶段产品假设，非 CASI 考核标准）。",
+        "condition": "留在熟悉缓坡，保持安全间距；你也可以拒绝进阶，继续练 D2。",
+        "targetLessonId": "D4",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "不确定速度变化或哪一侧更快",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次只注意每个弯结束时的速度",
+        "detail": "下次只注意每个弯结束时的速度，也可以先重看路线图。",
+        "reason": "本次记录为“没看清”，不推断动作原因，不计入连续稳定次数。",
+        "condition": "留在 D2，先缩短每趟弯数或回到路线图复看。",
+        "targetLessonId": "D2",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-16",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；视频与 PDF 原文未随公开包分发",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

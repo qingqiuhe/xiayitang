@@ -1,0 +1,351 @@
+{
+  "id": "E4",
+  "version": "1.0.0",
+  "ruleVersion": "E4-r1.0",
+  "stage": "E",
+  "stageLabel": "进阶选择",
+  "shortTitle": "弯的大小",
+  "title": "怎么在同一条雪道上，按宽度切换大弯和小弯？",
+  "summary": "通过调整弯间斜滑距离与换刃节奏，在宽处滑圆润大弯、窄处切换紧凑小弯，做到按空间控线不抢道。",
+  "practiceMode": "standard",
+  "prerequisites": "需能稳定控速、保持节奏并掌握基本的压力与立刃调节（D2–D5、E2–E3）。",
+  "prerequisiteItems": [
+    "能稳定控制连续转弯速度与节奏（D2 / D4）",
+    "具备基本的立刃与压力调节能力（E2–E3）"
+  ],
+  "prereqShortHint": "适合速度已可控、想按雪道宽度切换大弧弯与小弧弯的人。",
+  "fallbackLessonId": "D2",
+  "fallbackHint": "若缩小弯形时节奏乱掉或速度飙升，请先退回 D2/D4 放慢速度重新找均匀圆弧。",
+  "commonQuestions": [
+    "怎么控制弯的大小",
+    "怎么滑小弯",
+    "大弯小弯切换",
+    "窄雪道怎么转弯",
+    "turn size",
+    "为什么小弯转不出来",
+    "怎么缩短转弯半径",
+    "人多怎么收窄走线"
+  ],
+  "diagram": {
+    "seed": 733,
+    "ariaLabel": "弯的大小俯视对比。左侧虚线全程只用同一宽度的大弧线；右侧实线先在宽阔区走大弯，随后在收窄区顺畅缩短弯幅为连续紧凑小弯并保持控速。",
+    "caption": "路线示意 · 展示大弯与紧凑小弯的主动切换，不代表实际速度",
+    "limitation": "不同坡度与人流密度下安全弯幅不同，练习前务必看清整条雪道上下方空档。",
+    "durationMs": 7200,
+    "defaultPhase": 1,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "single_size",
+        "label": "只用同一种大弧线",
+        "variant": "compare",
+        "path": "M122 68 C278 102 278 214 122 248 C278 282 278 344 134 378",
+        "arrowAt": [
+          0.2,
+          0.54,
+          0.84
+        ]
+      },
+      {
+        "id": "vary_size",
+        "label": "大弯与紧凑小弯切换",
+        "variant": "reference",
+        "path": "M424 68 C610 92 610 158 438 186 C540 202 542 238 466 254 C542 270 540 308 466 326 C538 342 536 368 486 378",
+        "arrowAt": [
+          0.18,
+          0.5,
+          0.84
+        ],
+        "markers": [
+          {
+            "t": 0.22,
+            "label": "大"
+          },
+          {
+            "t": 0.56,
+            "label": "收"
+          },
+          {
+            "t": 0.86,
+            "label": "小"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "大弯基准",
+        "t": 0.2,
+        "cycleEnd": 0.34,
+        "heading": "先在宽处滑两个圆润稳定的大弯",
+        "cue": "确认整段雪道视野通畅。先用自己最舒服的速度划出两个大弧线，感受弯尾充分横向收坡、速度可控。",
+        "textAlt": "左侧虚线一直横摆；右侧实线在“大”标记处完成清晰基准大弯。"
+      },
+      {
+        "index": 1,
+        "label": "缩短横滑",
+        "t": 0.56,
+        "cycleEnd": 0.68,
+        "heading": "缩窄幅度时，提前半拍开始换刃",
+        "cue": "进入“狭窄走廊”后不要猛拧下肢，而是缩短每个弯尾横滑的时间，稍微加快换刃频率并保持视野看远。",
+        "textAlt": "右侧实线在“收”标记处收窄横摆宽度，过渡平滑。"
+      },
+      {
+        "index": 2,
+        "label": "连贯小弯",
+        "t": 0.86,
+        "cycleEnd": 1,
+        "heading": "小弯仍要留出收坡控速，别滑成直冲扭腰",
+        "cue": "即便弯变小了，每次仍要完整换过滚落线并保持上身安静朝下，速度一旦变快立即切回圆润大弯减速停稳。",
+        "textAlt": "右侧实线在“小”标记处保持整齐均匀的小弧节奏。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "10 秒看懂大弯与小弯切换",
+    "eyebrow": "动态拆解 · 进阶选择",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非雪上实拍，请按雪道宽窄留足安全间距",
+    "summary": "演示通过调节横滑时长与换刃节奏，在同一条雪道上从容切换圆润大弯与紧凑小弯，避免窄道横穿抢行。",
+    "sourceCredit": "依据 CASI 技术手册第 87–88、95–96 页与二级课程指南第 32 页原创整理。",
+    "segments": [
+      {
+        "id": "e4-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "宽处大弯",
+        "caption": "先在宽阔区划出两个圆润大弯，确认弯尾充分收坡、速度完全可控。",
+        "tStart": 0,
+        "tEnd": 0.32,
+        "edge": "toe",
+        "edgeTilt": -28,
+        "frontWeight": 52,
+        "badge": "大弯",
+        "edgeNote": "节奏舒缓，弯弧完整",
+        "audioUrl": "./audio/E4/e4-s1.mp3",
+        "audioBytes": 54261,
+        "audioDurationSec": 6.77
+      },
+      {
+        "id": "e4-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "缩短弯间",
+        "caption": "准备收窄时缩短横滑时间，上身保持朝下安静，早半拍准备换刃。",
+        "tStart": 0.32,
+        "tEnd": 0.56,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 54,
+        "badge": "收窄",
+        "edgeNote": "减少弯间停顿",
+        "audioUrl": "./audio/E4/e4-s2.mp3",
+        "audioBytes": 55306,
+        "audioDurationSec": 6.9
+      },
+      {
+        "id": "e4-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "紧凑小弯",
+        "caption": "用更频繁而均匀的膝踝换刃走窄走廊，每次依然完整转过滚落线。",
+        "tStart": 0.56,
+        "tEnd": 0.82,
+        "edge": "heel",
+        "edgeTilt": 32,
+        "frontWeight": 52,
+        "badge": "小弯",
+        "edgeNote": "上身安静下肢灵活",
+        "audioUrl": "./audio/E4/e4-s3.mp3",
+        "audioBytes": 58650,
+        "audioDurationSec": 7.31
+      },
+      {
+        "id": "e4-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "随时放宽",
+        "caption": "一旦速度变快或人靠近，立刻放回大弯充分收坡减速并停稳。",
+        "tStart": 0.82,
+        "tEnd": 0.96,
+        "edge": "toe",
+        "edgeTilt": -34,
+        "frontWeight": 50,
+        "edgeNote": "大弯始终是控速安全网",
+        "audioUrl": "./audio/E4/e4-s4.mp3",
+        "audioBytes": 49873,
+        "audioDurationSec": 6.22
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "RG",
+      "title": "弯形、大小与坡度配合",
+      "pageLabel": "87–88",
+      "pageNumber": 87,
+      "chapter": "Chapter 5 · 5. Flow",
+      "englishTerm": "TURN SHAPE, SIZE & SLOPE",
+      "summary": "说明通过改变转弯大小和弯间横滑长度，能灵活应对不同宽度的雪道与变化的坡度。",
+      "application": "窄道或边缘避让时靠收窄弯幅沿一侧滑下，避免横穿整个雪道。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=87"
+    },
+    {
+      "book": "RG",
+      "title": "减少停顿与平滑衔接变半径",
+      "pageLabel": "95–96",
+      "pageNumber": 95,
+      "chapter": "Chapter 6 · Developing Sliding Turns",
+      "englishTerm": "VARYING TURN SIZE & DEAD SPOT",
+      "summary": "强调用更连贯的过渡减少弯间停顿（dead spot），提前看往前方的规划走廊是顺利变化弯大小的关键。",
+      "application": "在脑海里先画出 2–3 米宽的假想走廊，只在这条走廊内做紧凑小弯。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=95"
+    },
+    {
+      "book": "L2",
+      "title": "节奏与换刃快慢调节练习",
+      "pageLabel": "32",
+      "pageNumber": 32,
+      "chapter": "Developing Intermediate Skills",
+      "englishTerm": "TIMING & COORDINATION",
+      "summary": "二级指南列出通过计数对比对称性与换刃速度（Counting for symmetry and quickness）来拓展弯大小的控制范围。",
+      "application": "试着用“1-2-3”滑大弯、换成“1-2”或“1-1”滑紧凑小弯。"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "进阶选择 · 控线与走廊",
+    "mantra": "宽处大弯控速，窄处早半拍换刃。",
+    "conditions": "开阔、人少、坡度均匀的压雪道。先确认两侧留有足够让行空间。",
+    "focus": "同一趟里先滑 2 个圆润大弯，再在同一条道边假想窄走廊内滑 4 个均匀紧凑的小弯。",
+    "howTo": "滑完 2 个大弯稳住速度后，把目光收向前方较近的直线走廊，缩短横滑并保持均匀换刃频率滑 4 个小弯，最后再放回大弯停稳。",
+    "checkQuestion": "切到小弯时，有没有为了赶速度变成上下乱扭、或越滑越快收不住？",
+    "pauseCondition": "小弯节奏一乱、速度飙升或周围滑手密集时，立即放大弯形充分收坡减速并停稳。"
+  },
+  "reviewPrompt": "这一趟切换大弯和小弯，走线怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "立即放大弯形减速停稳，联系现场教练确认基础控速。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地、停板与前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "small_too_fast",
+      "label": "一收窄弯幅就越来越快",
+      "kind": "issue",
+      "single": {
+        "headline": "先别把小弯拉太直，每次依然把板收向坡侧",
+        "detail": "缩小幅度不是直线下冲。稍微减慢换刃频率，每一下仍要感受刃线划圆并带走一点速度。",
+        "reason": "过快换刃而弯尾未收圆会导致雪板停留在滚落线附近持续加速。",
+        "condition": "换到更缓的压雪道边练“中弯”。",
+        "targetLessonId": "E4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "从大弯先缩到中弯，不急着滑极小。",
+        "nextCardHowTo": "把“1-2-3”大弯先缩成均匀的“1-2”中弯，停稳检查速度是否和刚才一样可控。",
+        "nextCardCheck": "这一趟中弯结束时速度有没有稳住？",
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "连续两次收窄加速，回到 D2 巩固弯尾控速",
+        "detail": "先把完整收弯的控速机制稳住，再重新尝试缩窄走廊。",
+        "reason": "同一天连续两次收窄弯幅后速度加快。",
+        "condition": "回到 D2 或请教练现场跟滑观察。",
+        "targetLessonId": "D2",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "upper_twist",
+      "label": "滑小弯时上身乱扭、腿跟不上",
+      "kind": "issue",
+      "single": {
+        "headline": "上身保持面向坡下，只让膝踝左右快换",
+        "detail": "双手轻放身前看远方，别用猛晃肩膀来赶节奏。试着用“1-2”慢慢提高频率。",
+        "reason": "上身左右大晃会增加转动惯量并打乱重心稳定。",
+        "condition": "留在开阔人少的缓坡中速练习。",
+        "targetLessonId": "E4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "肩膀安静朝坡下，膝踝左右轻切换。",
+        "nextCardHowTo": "想象胸前拿了一个托盘稳稳对着坡下，只在脚下用温和的节奏画 4 个小弧弯。",
+        "nextCardCheck": "上身安静一点后，换刃是不是利落多了？",
+        "refIndex": 2
+      },
+      "repeated": {
+        "headline": "建议结合 E2 立刃调节并请教练观察小弯协调",
+        "detail": "小弯对下肢节奏和立刃释放要求较高，教练现场看一趟可以快速理顺。",
+        "reason": "同一天连续两次小弯上身大幅扭动。",
+        "condition": "可进入 E2 或请教练协助。",
+        "targetLessonId": "E2",
+        "targetMode": "optional_switch",
+        "coachSuggested": true,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "stable",
+      "label": "能在同一条道上从容切换大弯和小弯且控速稳",
+      "kind": "stable",
+      "single": {
+        "headline": "再试一轮“大—小—大”循环确认可控",
+        "detail": "确保小弯后随时能顺畅放回圆润大弯并停稳。",
+        "reason": "双向切换顺畅才能在复杂雪道自如避让。",
+        "condition": "保持在人少开放的压雪道。",
+        "targetLessonId": "E4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "弯幅切换已稳，可自选“初识刻滑”或“反脚基础”",
+        "detail": "同一天连续两次稳定切换大弯和小弯。如场地平整开阔人少，可自行阅读 E5“初识刻滑”；或选择 E6“反脚基础”（需独立前置评估）。",
+        "reason": "同一天连续两次大小弯切换稳定。",
+        "condition": "E5 与 E6 均需严格核对各自的地形与指导要求。",
+        "targetLessonId": "E5",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "雪道太窄或避让他人打断了切换",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次先挑更宽敞无人的空档完成切换",
+        "detail": "不必在人流里强行滑完“大—小”，等前方开阔时再做完整对比。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续次数。",
+        "condition": "留在 E4 开阔压雪道。",
+        "targetLessonId": "E4",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-23",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

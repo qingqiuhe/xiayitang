@@ -1,0 +1,355 @@
+{
+  "id": "A1",
+  "version": "1.0.0",
+  "ruleVersion": "A1-r1.0",
+  "stage": "A",
+  "stageLabel": "上雪准备",
+  "shortTitle": "雪道规则与场地选择",
+  "title": "上雪前怎么看雪道难度、哪里停才安全？",
+  "summary": "认识绿/蓝/黑雪道标识与盲区风险，养成在上方可见、不挡道处停留和起步先看上方的习惯。",
+  "practiceMode": "preview_and_coach",
+  "prerequisites": "无需滑行基础。本课为上雪前安全预习，请在进入雪道前先读懂标识与停留规则。",
+  "prerequisiteItems": [
+    "能够阅读雪场指示牌与开放/封闭标识",
+    "首次上雪建议由现场教练陪同选择平缓初学区"
+  ],
+  "prereqShortHint": "上雪前必读预习：认识难度标识、安全停留与避让规则。",
+  "fallbackLessonId": null,
+  "fallbackHint": "若不确定某条雪道是否开放或是否适合当前水平，请先向雪场巡逻员或教练询问。",
+  "commonQuestions": [
+    "雪道规则",
+    "绿道蓝道黑道区别",
+    "哪里停安全",
+    "怎么避让人",
+    "新手选什么雪道",
+    "盲区是什么",
+    "第一次去雪场注意什么",
+    "雪场安全守则"
+  ],
+  "diagram": {
+    "seed": 101,
+    "ariaLabel": "俯视雪道停留与汇入路线对比。左侧虚线停在雪道中央与坡坎下方盲区；右侧实线停在雪道边缘上方可见处，起步前先观察上方并沿边缘安全汇入。",
+    "caption": "路线示意 · 展示安全停留与观察习惯，不代表实际速度",
+    "limitation": "不同雪场的坡坎、树林与人流分布不同，每次停留前仍需现场观察上方视线与周围空间。",
+    "durationMs": 7000,
+    "defaultPhase": 0,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "blind_stop",
+        "label": "停在中央或盲区",
+        "variant": "compare",
+        "path": "M185 68 C200 130 192 186 196 226 C198 268 188 320 190 376",
+        "arrowAt": [
+          0.22,
+          0.56,
+          0.86
+        ],
+        "markers": [
+          {
+            "t": 0.46,
+            "label": "盲"
+          }
+        ]
+      },
+      {
+        "id": "safe_edge",
+        "label": "靠边停留与观察汇入",
+        "variant": "reference",
+        "path": "M430 70 C470 112 560 156 592 198 C596 226 520 264 468 310 C442 336 456 360 492 378",
+        "arrowAt": [
+          0.18,
+          0.48,
+          0.82
+        ],
+        "markers": [
+          {
+            "t": 0.36,
+            "label": "停"
+          },
+          {
+            "t": 0.62,
+            "label": "看"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "选对雪道",
+        "t": 0.14,
+        "cycleEnd": 0.33,
+        "heading": "从绿圈平缓压雪区开始，避开封闭区",
+        "cue": "上雪前先看雪道牌：绿圈是初级缓坡，蓝方是中级，黑钻是高级，橙色是公园地形。首次练习只选人少、开阔的绿圈区。",
+        "textAlt": "左侧虚线沿雪道中间直行进入人流主线；右侧实线从雪道边缘缓慢带出，远离中央高速通道。"
+      },
+      {
+        "index": 1,
+        "label": "靠边停稳",
+        "t": 0.38,
+        "cycleEnd": 0.66,
+        "heading": "停在雪道边、上方一眼能看见的地方",
+        "cue": "绝不要坐在坡坎正下方、转角内侧或窄道中间。停稳并确认上方视线通畅，再整理装备或看手机。",
+        "textAlt": "左侧虚线停在标记“盲”的中央盲区；右侧实线停在靠边的“停”标记处，留出完整通行宽度。"
+      },
+      {
+        "index": 2,
+        "label": "看上方再动",
+        "t": 0.68,
+        "cycleEnd": 1,
+        "heading": "起步和汇入前，先抬头确认上方来人",
+        "cue": "前方滑手拥有优先权，所以起步或横穿汇入前必须先看坡上并让行。等出现足够空档后再沿边缘平稳出发。",
+        "textAlt": "右侧实线在“看”标记处观察上方后，斜向平稳汇入雪道开阔区域。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "10 秒看懂安全停留与汇入",
+    "eyebrow": "动态拆解 · 上雪前必读",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非雪上实拍，不替代现场风险判断",
+    "summary": "演示新手在压雪道上如何辨识难度标识、避开坡坎盲区、靠边停留，并在起步前先看上方来人并让行。",
+    "sourceCredit": "依据 CASI 技术手册第 10–12 页原创整理。",
+    "segments": [
+      {
+        "id": "a1-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "选对雪道",
+        "caption": "先认雪道标识：绿圈适合入门，蓝方中级，黑钻高级，橙色是公园地形。",
+        "tStart": 0,
+        "tEnd": 0.24,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 50,
+        "badge": "绿圈",
+        "edgeNote": "初学只在开阔绿道",
+        "audioUrl": "./audio/A1/a1-s1.mp3",
+        "audioBytes": 69726,
+        "audioDurationSec": 8.7
+      },
+      {
+        "id": "a1-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "避开盲区",
+        "caption": "别停在坡坎下方、窄道或正中央，上方的人看不见你，最容易发生碰撞。",
+        "tStart": 0.24,
+        "tEnd": 0.4,
+        "edge": "heel",
+        "edgeTilt": 24,
+        "frontWeight": 50,
+        "badge": "靠边",
+        "edgeNote": "移到雪道边缘停稳",
+        "audioUrl": "./audio/A1/a1-s2.mp3",
+        "audioBytes": 54052,
+        "audioDurationSec": 6.74
+      },
+      {
+        "id": "a1-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "先看上方",
+        "caption": "准备起步或横穿前，先转头看向坡上方，确认没有快速滑下来的人。",
+        "tStart": 0.4,
+        "tEnd": 0.68,
+        "edge": "heel",
+        "edgeTilt": 32,
+        "frontWeight": 50,
+        "badge": "观察",
+        "edgeNote": "让行上方来人",
+        "audioUrl": "./audio/A1/a1-s3.mp3",
+        "audioBytes": 52589,
+        "audioDurationSec": 6.56
+      },
+      {
+        "id": "a1-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "安全汇入",
+        "caption": "前方滑手有优先权，确认留出安全空档后再平稳出发，随时准备避让。",
+        "tStart": 0.68,
+        "tEnd": 0.96,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 52,
+        "edgeNote": "保持可控与安全间距",
+        "audioUrl": "./audio/A1/a1-s4.mp3",
+        "audioBytes": 54888,
+        "audioDurationSec": 6.84
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "RG",
+      "title": "雪道安全守则（十条核心）",
+      "pageLabel": "10",
+      "pageNumber": 10,
+      "chapter": "Chapter 2 · Risk Management",
+      "englishTerm": "ALPINE RESPONSIBILITY CODE",
+      "summary": "明确十条雪道责任守则：随时保持控制并能停住、前方滑手优先、不在挡道或盲区停留、起步先看上方并让行、服从标识与封道提示。",
+      "application": "每次停下看卡、穿板或休息前，先用“上方看得见、不会挡道”做一次自检。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=10"
+    },
+    {
+      "book": "RG",
+      "title": "雪道难度标识与公园提示",
+      "pageLabel": "11",
+      "pageNumber": 11,
+      "chapter": "Chapter 2 · Slope Designations",
+      "englishTerm": "SLOPE DESIGNATIONS",
+      "summary": "说明绿圈（Beginner）、蓝方（Intermediate）、黑钻（Advanced）、双黑钻（Expert）及橙色椭圆（Freestyle Terrain）的分级用途。",
+      "application": "未稳稳控速前，不进入蓝方及以上雪道，也不进入橙色公园地形。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=11"
+    },
+    {
+      "book": "RG",
+      "title": "盲区与视野变化意识",
+      "pageLabel": "12",
+      "pageNumber": 12,
+      "chapter": "Chapter 2 · Blind Spot Awareness",
+      "englishTerm": "BLIND SPOTS & TUNNEL VISION",
+      "summary": "前刃与后刃的视野盲区不同；紧张、速度加快或动作变难时，周边视野会收窄，容易忽略上方和侧面来人。",
+      "application": "在练习新动作前先放慢节奏，并明确知道自己背对坡上时的视野盲区。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=12"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "上雪前必读预习",
+    "mantra": "靠边可见停稳，起步先看上方。",
+    "conditions": "平缓开阔的初学区入口或雪道边缘。本课仅作安全规则预习与现场场地确认。",
+    "focus": "每次上道前确认雪道难度、最近的安全停靠点、坡坎盲区位置以及求助标识。",
+    "howTo": "站在雪道边上方一眼可见处，指出：这条道是什么级别、哪几处属于盲区、起步前要往哪个方向看上方来人。",
+    "checkQuestion": "你能一眼指出两个安全停靠点，并在起步前主动看过坡上方吗？",
+    "pauseCondition": "若雪道过于拥挤、视线起雾受阻或误入超出能力的雪道，请立即靠边停下并向巡逻员或教练求助。",
+    "coachNotice": "本课为安全规则与场地选择预习，不替代雪场现场安全指引与教练判断。"
+  },
+  "reviewPrompt": "今天确认雪道规则和场地选择的情况如何？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停上雪练习",
+        "detail": "先留在平缓初学区边缘，不要进入主雪道，联系现场教练确认基础控速与安全停留位置。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地合适、双刃能随时停住及前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unsure_stop_zone",
+      "label": "还不确定哪里算安全停靠点",
+      "kind": "issue",
+      "single": {
+        "headline": "先站在最平缓的边缘观察一轮",
+        "detail": "在起步前花一分钟看其他滑手从哪些坡坎下来，找出上方能清楚看见你的边缘空地。",
+        "reason": "识别盲区是避免碰撞的第一步。",
+        "condition": "留在平缓初学区边缘，不要坐在坡道中央。",
+        "targetLessonId": "A1",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "先看坡坎和来人，再选停靠点。",
+        "nextCardHowTo": "从雪道下方向上看，确认哪段坡面会遮挡视线，记下靠边宽敞且清晰可见的停留点。",
+        "nextCardCheck": "这一次能避开坡坎正下方和窄道口吗？",
+        "refIndex": 2
+      },
+      "repeated": {
+        "headline": "建议先请雪场教练带你认一次场地",
+        "detail": "同一天两次不确定安全停靠点，建议跟随教练实地认识初学区动线与魔毯上下口。",
+        "reason": "同一天连续两次难以独立判断场地动线。",
+        "condition": "请在雪场工作人员或教练陪同下确认场地。",
+        "targetLessonId": "A1",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "forgot_uphill",
+      "label": "起步时忘了先看上方",
+      "kind": "issue",
+      "single": {
+        "headline": "把“抬头看上方”放进起步口令",
+        "detail": "每次起身滑行前默念“看上方—让行人—再出发”，养成固定检查顺序。",
+        "reason": "新手易低头看雪板而忽略上方来人。",
+        "condition": "每次起步与横穿汇入时执行。",
+        "targetLessonId": "A1",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "起步前停一秒，抬头看坡上。",
+        "nextCardHowTo": "穿板或休息准备出发时，先转头扫视上方整段坡面，等没有靠近的滑手再动作。",
+        "nextCardCheck": "这一趟每次起步前都先看清上方了吗？",
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "连续两次忽略上方观察，放慢节奏再练",
+        "detail": "先暂停滑行尝试，站在雪道边由同伴或教练提醒完成三次“先观察再起步”模拟。",
+        "reason": "同一天连续两次未在起步前观察上方来人。",
+        "condition": "确认养成习惯后再进入穿板移动。",
+        "targetLessonId": "A1",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "stable",
+      "label": "能指清难度标识、安全停靠点和盲区",
+      "kind": "stable",
+      "single": {
+        "headline": "再换一个位置复核一次",
+        "detail": "如果待会儿会换到另一片初学区，用同样规则再确认一次停靠点与出口标识。",
+        "reason": "不同区域地形不同，单次确认不代表所有雪道都熟悉。",
+        "condition": "在开放且压过雪的初学区边缘。",
+        "targetLessonId": "A1",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "已熟悉规则，可查看“装备检查与求助”",
+        "detail": "同一天连续两次完成场地与规则确认。可自行进入 A2 检查雪鞋、固定器与前脚方向。",
+        "reason": "同一天连续两次确认规则清晰（不代表通过任何认证）。",
+        "condition": "保持在平地或初学区边缘进行装备检查。",
+        "targetLessonId": "A2",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "雪道标识被遮挡或当时没留意周围",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次先看清雪道牌再进场",
+        "detail": "停在缆车或魔毯出口旁的指示牌处，看清颜色等级与开放状态后再进入。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续次数。",
+        "condition": "留在 A1，必要时询问雪场工作人员。",
+        "targetLessonId": "A1",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-23",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

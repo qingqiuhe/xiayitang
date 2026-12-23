@@ -1,0 +1,352 @@
+{
+  "id": "C2",
+  "version": "1.0.0",
+  "ruleVersion": "C2-r1.0",
+  "stage": "C",
+  "stageLabel": "从一个弯到连续转弯",
+  "shortTitle": "J 弯",
+  "title": "短暂顺坡滑起来后，怎么划出 J 字形稳稳停住？",
+  "summary": "从短暂平板直滑出发，用视线与下肢引导雪板转上单刃划出 J 形弧线减速停稳，是跨入转弯的第一步。",
+  "practiceMode": "standard",
+  "prerequisites": "需能用前后刃控速停住，并已能平稳完成双向斜滑降（B4、C1）。",
+  "prerequisiteItems": [
+    "能用前后刃随时控速并停住（B4）",
+    "完成双向斜滑降与收坡停稳（C1）",
+    "选择终点平缓开阔、无障碍的初学滑道"
+  ],
+  "prereqShortHint": "需已能稳定推坡与斜滑降，终点需平缓开阔。",
+  "fallbackLessonId": "C1",
+  "fallbackHint": "若一顺坡就紧张或不敢转向，请退回 C1 熟悉立刃或请教练在前方保护练习。",
+  "commonQuestions": [
+    "J 弯怎么滑",
+    "J字弯练习",
+    "直滑怎么拐弯停住",
+    "一顺坡就害怕",
+    "j-turn",
+    "怎么从直滑转上刃",
+    "转弯起步怎么练",
+    "前刃J弯后刃J弯"
+  ],
+  "diagram": {
+    "seed": 307,
+    "ariaLabel": "J 弯俯视对比。左侧虚线一直沿滚落线直冲未完成转向；右侧实线短暂平板直滑后，温和转向坡侧划出清晰的 J 字形弧线减速停稳。",
+    "caption": "路线示意 · 展示直滑起势与 J 形收弯停稳，不代表实际速度",
+    "limitation": "实际滑行时顺坡直滑只需两三米即可启动转向，避免在陡坡蓄积过多速度。",
+    "durationMs": 7000,
+    "defaultPhase": 1,
+    "cycles": 1,
+    "tracks": [
+      {
+        "id": "straight_rush",
+        "label": "一直直滑不敢转",
+        "variant": "compare",
+        "path": "M186 68 C186 146 186 226 186 306 C186 336 186 360 186 378",
+        "arrowAt": [
+          0.22,
+          0.56,
+          0.85
+        ]
+      },
+      {
+        "id": "j_turn",
+        "label": "顺坡两米后划出 J 弯",
+        "variant": "reference",
+        "path": "M468 68 C468 134 468 188 474 226 C488 286 544 316 596 292",
+        "arrowAt": [
+          0.2,
+          0.52,
+          0.86
+        ],
+        "markers": [
+          {
+            "t": 0.25,
+            "label": "直"
+          },
+          {
+            "t": 0.58,
+            "label": "引"
+          },
+          {
+            "t": 0.92,
+            "label": "停"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "index": 0,
+        "label": "短暂直滑",
+        "t": 0.22,
+        "cycleEnd": 0.34,
+        "heading": "平板顺坡直滑两三米，保持居中站姿",
+        "cue": "在平缓宽敞的滑道上确认前方无人。双脚均匀踩平直滑一小段，别急着低头或往后坐，先适应一点滑动速度。",
+        "textAlt": "左侧虚线一直向下直冲；右侧实线在“直”标记处短暂平板顺坡建立初始滑动。"
+      },
+      {
+        "index": 1,
+        "label": "温和引转",
+        "t": 0.58,
+        "cycleEnd": 0.72,
+        "heading": "视线看往坡侧，膝踝轻转带起边刃",
+        "cue": "把视线温和转向你想停的一侧，重心仍稳在双脚中间偏前脚一点点，用前脚膝盖和脚踝轻轻旋转并带起对应边刃。",
+        "textAlt": "右侧实线在“引”标记处开始平滑弯向坡侧，形成 J 字下部弧线。"
+      },
+      {
+        "index": 2,
+        "label": "收弧停稳",
+        "t": 0.9,
+        "cycleEnd": 1,
+        "heading": "继续看向坡上侧，自然减速停成 J 字尾",
+        "cue": "不要半途放弃转向，让雪板沿着弧线转到几乎横向坡面并略微加立刃，你就会顺顺当当地停住。前刃和后刃两侧都要分别练。",
+        "textAlt": "右侧实线在“停”标记处完成上扬的 J 字弧尾并稳稳停住。"
+      }
+    ]
+  },
+  "explainer": {
+    "title": "10 秒看懂 J 弯起势与停稳",
+    "eyebrow": "动态拆解 · 原创图解演示",
+    "durationSec": 10,
+    "durationLabel": "00:10",
+    "disclaimer": "原创图解示意 · 非雪上实拍，请先在平缓终点的滑道练习",
+    "summary": "演示短暂平板直滑后，通过视线和下肢旋转带起单侧边刃划出 J 字形减速停稳的完整过程。",
+    "sourceCredit": "依据 CASI 一级课程指南第 21 页、技术手册第 74 页与第 47–48 页原创整理。",
+    "segments": [
+      {
+        "id": "c2-s1",
+        "startSec": 0,
+        "endSec": 2.5,
+        "phaseLabel": "平板直滑",
+        "caption": "确认前方无人后短暂平板直滑两三米，重心保持居中放松。",
+        "tStart": 0,
+        "tEnd": 0.28,
+        "edge": "flat",
+        "edgeTilt": 0,
+        "frontWeight": 52,
+        "badge": "直滑",
+        "edgeNote": "短距平板建立滑动",
+        "audioUrl": "./audio/C2/c2-s1.mp3",
+        "audioBytes": 48828,
+        "audioDurationSec": 6.09
+      },
+      {
+        "id": "c2-s2",
+        "startSec": 2.5,
+        "endSec": 5,
+        "phaseLabel": "视线引转",
+        "caption": "视线温和转向想停的坡侧，膝盖和脚踝顺势轻转带出角度。",
+        "tStart": 0.28,
+        "tEnd": 0.56,
+        "edge": "toe",
+        "edgeTilt": -18,
+        "frontWeight": 56,
+        "badge": "引转",
+        "edgeNote": "下肢温和旋转立刃",
+        "audioUrl": "./audio/C2/c2-s2.mp3",
+        "audioBytes": 51544,
+        "audioDurationSec": 6.43
+      },
+      {
+        "id": "c2-s3",
+        "startSec": 5,
+        "endSec": 7.5,
+        "phaseLabel": "划出弧线",
+        "caption": "顺着弧线继续转向坡侧并逐渐加大一点立刃角，让速度慢慢降下来。",
+        "tStart": 0.56,
+        "tEnd": 0.82,
+        "edge": "toe",
+        "edgeTilt": -30,
+        "frontWeight": 52,
+        "edgeNote": "保持流畅别急刹",
+        "audioUrl": "./audio/C2/c2-s3.mp3",
+        "audioBytes": 52589,
+        "audioDurationSec": 6.56
+      },
+      {
+        "id": "c2-s4",
+        "startSec": 7.5,
+        "endSec": 10,
+        "phaseLabel": "收弧停稳",
+        "caption": "板头转到横向略朝坡上时稳稳停住。记得前后刃两侧都要分别练习。",
+        "tStart": 0.82,
+        "tEnd": 0.96,
+        "edge": "toe",
+        "edgeTilt": -38,
+        "frontWeight": 50,
+        "badge": "停",
+        "edgeNote": "完成 J 弯收停",
+        "audioUrl": "./audio/C2/c2-s4.mp3",
+        "audioBytes": 55306,
+        "audioDurationSec": 6.9
+      }
+    ],
+    "voiceCredit": "语音由 Fish Audio（s3-pro-free · Adrian）预先合成，保存到雪场卡后可离线播放。"
+  },
+  "references": [
+    {
+      "book": "L1",
+      "title": "J 弯在滑动阶段的位置",
+      "pageLabel": "21",
+      "pageNumber": 21,
+      "chapter": "QuickRide II · SLIDING（滑动）",
+      "englishTerm": "J-TURNS",
+      "summary": "指南将 J 字形减速停止放在直线滑行和拖雪减速之后，用于把直滑无缝过渡到单侧转弯停板。",
+      "application": "先用它消除“顺坡直滑”的紧张感，再过渡到过滚落线的完整单弯。"
+    },
+    {
+      "book": "RG",
+      "title": "J 弯做法说明",
+      "pageLabel": "74",
+      "pageNumber": 74,
+      "chapter": "Chapter 5 · 2. Sliding",
+      "englishTerm": "J-TURNS",
+      "summary": "说明在平缓坡面短暂直滑后，利用下肢引导和适度立刃让雪板自然划弧减速停在坡侧，前后刃方向均需练习。",
+      "application": "先找平缓宽阔且底部有自然上坡或平坦缓冲的练习区。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=74"
+    },
+    {
+      "book": "RG",
+      "title": "下肢旋转与轴转基础",
+      "pageLabel": "47–48",
+      "pageNumber": 47,
+      "chapter": "Chapter 4 · Pivot",
+      "englishTerm": "PIVOT & LOWER BODY ROTATION",
+      "summary": "阐述旋转动作（髋、膝、踝协同）如何为雪板建立转向角，并指出仅靠下肢引导更高效且平衡稳定。",
+      "application": "不要猛扭脖子或乱摆手臂，温和转开视线并让前脚膝盖带出方向。",
+      "onlineUrl": "https://members.casi-acms.com/documents/Ref_Guide.pdf#page=47"
+    }
+  ],
+  "snowCard": {
+    "eyebrow": "这一趟只记一件事",
+    "mantra": "直滑两三米，看坡侧顺势划出 J 弯。",
+    "conditions": "平缓、开阔、人少且底部有平坦减速缓冲的初学道。前后刃分别练习。",
+    "focus": "从短暂平板直滑出发，用视线和前脚膝踝轻转带起边刃，划出完整圆弧减速停住。",
+    "howTo": "确认前方无人后短暂直滑两三米，随后把视线转到目标一侧，膝盖轻转带起边刃并保持住，直到雪板转横停稳。",
+    "checkQuestion": "这一趟是在直滑后顺势划出弧线停住，还是半路又慌忙改回直冲/坐倒了？",
+    "pauseCondition": "若直滑速度明显过快、缓冲空间不足或心理紧张不敢转，立即收腿用已知推坡停稳并联系教练。"
+  },
+  "reviewPrompt": "这一趟 J 弯划弧和收停感觉怎么样？",
+  "rules": [
+    {
+      "id": "unsafe",
+      "label": "没把握随时停住",
+      "sublabel": "会暂停所有上雪推荐，直到你再次确认安全条件",
+      "kind": "unsafe",
+      "single": {
+        "headline": "先暂停这项练习",
+        "detail": "立即停稳，找现场教练在更平缓处协助确认双刃停板与速度感。",
+        "reason": "当前记录为“没把握随时停住”，安全条件优先于所有后续练习。",
+        "condition": "恢复前需重新确认场地、停板与前置条件。",
+        "targetLessonId": null,
+        "targetMode": "pause",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "rush_no_turn",
+      "label": "顺坡后不敢转，总想一直滑或坐倒",
+      "kind": "issue",
+      "single": {
+        "headline": "缩短直滑距离，更快开始看坡侧",
+        "detail": "刚滑动一两米速度还很慢时就立刻转视线并轻压边刃，别等速度快起来才想转向。",
+        "reason": "速度越快越不敢转，提早启动能让转向轻巧得多。",
+        "condition": "选更平缓、带自然缓冲的坡段。",
+        "targetLessonId": "C2",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "滑起来一秒，马上看坡侧收弯。",
+        "nextCardHowTo": "在极缓坡起步，只数“一”就马上把目光和膝盖转向坡侧完成停板。",
+        "nextCardCheck": "提前启动是不是让你更容易安心转过来？",
+        "refIndex": 1
+      },
+      "repeated": {
+        "headline": "连续两次不敢转，回看斜滑降 C1 或请教练领滑",
+        "detail": "退回单刃斜滑找回立刃安全感，或请教练在前引导一次 J 弯节奏。",
+        "reason": "同一天连续两次顺坡后犹豫。",
+        "condition": "可回到 C1 复习或请教练协助。",
+        "targetLessonId": "C1",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 1
+      }
+    },
+    {
+      "id": "arm_swing",
+      "label": "总忍不住靠猛挥手臂来硬拐",
+      "kind": "issue",
+      "single": {
+        "headline": "双手轻扶腰侧，试着用膝盖和脚踝带方向",
+        "detail": "手臂乱挥容易带歪重心。先放慢速度，轻轻转动视线和前脚膝盖感受边刃顺势画弧。",
+        "reason": "下肢旋转比猛晃上身更省力且更稳定。",
+        "condition": "在平缓开阔区低速尝试。",
+        "targetLessonId": "C2",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "nextCardMantra": "手臂放稳，膝踝轻带弧线。",
+        "nextCardHowTo": "双手轻搭大腿外侧或髋部，目光先看坡侧再轻压目标侧边刃完成 J 弯。",
+        "nextCardCheck": "这一趟手臂安静一点后，停板是不是更稳了？",
+        "refIndex": 2
+      },
+      "repeated": {
+        "headline": "建议请教练现场观察旋转顺序",
+        "detail": "自己不易分辨是髋部在转还是只有肩膀在转，教练看一趟即可帮到。",
+        "reason": "同一天连续两次依赖挥手臂转向。",
+        "condition": "请在教练协助下复核下肢旋转。",
+        "targetLessonId": "C2",
+        "targetMode": "review",
+        "coachSuggested": true,
+        "refIndex": 2
+      }
+    },
+    {
+      "id": "stable",
+      "label": "前刃和后刃 J 弯都能顺畅划弧停住",
+      "kind": "stable",
+      "single": {
+        "headline": "再各练一次确认两侧同样从容",
+        "detail": "确保向左和向右、前刃收停和后刃收停都各试过一次并能轻松停稳。",
+        "reason": "单侧稳定后需确认另一侧也能顺畅完成。",
+        "condition": "留在同一平缓宽阔的练习区。",
+        "targetLessonId": "C2",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 0
+      },
+      "repeated": {
+        "headline": "J 弯已稳，可进入“单个前刃弯”",
+        "detail": "同一天连续两次双侧 J 弯稳定。可自行进入 C3 尝试从后刃斜滑过渡到一个完整前刃弯。",
+        "reason": "同一天连续两次双侧 J 弯稳定。",
+        "condition": "C3 需在人少开阔的绿坡练习。",
+        "targetLessonId": "C3",
+        "targetMode": "optional_advance",
+        "coachSuggested": false,
+        "refIndex": 0
+      }
+    },
+    {
+      "id": "unclear",
+      "label": "没看清",
+      "sublabel": "起步没站稳或转弯弧线太小没看出来",
+      "kind": "unclear",
+      "single": {
+        "headline": "下次挑一段 10 米平整空道完整试一次",
+        "detail": "先稳住站姿直滑两米，再完整收成横向停住，停稳后回头看雪痕是不是漂亮的 J 形。",
+        "reason": "本次记录为“没看清”，不推断原因，也不计入连续次数。",
+        "condition": "留在 C2 平缓区。",
+        "targetLessonId": "C2",
+        "targetMode": "stay",
+        "coachSuggested": false,
+        "refIndex": 1
+      }
+    }
+  ],
+  "publish": {
+    "author": "教研与产品团队",
+    "reviewer": "待指定认证教练",
+    "reviewedAt": "2026-12-23",
+    "reviewStatus": "待雪上复核（内部评审）",
+    "licenseStatus": "原创摘要与自制图解；教材仅保留出处索引，未分发 PDF 原文",
+    "offlineScope": "可离线保存本课文字、路线图、讲解语音、雪场卡、安全提示与复盘规则"
+  }
+}

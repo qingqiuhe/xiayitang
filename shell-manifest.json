@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "buildId": "86017c85eb1f",
+  "generatedAt": "2026-12-23T16:40:07.089Z",
+  "isDev": false,
+  "assets": [
+    {
+      "url": "./",
+      "bytes": 1128
+    },
+    {
+      "url": "./index.html",
+      "bytes": 1128
+    },
+    {
+      "url": "./manifest.webmanifest",
+      "bytes": 957
+    },
+    {
+      "url": "./icons/icon.svg",
+      "bytes": 241
+    },
+    {
+      "url": "./icons/icon-192.png",
+      "bytes": 6099
+    },
+    {
+      "url": "./icons/icon-512.png",
+      "bytes": 18172
+    },
+    {
+      "url": "./icons/icon-maskable-512.png",
+      "bytes": 8477
+    },
+    {
+      "url": "./lessons/catalog.json",
+      "bytes": 34401
+    },
+    {
+      "url": "./assets/index-Broh-BXv.js",
+      "bytes": 379351
+    },
+    {
+      "url": "./assets/index-d1gJqH2a.css",
+      "bytes": 37028
+    }
+  ],
+  "totalBytes": 485854
+}
