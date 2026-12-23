@@ -10,6 +10,7 @@ import {
   type Ref,
 } from 'react'
 import { sampleTrackPose } from '../engine/trackGeometry.ts'
+import { useReducedMotion } from '../hooks/useReducedMotion.ts'
 import type { DiagramSpec } from '../types/domain.ts'
 import { Icon } from './Icons.tsx'
 
@@ -71,10 +72,7 @@ export function SlopeDiagram({
   const rafRef = useRef<number>(0)
   const phaseRef = useRef<number>(phaseIndex)
   const [playing, setPlaying] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  })
+  const reducedMotion = useReducedMotion()
   const [geometry, setGeometry] = useState<{
     arrows: Array<{ key: string; transform: string; fill: string }>
     markers: Array<{ key: string; x: number; y: number; label: string; isRef: boolean }>
@@ -82,14 +80,6 @@ export function SlopeDiagram({
 
   const trees = useMemo(() => generateTrees(diagram.seed), [diagram.seed])
   const contours = useMemo(() => generateContours(), [])
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const listener = (e: MediaQueryListEvent) => setReducedMotion(e.matches)
-    mq.addEventListener('change', listener)
-    return () => mq.removeEventListener('change', listener)
-  }, [])
 
   const applyBoardT = useCallback(
     (t: number) => {
@@ -249,7 +239,12 @@ export function SlopeDiagram({
   const boardId = `board-${uid}`
 
   return (
-    <div className="map-card">
+    <div
+      className="map-card"
+      data-lesson={lessonId}
+      data-phase={String(activePhase.index)}
+      data-playing={String(playing)}
+    >
       <div className="terrain">
         <svg
           id={`diagram-svg-${lessonId}`}
@@ -467,8 +462,8 @@ export function SlopeDiagram({
 
       <details className="diagram-alt" id="diagram-text-alt">
         <summary>
-          <span>查看路线图文字说明</span>
-          {reducedMotion && <span className="badge badge-neutral">已启用减少动态效果</span>}
+          <span>文字说明</span>
+          {reducedMotion && <span className="badge badge-neutral">已减少动态</span>}
         </summary>
         <div className="diagram-alt-body">
           <p>

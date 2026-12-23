@@ -1,0 +1,216 @@
+/* Snow Card Page (STRICT >= 18px primary text & >= 48x48px touch targets!) */
+.snow-card-header {
+  position: relative;
+  isolation: isolate;
+  background: var(--blue);
+  padding: 28px 28px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.snow-card-header.is-paused {
+  background: #8a1515;
+}
+
+.snow-card-header.is-coach {
+  background: #134074;
+}
+
+.snow-card-eyebrow {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.92;
+  margin-bottom: 8px;
+}
+
+.snow-card-header h2,
+.snow-card-header h1 {
+  color: #ffffff;
+  font-size: clamp(25px, 3.8vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 90%;
+}
+
+.snow-card-watermark {
+  position: absolute;
+  right: -18px;
+  top: 0;
+  width: 140px;
+  height: 100%;
+  opacity: 0.16;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.snow-card-body {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.snow-field-title {
+  font-size: 15px;
+  font-weight: 720;
+  color: var(--quiet);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+/* Primary Snow Card body text strictly >= 18px everywhere */
+.snow-field-body {
+  font-size: 18px;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.snow-pause-box {
+  padding: 15px 17px;
+  border-left: 4px solid var(--orange);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 18px;
+  line-height: 1.62;
+}
+
+.snow-pause-box .snow-field-title {
+  color: var(--warn-ink);
+}
+
+.snow-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.snow-toolbar-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.snow-toolbar-save:hover:not(:disabled) {
+  background: var(--ice);
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+
+.snow-toolbar-save .ico {
+  width: 14px;
+  height: 14px;
+}
+
+.snow-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.snow-utility-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.terrain-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--snow);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 560;
+}
+
+.terrain-btn:hover {
+  background: var(--surface-tint);
+}
+
+.terrain-btn.is-marked {
+  background: var(--warn-bg);
+  border-color: var(--orange);
+  color: var(--warn-ink);
+  font-weight: 660;
+}
+
+.safety-foot {
+  margin-top: 16px;
+  color: var(--quiet);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.from-log-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 14px;
+  background: var(--ice);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.from-log-note .link-btn {
+  min-height: 36px;
+  padding: 2px 0;
+  font-size: 14px;
+}
+
+.snow-confirm-box {
+  background: var(--snow);
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 720px) {
+  .snow-card-header {
+    padding: 22px 20px;
+  }
+
+  .snow-card-header h2,
+  .snow-card-header h1 {
+    max-width: none;
+  }
+
+  .snow-card-body {
+    padding: 22px 20px 24px;
+  }
+
+  /* Keep Snow Card primary text strictly >= 18px on mobile! */
+  .snow-field-body,
+  .snow-pause-box {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 365px) {
+  .snow-card-body {
+    padding: 20px 16px 22px;
+  }
+
+  .snow-card-header {
+    padding: 20px 16px;
+  }
+}

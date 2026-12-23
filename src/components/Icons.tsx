@@ -173,33 +173,23 @@ export function Icon({ name, className = 'ico' }: { name: IconName; className?: 
 /**
  * Original vector schematic thumbnail for the built-in interactive explainer trigger row.
  */
-export function VideoThumbArt({ hasClip }: { hasClip: boolean }) {
+export function ExplainerThumbArt() {
   const gradId = `vtBg-${useId().replace(/:/g, '')}`
   return (
     <svg className="thumb-art" viewBox="0 0 160 100" aria-hidden="true">
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={hasClip ? '#102b43' : '#2c465c'} />
-          <stop offset="1" stopColor={hasClip ? '#1c4f82' : '#436078'} />
+          <stop offset="0" stopColor="#102b43" />
+          <stop offset="1" stopColor="#1c4f82" />
         </linearGradient>
       </defs>
       <rect width="160" height="100" fill={`url(#${gradId})`} />
       <path d="M0 78 Q42 64 82 72 T160 66 L160 100 L0 100 Z" fill="#ffffff" opacity="0.09" />
       <rect x="14" y="16" width="60" height="44" rx="5" fill="#ffffff" opacity="0.14" stroke="#9ce3ff" strokeOpacity="0.35" />
-      {hasClip ? (
-        <>
-          <path d="M34 22 C50 30 50 38 34 46 C22 52 24 56 34 58" fill="none" stroke="#9ce3ff" strokeWidth="2.4" strokeDasharray="3 3" strokeLinecap="round" />
-          <path d="M52 22 C66 28 66 42 52 46 C40 50 42 56 54 58" fill="none" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" />
-          <circle cx="118" cy="36" r="10" fill="#fc672b" opacity="0.88" />
-          <rect x="98" y="54" width="40" height="8" rx="4" fill="#ffffff" opacity="0.85" />
-        </>
-      ) : (
-        <>
-          <line x1="24" y1="30" x2="64" y2="30" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="24" y1="40" x2="54" y2="40" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="24" y1="50" x2="46" y2="50" stroke="#ffffff" strokeOpacity="0.28" strokeWidth="2.5" strokeLinecap="round" />
-        </>
-      )}
+      <path d="M34 22 C50 30 50 38 34 46 C22 52 24 56 34 58" fill="none" stroke="#9ce3ff" strokeWidth="2.4" strokeDasharray="3 3" strokeLinecap="round" />
+      <path d="M52 22 C66 28 66 42 52 46 C40 50 42 56 54 58" fill="none" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" />
+      <circle cx="118" cy="36" r="10" fill="#fc672b" opacity="0.88" />
+      <rect x="98" y="54" width="40" height="8" rx="4" fill="#ffffff" opacity="0.85" />
     </svg>
   )
 }

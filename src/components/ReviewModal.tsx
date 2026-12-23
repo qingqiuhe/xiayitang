@@ -28,8 +28,6 @@ export function ReviewModal({
     }
   }, [open, submissionToken])
 
-  if (!lesson) return null
-
   const handlePick = (resultId: string) => {
     if (lockedRef.current) return
     lockedRef.current = true
@@ -37,38 +35,45 @@ export function ReviewModal({
   }
 
   return (
-    <AppDialog open={open} title={lesson.reviewPrompt} onClose={onClose} id="review-modal">
-      <small>选最接近的一项，点一次即完成记录。只记录观察结果，不给技术打分。也可以关闭不保存。</small>
+    <AppDialog
+      open={open && Boolean(lesson)}
+      title={lesson?.reviewPrompt ?? ''}
+      onClose={onClose}
+      id="review-modal"
+    >
+      {open && lesson && (
+        <>
+          {terrainChangedPending && (
+            <div className="callout-info text-sm">
+              已标记换场地：本趟作为新场地第 1 次记录。
+            </div>
+          )}
 
-      {terrainChangedPending && (
-        <div className="callout-info" style={{ fontSize: 13 }}>
-          已标记“换了场地”：本趟将作为新起点的第 1 次记录，不与上一趟累计连续次数。
-        </div>
+          <div className="pick-list">
+            {lesson.rules.map((rule) => (
+              <button
+                key={rule.id}
+                type="button"
+                id={`review-pick-${rule.id}`}
+                className={`pick-btn${rule.kind === 'unsafe' ? ' is-unsafe' : ''}`}
+                onClick={() => handlePick(rule.id)}
+              >
+                <span className="pick-btn-text">
+                  <span>{rule.label}</span>
+                  {rule.sublabel && <span className="pick-btn-sub">{rule.sublabel}</span>}
+                </span>
+                <Icon name="next" />
+              </button>
+            ))}
+          </div>
+
+          <div className="row-end">
+            <button type="button" id="review-cancel-btn" className="link-btn" onClick={onClose}>
+              暂不记录
+            </button>
+          </div>
+        </>
       )}
-
-      <div className="pick-list">
-        {lesson.rules.map((rule) => (
-          <button
-            key={rule.id}
-            type="button"
-            id={`review-pick-${rule.id}`}
-            className={`pick-btn${rule.kind === 'unsafe' ? ' is-unsafe' : ''}`}
-            onClick={() => handlePick(rule.id)}
-          >
-            <span className="pick-btn-text">
-              <span>{rule.label}</span>
-              {rule.sublabel && <span className="pick-btn-sub">{rule.sublabel}</span>}
-            </span>
-            <Icon name="next" />
-          </button>
-        ))}
-      </div>
-
-      <div className="row" style={{ justifyContent: 'flex-end' }}>
-        <button type="button" id="review-cancel-btn" className="link-btn" onClick={onClose}>
-          先不保存，关闭
-        </button>
-      </div>
     </AppDialog>
   )
 }

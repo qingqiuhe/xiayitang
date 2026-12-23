@@ -30,10 +30,6 @@ function SafetyResumeBody({
         {safety.reason}
       </div>
 
-      <p>
-        请逐项主动确认以下三个条件。只有全部确认后，才会解除上雪练习暂停（历史记录仍会保留）。
-      </p>
-
       <div className="check-list">
         <label className="check-row">
           <input
@@ -44,7 +40,7 @@ function SafetyResumeBody({
           />
           <span>
             <strong>1. 场地适合：</strong>
-            当前位于熟悉、开放、压过雪、开阔且人少的缓坡，视线良好。
+            熟悉、开放、压过雪的开阔缓坡，视线良好。
           </span>
         </label>
 
@@ -57,7 +53,7 @@ function SafetyResumeBody({
           />
           <span>
             <strong>2. 能安全停住：</strong>
-            已在安全区域或现场教练确认下，能用前刃和后刃随时控制速度并安全停住。
+            已在安全区域或现场教练确认下，两侧都能随时控速停住。
           </span>
         </label>
 
@@ -69,7 +65,7 @@ function SafetyResumeBody({
             onChange={(e) => setCheckedPrereqs(e.target.checked)}
           />
           <span>
-            <strong>3. 符合课程前置条件（{targetLesson.shortTitle}）：</strong>
+            <strong>3. 符合前置条件（{targetLesson.shortTitle}）：</strong>
             {targetLesson.prereqShortHint}
           </span>
         </label>
@@ -83,14 +79,14 @@ function SafetyResumeBody({
           disabled={!allChecked}
           onClick={() => onConfirmResume(targetLesson.id)}
         >
-          <span>已全部确认，恢复查看雪场卡</span>
+          <span>恢复查看雪场卡</span>
           <Icon name="check" />
         </button>
         <button type="button" className="action secondary center" onClick={onClose}>
-          先保持暂停
+          保持暂停
         </button>
       </div>
-      <small>本应用不判断某条雪道此时是否安全，也不替代现场教练评估。</small>
+      <small>不替代现场教练与雪道安全判断。</small>
     </>
   )
 }
@@ -105,7 +101,7 @@ export function SafetyResumeModal({
   return (
     <AppDialog
       open={open}
-      title="恢复上雪练习前，请再次确认"
+      title="恢复练习前，请逐项确认"
       onClose={onClose}
       id="safety-resume-modal"
     >

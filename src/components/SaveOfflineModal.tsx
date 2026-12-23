@@ -60,7 +60,7 @@ function SaveOfflineBody({
   if (!estimate.cacheSupported) {
     return (
       <div className="callout-warn" role="status">
-        当前浏览器环境不支持离线缓存（需使用 HTTPS 或受支持的现代浏览器）。为避免误报，本课不会标记为“已离线保存”。
+        当前浏览器不支持离线缓存，本课不会标记为已离线保存。
       </div>
     )
   }
@@ -73,53 +73,56 @@ function SaveOfflineBody({
     <>
       {offlineVerified ? (
         <div className="callout-info" role="status" id="save-offline-offline-verified">
-          <div className="row" style={{ gap: 6, marginBottom: 4 }}>
+          <div className="row gap-xs mb-xs">
             <span className="badge badge-ok">
               <Icon name="check" />
-              离线副本可用
+              离线可用
             </span>
           </div>
-          当前处于离线状态，已验证本课离线副本可用；如需重新校验或更新请联网。
+          当前离线，已验证副本可用；如需更新请联网。
         </div>
       ) : (
         <>
           {offlineUnverified && (
             <div className="callout-warn" role="status" id="save-offline-offline-warn">
-              当前处于离线状态，请联网后再保存到雪场卡。
+              当前离线，请联网后再保存。
             </div>
           )}
           <div className="callout-info">
-            <strong>预计下载大小：{formatBytes(estimate.totalBytes)}</strong>
-            <div style={{ fontSize: 13, marginTop: 4, color: 'var(--quiet)' }}>
-              本课课程包约 {formatBytes(estimate.lessonBytes)}
+            <div className="dialog-kv">
+              <strong>预计下载</strong>
+              <span className="dialog-kv-val">{formatBytes(estimate.totalBytes)}</span>
+            </div>
+            <div className="text-muted mt-xs">
+              课程包 {formatBytes(estimate.lessonBytes)}
               {estimate.audioCount > 0
-                ? `（含 ${estimate.audioCount} 段讲解语音 ${formatBytes(estimate.audioBytes)}）`
+                ? `（含 ${estimate.audioCount} 段语音 ${formatBytes(estimate.audioBytes)}）`
                 : ''}
               {estimate.shellAlreadyCached
-                ? '（应用框架已缓存，无需重复下载）'
-                : ` + 应用框架约 ${formatBytes(estimate.shellBytes)}（仅首次）`}
+                ? ' · 应用框架已缓存'
+                : ` + 框架 ${formatBytes(estimate.shellBytes)}`}
             </div>
           </div>
         </>
       )}
 
-      <div className="dialog-topic">包含以下内容（断网后可读）</div>
+      <div className="dialog-topic">包含</div>
       <ul className="bullet-list">
         {estimate.includes.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
 
-      <div className="dialog-topic">不包含以下媒体</div>
-      <ul className="bullet-list" style={{ color: 'var(--quiet)' }}>
+      <div className="dialog-topic">不含</div>
+      <ul className="bullet-list text-quiet">
         {estimate.excludes.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
 
       {!hasSeenLossNotice && (
-        <div className="callout-warn" style={{ fontSize: 13 }}>
-          提示：清理浏览器缓存、切换隐私模式或更换设备可能导致离线副本或练习记录丢失。练习记录与教材缓存分开管理，清除缓存不会删除记录。
+        <div className="callout-warn text-muted">
+          清理浏览器缓存、隐私模式或换设备可能清除离线副本；练习记录独立存储。
         </div>
       )}
 
@@ -139,14 +142,14 @@ function SaveOfflineBody({
         >
           <span>
             {offlineVerified
-              ? '当前离线 · 已有可用副本'
+              ? '已有可用副本'
               : offlineUnverified
-                ? '当前离线 · 请联网保存'
+                ? '联网后保存'
                 : saving
-                  ? '正在下载并校验读取…'
+                  ? '正在保存并校验…'
                   : estimate.isUpdate
-                    ? '校验并更新离线副本'
-                    : '确认保存并校验'}
+                    ? '更新'
+                    : '保存'}
           </span>
           <Icon name={offlineVerified ? 'check' : !isOnline ? 'offline' : saving ? 'refresh' : 'download'} />
         </button>
@@ -156,10 +159,9 @@ function SaveOfflineBody({
           disabled={saving}
           onClick={onClose}
         >
-          {isOnline ? '暂不保存' : '关闭'}
+          取消
         </button>
       </div>
-      <small>下载完成后会自动读回校验必需资源，确认可读后才会显示“已离线保存”。</small>
     </>
   )
 }
@@ -178,7 +180,7 @@ export function SaveOfflineModal({
   const isUpdate = Boolean(item && currentStatus?.verified && currentStatus.updateAvailable)
   const title = item
     ? isUpdate
-      ? `更新离线课程：${item.shortTitle}`
+      ? `更新离线副本：${item.shortTitle}`
       : `保存到雪场卡：${item.shortTitle}`
     : ''
 

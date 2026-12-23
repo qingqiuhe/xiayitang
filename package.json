@@ -8,9 +8,11 @@
     "build:audio": "node scripts/generate-audio.mjs",
     "build:lessons": "node scripts/build-lessons.ts",
     "build": "npm run build:lessons && tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
     "lint": "oxlint",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "test": "vitest run",
+    "check": "npm run build:lessons && npm run typecheck && npm run lint && npm run test",
     "audit:bundle": "node scripts/audit-bundle.mjs"
   },
   "dependencies": {

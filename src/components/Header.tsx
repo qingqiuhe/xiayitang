@@ -18,7 +18,11 @@ const NAV_ITEMS: ReadonlyArray<{ route: PageRoute; label: string; mobileLabel: s
 export function Header({ route, onNavigate, isOnline, isPaused }: HeaderProps) {
   return (
     <>
-      <header className="site-header">
+      <header
+        className="site-header"
+        data-online={String(isOnline)}
+        data-paused={String(isPaused)}
+      >
         <div className="wrap header-inner">
           <button
             type="button"
@@ -29,7 +33,6 @@ export function Header({ route, onNavigate, isOnline, isPaused }: HeaderProps) {
           >
             <BrandLogo />
             <span className="brand-name">下一趟</span>
-            <span className="brand-sub">单板练习册</span>
           </button>
 
           <div className="header-right">

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Icon, VideoThumbArt } from '../components/Icons.tsx'
+import { ExplainerThumbArt, Icon } from '../components/Icons.tsx'
 import { SlopeDiagram, type SlopeDiagramHandle } from '../components/SlopeDiagram.tsx'
 import { TEXTBOOKS } from '../data/textbooks.ts'
 import { formatBytes } from '../engine/offline.ts'
@@ -69,7 +69,7 @@ export function LessonPage({
 
   if (loading && !lesson) {
     return (
-      <section id="page-learn" className="wrap single">
+      <section id="page-learn" className="wrap single" data-lesson={catalogItem.id}>
         <div className="card offline-empty">
           <h1>{catalogItem.shortTitle}</h1>
           <p>正在加载课程包…</p>
@@ -80,8 +80,8 @@ export function LessonPage({
 
   if (!lesson || loadError) {
     return (
-      <section id="page-learn" className="wrap single">
-        <div className="trail" style={{ marginBottom: 14 }}>
+      <section id="page-learn" className="wrap single" data-lesson={catalogItem.id}>
+        <div className="trail mb-md">
           <button type="button" className="trail-btn" onClick={onBackHome}>
             <Icon name="slope" />
             <span>首页</span>
@@ -93,22 +93,22 @@ export function LessonPage({
           <div className="row">
             <span className="badge badge-warn">
               <Icon name="offline" />
-              未离线保存
+              未离线
             </span>
           </div>
           <h1>{catalogItem.shortTitle}</h1>
-          <p>{loadError ?? '当前无法加载这节课。请联网后打开并点击“保存到雪场卡”。'}</p>
+          <p>{loadError ?? '联网打开并保存后即可离线阅读。'}</p>
           <div className="callout-info">
             <strong>课前条件：</strong>
             {catalogItem.prerequisites}
           </div>
           <div className="mgmt-buttons">
             <button type="button" className="action compact" onClick={onRetryLoad}>
-              <span>重新尝试加载</span>
+              <span>重新加载</span>
               <Icon name="refresh" />
             </button>
             <button type="button" className="action secondary compact" onClick={onBackHome}>
-              返回首页查看已保存课程
+              返回首页
             </button>
           </div>
         </div>
@@ -117,9 +117,18 @@ export function LessonPage({
   }
 
   const safePhase = lesson.diagram.phases[phaseIndex] ?? lesson.diagram.phases[lesson.diagram.defaultPhase]
+  const isCoachOnly = lesson.practiceMode === 'preview_and_coach'
 
   return (
-    <section id="page-learn" className="wrap">
+    <section
+      id="page-learn"
+      className="wrap"
+      data-lesson={lesson.id}
+      data-source={loadSource ?? 'unknown'}
+      data-offline-saved={String(saved)}
+      data-coach-only={String(isCoachOnly)}
+      data-paused={String(safety.paused)}
+    >
       <div className="lesson-head-row">
         <nav className="trail" aria-label="当前位置">
           <button type="button" className="trail-btn" onClick={onBackHome}>
@@ -130,39 +139,36 @@ export function LessonPage({
           <span className="trail-muted">{lesson.shortTitle}</span>
         </nav>
 
-        <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
-          {lesson.practiceMode === 'preview_and_coach' && (
-            <span className="badge badge-warn">仅作预习及教练指导复习</span>
+        <div className="row row-wrap gap-xs">
+          {isCoachOnly && (
+            <span className="badge badge-warn">预习 · 教练指导</span>
           )}
           {saved ? (
             <span className="badge badge-ok" id="lesson-offline-badge">
               <Icon name="check" />
-              已离线保存
+              已离线
             </span>
-          ) : (
+          ) : !isOnline ? (
             <span className="badge badge-neutral" id="lesson-offline-badge">
-              {isOnline ? '未离线保存' : '需联网'}
+              需联网
             </span>
-          )}
-          {loadSource === 'cache' && (
-            <span className="badge badge-info">正从离线副本读取</span>
-          )}
+          ) : null}
         </div>
       </div>
 
       <h1 id="lesson-title">{lesson.title}</h1>
 
       {safety.paused && (
-        <div className="callout-danger" style={{ marginBottom: 22 }} id="lesson-pause-notice">
+        <div className="callout-danger mb-md" id="lesson-pause-notice">
           <strong>当前处于安全暂停状态：</strong>
-          {safety.reason} 你仍可以浏览本课讲解、路线图和教材依据，但需先确认恢复条件才能进入上雪练习。
+          {safety.reason} 可浏览讲解与教材，确认恢复条件后方可上雪练习。
         </div>
       )}
 
       {withdrawn && (
-        <div className="callout-danger" style={{ marginBottom: 22 }}>
+        <div className="callout-danger mb-md">
           <strong>本课已撤回：</strong>
-          {lesson.publish.withdrawnReason ?? catalogItem.withdrawnReason ?? '教研已暂时停用本课的上雪练习入口，你的历史记录仍会保留。'}
+          {lesson.publish.withdrawnReason ?? catalogItem.withdrawnReason ?? '教研已停用本课的上雪练习入口，历史记录仍会保留。'}
         </div>
       )}
 
@@ -196,17 +202,16 @@ export function LessonPage({
             onClick={handleOpenExplainer}
           >
             <span className="clip-thumb" aria-hidden="true">
-              <VideoThumbArt hasClip />
+              <ExplainerThumbArt />
               <span className="clip-play-dot">
                 <Icon name="play" />
               </span>
             </span>
             <span className="clip-meta">
-              <small>{lesson.explainer.eyebrow}</small>
               <span className="clip-title">{lesson.explainer.title}</span>
               <span className="clip-time">
                 <span className="mono">{lesson.explainer.durationLabel}</span>
-                <span className="badge badge-ok">点开即播 · 离线</span>
+                <span>· 动画与语音拆解</span>
               </span>
             </span>
             <Icon name="next" className="ico clip-chevron" />
@@ -223,10 +228,10 @@ export function LessonPage({
                 {withdrawn
                   ? '查看撤回说明'
                   : safety.paused
-                    ? '查看暂停与恢复条件'
-                    : lesson.practiceMode === 'preview_and_coach'
-                      ? '打开预习雪场卡'
-                      : '打开雪场练习卡'}
+                    ? '查看恢复条件'
+                    : isCoachOnly
+                      ? '打开预习卡'
+                      : '打开雪场卡'}
               </span>
               <Icon name="arrow" />
             </button>
@@ -241,24 +246,21 @@ export function LessonPage({
               <Icon name={saved && !offlineStatus.updateAvailable ? 'check' : 'download'} />
               <span>
                 {offlineStatus.updateAvailable
-                  ? `更新离线副本（v${offlineStatus.latestVersion}）`
+                  ? `更新离线副本 · v${offlineStatus.latestVersion}`
                   : saved
-                    ? `已离线保存（约 ${formatBytes(offlineStatus.bytes ?? catalogItem.bytes)}）`
+                    ? `已离线 · ${formatBytes(offlineStatus.bytes ?? catalogItem.bytes)}`
                     : !isOnline
-                      ? '联网后可保存到雪场卡'
-                      : '保存到雪场卡（离线可用）'}
+                      ? '联网后保存'
+                      : '保存到雪场卡'}
               </span>
             </button>
-
-            <span className="hint">{lesson.prereqShortHint}</span>
           </div>
         </div>
       </div>
 
       <section className="refs-section" aria-labelledby="refs-heading">
-        <div className="space refs-head" style={{ flexWrap: 'wrap' }}>
+        <div className="refs-head">
           <h2 id="refs-heading">这趟为什么这样练</h2>
-          <small>CASI 教材对照</small>
         </div>
         <div className="refs-grid">
           {lesson.references.map((ref, idx) => {
@@ -285,9 +287,6 @@ export function LessonPage({
             )
           })}
         </div>
-        <p className="fine">
-          练习卡、路线图与动态拆解均为自学整理。动态拆解、教材要点和个人复盘分别标注，离线即可完整使用。
-        </p>
       </section>
 
       <details className="meta-details" id="lesson-prereqs-details">
@@ -295,14 +294,14 @@ export function LessonPage({
           <span>课前条件与退回路径</span>
           <Icon name="next" />
         </summary>
-        <div className="stack-sm" style={{ padding: '6px 0 14px', borderTop: '1px solid var(--surface-tint)' }}>
-          <p style={{ fontSize: 14, lineHeight: 1.65 }}>{lesson.prerequisites}</p>
+        <div className="meta-details-body">
+          <p className="text-sm">{lesson.prerequisites}</p>
           <ul className="bullet-list">
             {lesson.prerequisiteItems.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p style={{ fontSize: 13, color: 'var(--quiet)' }}>
+          <p className="text-muted">
             <strong>若暂未满足：</strong>
             {lesson.fallbackHint}
           </p>

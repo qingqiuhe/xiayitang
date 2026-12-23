@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ConfirmClearModal } from './components/ConfirmClearModal.tsx'
+import { ExplainerModal } from './components/ExplainerModal.tsx'
 import { Header } from './components/Header.tsx'
 import { OnboardingModal } from './components/OnboardingModal.tsx'
 import { ReferenceModal } from './components/ReferenceModal.tsx'
@@ -7,16 +8,6 @@ import { ReviewModal } from './components/ReviewModal.tsx'
 import { SafetyResumeModal } from './components/SafetyResumeModal.tsx'
 import { SaveOfflineModal } from './components/SaveOfflineModal.tsx'
 import { Toast, type ToastMessage } from './components/Toast.tsx'
-import { ExplainerModal } from './components/ExplainerModal.tsx'
-import { BUNDLED_CATALOG } from './data/catalog.generated.ts'
-import {
-  clearAllLessonCaches,
-  fetchLatestCatalog,
-  loadLessonPack,
-  reconcileOfflineLessons,
-  removeLessonOffline,
-  saveLessonOffline,
-} from './engine/offline.ts'
 import {
   computeSafetyStatus,
   evaluateAndCreateLog,
@@ -33,114 +24,37 @@ import {
   savePrefs,
   type ImportParseResult,
 } from './engine/storage.ts'
+import { useHashRoute } from './hooks/useHashRoute.ts'
+import { useLessonPack } from './hooks/useLessonPack.ts'
+import { useOfflineState } from './hooks/useOfflineState.ts'
 import { HomePage } from './pages/HomePage.tsx'
 import { LessonPage } from './pages/LessonPage.tsx'
 import { LogPage } from './pages/LogPage.tsx'
 import { SnowCardPage } from './pages/SnowCardPage.tsx'
-import {
-  PUBLISHED_LESSON_IDS,
-  type LessonCatalog,
-  type LessonCatalogItem,
-  type LessonId,
-  type LessonPack,
-  type OfflineLessonStatus,
-  type OnboardingLinkAnswer,
-  type OnboardingStopAnswer,
-  type PageRoute,
-  type PracticeLog,
-  type UserPrefs,
+import type {
+  LessonId,
+  OnboardingLinkAnswer,
+  OnboardingStopAnswer,
+  PageRoute,
+  PracticeLog,
+  UserPrefs,
 } from './types/domain.ts'
-
-function isPublishedId(val: string | undefined): val is LessonId {
-  return Boolean(val && (PUBLISHED_LESSON_IDS as readonly string[]).includes(val))
-}
-
-function parseHash(fallbackLesson: LessonId): { route: PageRoute; lessonId: LessonId } {
-  if (typeof window === 'undefined') return { route: 'home', lessonId: fallbackLesson }
-  const raw = window.location.hash.replace(/^#\/?/, '').trim()
-  if (!raw) return { route: 'home', lessonId: fallbackLesson }
-  const [seg, id] = raw.split('/')
-  if (seg === 'learn') {
-    return { route: 'learn', lessonId: isPublishedId(id) ? id : fallbackLesson }
-  }
-  if (seg === 'snow') {
-    return { route: 'snow', lessonId: isPublishedId(id) ? id : fallbackLesson }
-  }
-  if (seg === 'log') {
-    return { route: 'log', lessonId: fallbackLesson }
-  }
-  return { route: 'home', lessonId: fallbackLesson }
-}
-
-function buildHash(route: PageRoute, lessonId: LessonId): string {
-  if (route === 'home') return '#/'
-  if (route === 'log') return '#/log'
-  return `#/${route}/${lessonId}`
-}
-
-function createInitialOfflineMap(catalog: LessonCatalog): Record<LessonId, OfflineLessonStatus> {
-  const map = {} as Record<LessonId, OfflineLessonStatus>
-  for (const item of catalog.lessons) {
-    map[item.id] = {
-      lessonId: item.id,
-      verified: false,
-      version: null,
-      bytes: null,
-      savedAt: null,
-      updateAvailable: false,
-      latestVersion: item.version,
-      withdrawn: item.withdrawn,
-      withdrawnReason: item.withdrawnReason,
-    }
-  }
-  return map
-}
 
 export function App() {
   const initialState = useMemo(() => loadAppState(), [])
 
-  const [catalog, setCatalog] = useState<LessonCatalog>(BUNDLED_CATALOG)
   const [logs, setLogs] = useState<PracticeLog[]>(initialState.logs)
   const [prefs, setPrefs] = useState<UserPrefs>(initialState.prefs)
   const [clearedUnsafeIds, setClearedUnsafeIds] = useState<string[]>(initialState.clearedUnsafeIds)
   const [storageWritable, setStorageWritable] = useState<boolean>(initialState.storageWritable)
   const [storageError, setStorageError] = useState<string | null>(initialState.storageError)
-  const [isOnline, setIsOnline] = useState<boolean>(() =>
-    typeof navigator === 'undefined' ? true : navigator.onLine,
-  )
-  const [offlineMap, setOfflineMap] = useState<Record<LessonId, OfflineLessonStatus>>(() =>
-    createInitialOfflineMap(BUNDLED_CATALOG),
-  )
-
-  const initialNav = useMemo(
-    () => parseHash(initialState.prefs.lastLessonId),
-    [initialState.prefs.lastLessonId],
-  )
-  const [route, setRoute] = useState<PageRoute>(initialNav.route)
-  const [activeLessonId, setActiveLessonId] = useState<LessonId>(initialNav.lessonId)
-
-  // Loaded lesson pack for learn/snow views (not blindly cached in memory when offline)
-  const [loadState, setLoadState] = useState<{
-    forKey: string | null
-    lesson: LessonPack | null
-    error: string | null
-    source: 'network' | 'cache' | null
-  }>({ forKey: null, lesson: null, error: null, source: null })
   const [loadNonce, setLoadNonce] = useState(0)
-  const pendingRefIndexRef = useRef<number | null>(null)
 
-  // Modals & transient UI state
-  const [onboardingOpen, setOnboardingOpen] = useState<boolean>(
-    () => !initialState.prefs.onboarding.completed && initialNav.route === 'home',
-  )
   const [explainerOpen, setExplainerOpen] = useState(false)
   const [refIndexOpen, setRefIndexOpen] = useState<number | null>(null)
   const [reviewOpen, setReviewOpen] = useState(false)
   const [reviewToken, setReviewToken] = useState('')
   const [safetyResumeLessonId, setSafetyResumeLessonId] = useState<LessonId | null>(null)
-  const [saveOfflineItem, setSaveOfflineItem] = useState<LessonCatalogItem | null>(null)
-  const [savingOffline, setSavingOffline] = useState(false)
-  const [saveOfflineError, setSaveOfflineError] = useState<string | null>(null)
   const [clearModalOpen, setClearModalOpen] = useState(false)
   const [toast, setToast] = useState<ToastMessage | null>(() =>
     initialState.recoveredFromCorruption
@@ -163,20 +77,7 @@ export function App() {
     [],
   )
 
-  const safety = useMemo(
-    () => computeSafetyStatus(logs, prefs.safetyRecovery, clearedUnsafeIds),
-    [logs, prefs.safetyRecovery, clearedUnsafeIds],
-  )
-  const latestLog = useMemo(() => getLatestLog(logs), [logs])
-
-  const catalogById = useMemo(
-    () => new Map<LessonId, LessonCatalogItem>(catalog.lessons.map((l) => [l.id, l])),
-    [catalog],
-  )
-  const activeCatalogItem = catalogById.get(activeLessonId) ?? catalog.lessons[0]
-
   const prefsRef = useRef<UserPrefs>(prefs)
-
   const persistPrefs = useCallback((nextOrUpdater: UserPrefs | ((prev: UserPrefs) => UserPrefs)) => {
     const next = typeof nextOrUpdater === 'function' ? nextOrUpdater(prefsRef.current) : nextOrUpdater
     prefsRef.current = next
@@ -215,107 +116,90 @@ export function App() {
     return res
   }, [])
 
-  // Reconcile offline caches and fetch latest catalog on mount / reconnect / tab focus
-  const refreshCatalogAndCache = useCallback(async (announce = false) => {
-    const latestCatalog = await fetchLatestCatalog()
-    setCatalog(latestCatalog)
-    const reconciled = await reconcileOfflineLessons(latestCatalog)
-    setOfflineMap(reconciled)
-    if (announce) {
-      const count = PUBLISHED_LESSON_IDS.filter((id) => reconciled[id]?.verified).length
-      showToast(`已重新核对离线缓存：当前 ${count} 节课离线可用。`)
-    }
-  }, [showToast])
-
-  useEffect(() => {
-    let cancelled = false
-    ;(async () => {
-      const latestCatalog = await fetchLatestCatalog()
-      if (cancelled) return
-      setCatalog(latestCatalog)
-      const reconciled = await reconcileOfflineLessons(latestCatalog)
-      if (cancelled) return
-      setOfflineMap(reconciled)
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  useEffect(() => {
-    const onOnline = () => {
-      setIsOnline(true)
-      void refreshCatalogAndCache(false)
-      setLoadNonce((n) => n + 1)
-    }
-    const onOffline = () => {
-      setIsOnline(false)
-      setLoadNonce((n) => n + 1)
-    }
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') {
-        void refreshCatalogAndCache(false)
-      }
-    }
-    window.addEventListener('online', onOnline)
-    window.addEventListener('offline', onOffline)
-    document.addEventListener('visibilitychange', onVisible)
-    return () => {
-      window.removeEventListener('online', onOnline)
-      window.removeEventListener('offline', onOffline)
-      document.removeEventListener('visibilitychange', onVisible)
-    }
-  }, [refreshCatalogAndCache])
-
-  // Sync hash changes (browser back/forward or manual hash edits)
-  useEffect(() => {
-    const onHashChange = () => {
-      const parsed = parseHash(prefs.lastLessonId)
-      pendingRefIndexRef.current = null
-      setRoute(parsed.route)
-      setActiveLessonId(parsed.lessonId)
+  const pendingRefIndexRef = useRef<number | null>(null)
+  const handleHashNavigate = useCallback(
+    (parsed: { route: PageRoute; lessonId: LessonId; refIndex: number | null }) => {
+      pendingRefIndexRef.current = parsed.refIndex
       setExplainerOpen(false)
       setRefIndexOpen(null)
       setReviewOpen(false)
-    }
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [prefs.lastLessonId])
+    },
+    [],
+  )
 
-  const requestKey = `${activeLessonId}:${isOnline ? 1 : 0}:${loadNonce}`
-  const loadedLesson = loadState.lesson
-  const lessonLoading = (route === 'learn' || route === 'snow') && loadState.forKey !== requestKey
-  const lessonLoadError = loadState.forKey === requestKey ? loadState.error : null
-  const lessonLoadSource = loadState.lesson?.id === activeLessonId ? loadState.source : null
+  const { initialRoute, initialRefIndex, route, activeLessonId, syncHash } = useHashRoute(
+    prefs.lastLessonId,
+    handleHashNavigate,
+  )
 
-  // Load lesson JSON pack whenever entering learn/snow or connectivity changes
+  // Seed pendingRefIndex once for deep-links like #/learn/D2?ref=1
+  const seededInitialRef = useRef(false)
   useEffect(() => {
-    if (route !== 'learn' && route !== 'snow') return
-    let cancelled = false
-
-    loadLessonPack(activeLessonId, isOnline).then((res) => {
-      if (cancelled) return
-      if (res.status === 'ok') {
-        setLoadState({ forKey: requestKey, lesson: res.lesson, error: null, source: res.source })
-        if (route === 'learn' && pendingRefIndexRef.current !== null) {
-          const idx = pendingRefIndexRef.current
-          pendingRefIndexRef.current = null
-          if (res.lesson.references[idx]) {
-            setRefIndexOpen(idx)
-          }
-        }
-      } else {
-        setLoadState({ forKey: requestKey, lesson: null, error: res.reason, source: null })
-        pendingRefIndexRef.current = null
+    if (!seededInitialRef.current) {
+      seededInitialRef.current = true
+      if (initialRefIndex !== null) {
+        pendingRefIndexRef.current = initialRefIndex
       }
-    })
-
-    return () => {
-      cancelled = true
     }
-  }, [route, activeLessonId, isOnline, loadNonce, requestKey])
+  }, [initialRefIndex])
 
-  // Update document title for SEO & accessibility
+  const [onboardingOpen, setOnboardingOpen] = useState<boolean>(
+    () => !initialState.prefs.onboarding.completed && initialRoute === 'home',
+  )
+
+  const retryLoad = useCallback(() => {
+    setLoadNonce((n) => n + 1)
+  }, [])
+
+  const markSaveLossNoticeSeen = useCallback(() => {
+    if (!prefsRef.current.hasSeenSaveLossNotice) {
+      persistPrefs((prev) => ({ ...prev, hasSeenSaveLossNotice: true }))
+    }
+  }, [persistPrefs])
+
+  const {
+    catalog,
+    catalogById,
+    isOnline,
+    offlineMap,
+    savedLessonCount,
+    saveOfflineItem,
+    savingOffline,
+    saveOfflineError,
+    refreshCatalogAndCache,
+    openSaveOffline,
+    closeSaveOffline,
+    handleConfirmSaveOffline,
+    handleRemoveOffline,
+    clearAndReconcileCaches,
+  } = useOfflineState({
+    onShowToast: showToast,
+    onConnectivityChange: retryLoad,
+    onMarkSaveLossNoticeSeen: markSaveLossNoticeSeen,
+  })
+
+  const {
+    loadedLesson,
+    lessonLoading,
+    lessonLoadError,
+    lessonLoadSource,
+    resetLoadState,
+  } = useLessonPack({
+    route,
+    activeLessonId,
+    isOnline,
+    loadNonce,
+    pendingRefIndexRef,
+    onResolveRefIndex: setRefIndexOpen,
+  })
+
+  const safety = useMemo(
+    () => computeSafetyStatus(logs, prefs.safetyRecovery, clearedUnsafeIds),
+    [logs, prefs.safetyRecovery, clearedUnsafeIds],
+  )
+  const latestLog = useMemo(() => getLatestLog(logs), [logs])
+  const activeCatalogItem = catalogById.get(activeLessonId) ?? catalog.lessons[0]
+
   useEffect(() => {
     if (route === 'home') {
       document.title = '下一趟 · 单板练习册'
@@ -334,43 +218,32 @@ export function App() {
       setExplainerOpen(false)
       setRefIndexOpen(null)
       setReviewOpen(false)
-      setRoute(nextRoute)
-      if (targetLesson !== activeLessonId) {
-        setActiveLessonId(targetLesson)
-      }
-      if ((nextRoute === 'learn' || nextRoute === 'snow') && targetLesson !== prefs.lastLessonId) {
-        persistPrefs({ ...prefs, lastLessonId: targetLesson })
-      }
-      const nextHash = buildHash(nextRoute, targetLesson)
-      if (window.location.hash !== nextHash) {
-        window.location.hash = nextHash
+      syncHash(nextRoute, targetLesson)
+      if ((nextRoute === 'learn' || nextRoute === 'snow') && targetLesson !== prefsRef.current.lastLessonId) {
+        persistPrefs((prev) => ({ ...prev, lastLessonId: targetLesson }))
       }
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     },
-    [activeLessonId, prefs, persistPrefs],
+    [activeLessonId, syncHash, persistPrefs],
   )
 
   const handleOpenLesson = useCallback(
     (id: LessonId, openRef?: number) => {
-      if (typeof openRef === 'number') {
-        pendingRefIndexRef.current = openRef
-      } else {
-        pendingRefIndexRef.current = null
-      }
+      pendingRefIndexRef.current = typeof openRef === 'number' ? openRef : null
       navigate('learn', id)
       if (
         typeof openRef === 'number' &&
         route === 'learn' &&
         activeLessonId === id &&
-        loadState.lesson?.id === id
+        loadedLesson?.id === id
       ) {
         pendingRefIndexRef.current = null
-        if (loadState.lesson.references[openRef]) {
+        if (loadedLesson.references[openRef]) {
           setRefIndexOpen(openRef)
         }
       }
     },
-    [navigate, route, activeLessonId, loadState.lesson],
+    [navigate, route, activeLessonId, loadedLesson],
   )
 
   const handleOpenSnow = useCallback(
@@ -395,29 +268,29 @@ export function App() {
 
   const handleOnboardingComplete = (canStop: OnboardingStopAnswer, canLinkTurns: OnboardingLinkAnswer) => {
     setOnboardingOpen(false)
-    persistPrefs({
-      ...prefs,
+    persistPrefs((prev) => ({
+      ...prev,
       onboarding: {
         completed: true,
         canStop,
         canLinkTurns,
         updatedAt: Date.now(),
       },
-    })
+    }))
   }
 
   const handleOnboardingSkip = () => {
     setOnboardingOpen(false)
-    if (!prefs.onboarding.completed) {
-      persistPrefs({
-        ...prefs,
+    if (!prefsRef.current.onboarding.completed) {
+      persistPrefs((prev) => ({
+        ...prev,
         onboarding: {
           completed: true,
           canStop: 'skipped',
           canLinkTurns: 'skipped',
           updatedAt: Date.now(),
         },
-      })
+      }))
     }
   }
 
@@ -442,18 +315,19 @@ export function App() {
       submissionToken: token,
     })
     setReviewOpen(false)
-    if (!created) return // duplicate rapid click ignored
+    if (!created) return
 
     const nextLogs = [created, ...logs]
     const logsRes = persistLogs(nextLogs)
 
-    const nextPrefs: UserPrefs = {
-      ...prefs,
+    const shouldShowNotice = !prefs.hasSeenSaveLossNotice && nextLogs.length === 1 && created.resultKind !== 'unsafe'
+    persistPrefs((prev) => ({
+      ...prev,
       terrainChangedPending: false,
       declinedTargetLogId: null,
       lastLessonId: loadedLesson.id,
-    }
-    persistPrefs(nextPrefs)
+      ...(shouldShowNotice ? { hasSeenSaveLossNotice: true } : {}),
+    }))
 
     navigate('log')
 
@@ -461,8 +335,7 @@ export function App() {
       showToast('本地存储写入失败：本次建议仅当前页面可见，离开后可能丢失。', 'warn')
     } else if (created.resultKind === 'unsafe') {
       showToast('已记录“没把握随时停住”，已暂停所有上雪推荐。', 'warn')
-    } else if (!prefs.hasSeenSaveLossNotice && nextLogs.length === 1) {
-      persistPrefs({ ...nextPrefs, hasSeenSaveLossNotice: true })
+    } else if (shouldShowNotice) {
       showToast('已记录到本机浏览器。清理存储或换设备可能丢失，可在下方导出备份。')
     } else {
       showToast('已记录本趟观察，并生成下一趟建议。')
@@ -474,19 +347,12 @@ export function App() {
     const [removed, ...rest] = logs
     const res = persistLogs(rest)
 
-    // If the undone entry was referenced by safetyRecovery, drop that stale recovery pointer
-    let nextPrefs = prefs
-    if (prefs.safetyRecovery?.afterLogId === removed.id) {
-      nextPrefs = { ...nextPrefs, safetyRecovery: null }
-    }
-    if (prefs.declinedTargetLogId === removed.id) {
-      nextPrefs = { ...nextPrefs, declinedTargetLogId: null }
-    }
-    if (removed.terrainChanged) {
-      nextPrefs = { ...nextPrefs, terrainChangedPending: true }
-    }
-    if (nextPrefs !== prefs) {
-      persistPrefs(nextPrefs)
+    const patch: Partial<UserPrefs> = {}
+    if (prefs.safetyRecovery?.afterLogId === removed.id) patch.safetyRecovery = null
+    if (prefs.declinedTargetLogId === removed.id) patch.declinedTargetLogId = null
+    if (removed.terrainChanged) patch.terrainChangedPending = true
+    if (Object.keys(patch).length > 0) {
+      persistPrefs((prev) => ({ ...prev, ...patch }))
     }
 
     if (!res.ok) {
@@ -512,11 +378,11 @@ export function App() {
       ? clearedUnsafeIds
       : [...clearedUnsafeIds, trigger.id]
     persistClearedUnsafe(nextCleared)
-    const res = persistPrefs({
-      ...prefs,
+    const res = persistPrefs((prev) => ({
+      ...prev,
       safetyRecovery: record,
       terrainChangedPending: false,
-    })
+    }))
     if (!res.ok) {
       showToast('恢复确认未能写入本地存储，刷新后将重新显示暂停状态。', 'warn')
     } else {
@@ -525,63 +391,33 @@ export function App() {
   }
 
   const handleConfirmTerrain = (lessonId: LessonId, dateStr: string) => {
-    persistPrefs({
-      ...prefs,
+    persistPrefs((prev) => ({
+      ...prev,
       confirmedTerrainLessons: {
-        ...prefs.confirmedTerrainLessons,
+        ...prev.confirmedTerrainLessons,
         [lessonId]: dateStr,
       },
-    })
+    }))
   }
 
   const handleToggleTerrainChanged = () => {
     const next = !prefs.terrainChangedPending
-    const nextConfirmed = { ...prefs.confirmedTerrainLessons }
-    if (next) {
-      delete nextConfirmed[activeLessonId]
-    }
-    persistPrefs({
-      ...prefs,
-      terrainChangedPending: next,
-      confirmedTerrainLessons: nextConfirmed,
+    persistPrefs((prev) => {
+      const nextConfirmed = { ...prev.confirmedTerrainLessons }
+      if (next) delete nextConfirmed[activeLessonId]
+      return {
+        ...prev,
+        terrainChangedPending: next,
+        confirmedTerrainLessons: nextConfirmed,
+      }
     })
     showToast(next ? '已标记“换了场地”：本趟复盘将重新计数。' : '已取消“换了场地”标记。')
   }
 
   const handleDeclineProgression = (logId: string, stayLessonId: LessonId) => {
-    persistPrefs({ ...prefs, declinedTargetLogId: logId })
+    persistPrefs((prev) => ({ ...prev, declinedTargetLogId: logId }))
     navigate('snow', stayLessonId)
     showToast('好的，先留在当前课继续巩固。')
-  }
-
-  const handleOpenSaveOffline = (item: LessonCatalogItem) => {
-    setSaveOfflineError(null)
-    setSaveOfflineItem(item)
-  }
-
-  const handleConfirmSaveOffline = async (item: LessonCatalogItem) => {
-    setSavingOffline(true)
-    setSaveOfflineError(null)
-    const result = await saveLessonOffline(item.id, item)
-    setSavingOffline(false)
-    if (!result.ok || !result.status) {
-      setSaveOfflineError(result.error ?? '离线保存失败。')
-      return
-    }
-    setOfflineMap((prev) => ({ ...prev, [item.id]: result.status! }))
-    if (!prefs.hasSeenSaveLossNotice) {
-      persistPrefs({ ...prefs, hasSeenSaveLossNotice: true })
-    }
-    setSaveOfflineItem(null)
-    showToast(`《${item.shortTitle}》已通过读回校验，现可离线打开。`)
-  }
-
-  const handleRemoveOffline = async (id: LessonId) => {
-    await removeLessonOffline(id)
-    const reconciled = await reconcileOfflineLessons(catalog)
-    setOfflineMap(reconciled)
-    setLoadNonce((n) => n + 1)
-    showToast(`已移除 ${id} 的离线缓存副本（练习记录未受影响）。`)
   }
 
   const handleImportLogs = (
@@ -606,7 +442,7 @@ export function App() {
 
     const res = persistLogs(nextLogs)
     persistClearedUnsafe(nextCleared)
-    persistPrefs({ ...prefs, safetyRecovery: nextRecovery })
+    persistPrefs((prev) => ({ ...prev, safetyRecovery: nextRecovery }))
     if (!res.ok) {
       showToast('导入未能写入本地存储，刷新后可能丢失。', 'warn')
     } else {
@@ -617,19 +453,14 @@ export function App() {
   const handleConfirmClearAll = async () => {
     setClearModalOpen(false)
     clearAllLocalRecordsAndPrefs()
-    await clearAllLessonCaches()
     const freshPrefs = createDefaultPrefs()
     prefsRef.current = freshPrefs
-    pendingRefIndexRef.current = null
     setLogs([])
     setClearedUnsafeIds([])
     setPrefs(freshPrefs)
-    setLoadState({ forKey: null, lesson: null, error: null, source: null })
-    const reconciled = await reconcileOfflineLessons(catalog)
-    setOfflineMap(reconciled)
-    setRoute('home')
-    setActiveLessonId('D2')
-    window.location.hash = '#/'
+    resetLoadState()
+    await clearAndReconcileCaches()
+    syncHash('home', 'D2')
     setOnboardingOpen(true)
     showToast('已清除本机全部记录、偏好与离线缓存，已回到首次使用状态。')
   }
@@ -639,7 +470,6 @@ export function App() {
     prefs.lastPhaseByLesson[activeLessonId] ??
     currentLessonMatches?.diagram.defaultPhase ??
     0
-  const savedLessonCount = PUBLISHED_LESSON_IDS.filter((id) => offlineMap[id]?.verified).length
   const resumeTargetItem =
     (safetyResumeLessonId ? catalogById.get(safetyResumeLessonId) : null) ?? activeCatalogItem
 
@@ -660,12 +490,20 @@ export function App() {
         <div className="storage-banner" role="status" id="global-storage-banner">
           <div className="wrap">
             <strong>提示：</strong>
-            {storageError ?? '当前浏览器禁止写入本地存储。'} 你的复盘记录仅在当前页面有效，离开或刷新后可能丢失。
+            {storageError ?? '当前浏览器禁止写入本地存储。'} 复盘记录仅在当前页面有效。
           </div>
         </div>
       )}
 
-      <main id="main-content" className="site-main" tabIndex={-1}>
+      <main
+        id="main-content"
+        className="site-main"
+        tabIndex={-1}
+        data-route={route}
+        data-lesson={activeLessonId}
+        data-online={String(isOnline)}
+        data-paused={String(safety.paused)}
+      >
         {route === 'home' && (
           <HomePage
             catalog={catalog}
@@ -706,8 +544,8 @@ export function App() {
             onOpenSnow={handleOpenSnow}
             onOpenExplainer={() => setExplainerOpen(true)}
             onOpenReference={(idx) => setRefIndexOpen(idx)}
-            onOpenSaveOffline={handleOpenSaveOffline}
-            onRetryLoad={() => setLoadNonce((n) => n + 1)}
+            onOpenSaveOffline={openSaveOffline}
+            onRetryLoad={retryLoad}
           />
         )}
 
@@ -730,9 +568,9 @@ export function App() {
             onOpenLesson={handleOpenLesson}
             onOpenReview={handleOpenReview}
             onOpenSafetyResume={(id) => setSafetyResumeLessonId(id)}
-            onOpenSaveOffline={handleOpenSaveOffline}
+            onOpenSaveOffline={openSaveOffline}
             onBackHome={() => navigate('home')}
-            onRetryLoad={() => setLoadNonce((n) => n + 1)}
+            onRetryLoad={retryLoad}
           />
         )}
 
@@ -753,7 +591,7 @@ export function App() {
             onOpenLesson={handleOpenLesson}
             onOpenSnow={handleOpenSnow}
             onOpenSafetyResume={(id) => setSafetyResumeLessonId(id)}
-            onOpenSaveOffline={handleOpenSaveOffline}
+            onOpenSaveOffline={openSaveOffline}
             onRemoveOffline={(id) => void handleRemoveOffline(id)}
             onReconcileOffline={() => void refreshCatalogAndCache(true)}
             onImportLogs={handleImportLogs}
@@ -813,9 +651,7 @@ export function App() {
         error={saveOfflineError}
         hasSeenLossNotice={prefs.hasSeenSaveLossNotice}
         onConfirmSave={(item) => void handleConfirmSaveOffline(item)}
-        onClose={() => {
-          if (!savingOffline) setSaveOfflineItem(null)
-        }}
+        onClose={closeSaveOffline}
       />
 
       <ConfirmClearModal

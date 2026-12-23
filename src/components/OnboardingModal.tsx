@@ -34,58 +34,42 @@ export function OnboardingModal({ open, onComplete, onSkip }: OnboardingModalPro
   return (
     <AppDialog
       open={open}
-      title={step === 1 ? '开始前先确认一件事' : '再确认一步'}
+      title={step === 1 ? '在这段缓坡上，能随时安全停住吗？' : '前刃和后刃能连续转弯吗？'}
       onClose={handleClose}
       id="onboarding-modal"
     >
-      <small>仅用于为你排好首页推荐，不记录位置也不做水平认证。你随时可以跳过。</small>
-
       {step === 1 ? (
-        <>
-          <p style={{ fontSize: 18, fontWeight: 680 }}>
-            在这段熟悉的缓坡上，能按自己的意愿安全停住吗？
-          </p>
-          <div className="pick-list">
-            <button
-              type="button"
-              id="onboard-stop-yes"
-              className="pick-btn"
-              onClick={() => handleStop('yes')}
-            >
-              <span>能，两侧都能随时停住</span>
-              <Icon name="next" />
-            </button>
-            <button
-              type="button"
-              id="onboard-stop-unsure"
-              className="pick-btn"
-              onClick={() => handleStop('unsure')}
-            >
-              <span className="pick-btn-text">
-                <span>不确定</span>
-                <span className="pick-btn-sub">只看基础预习与现场指导建议</span>
-              </span>
-              <Icon name="next" />
-            </button>
-            <button
-              type="button"
-              id="onboard-stop-no"
-              className="pick-btn"
-              onClick={() => handleStop('no')}
-            >
-              <span className="pick-btn-text">
-                <span>还不能</span>
-                <span className="pick-btn-sub">只看基础预习与现场指导建议</span>
-              </span>
-              <Icon name="next" />
-            </button>
-          </div>
-        </>
+        <div className="pick-list">
+          <button
+            type="button"
+            id="onboard-stop-yes"
+            className="pick-btn"
+            onClick={() => handleStop('yes')}
+          >
+            <span>能，两侧都能随时停住</span>
+            <Icon name="next" />
+          </button>
+          <button
+            type="button"
+            id="onboard-stop-unsure"
+            className="pick-btn"
+            onClick={() => handleStop('unsure')}
+          >
+            <span>不确定，先看预习</span>
+            <Icon name="next" />
+          </button>
+          <button
+            type="button"
+            id="onboard-stop-no"
+            className="pick-btn"
+            onClick={() => handleStop('no')}
+          >
+            <span>还不能，先看预习</span>
+            <Icon name="next" />
+          </button>
+        </div>
       ) : (
         <>
-          <p style={{ fontSize: 18, fontWeight: 680 }}>
-            前刃和后刃能接起来连续转弯吗？
-          </p>
           <div className="pick-list">
             <button
               type="button"
@@ -93,10 +77,7 @@ export function OnboardingModal({ open, onComplete, onSkip }: OnboardingModalPro
               className="pick-btn"
               onClick={() => handleLink('yes')}
             >
-              <span className="pick-btn-text">
-                <span>能连续转弯</span>
-                <span className="pick-btn-sub">进入连续转弯的练习</span>
-              </span>
+              <span>能连续转弯</span>
               <Icon name="next" />
             </button>
             <button
@@ -105,10 +86,7 @@ export function OnboardingModal({ open, onComplete, onSkip }: OnboardingModalPro
               className="pick-btn"
               onClick={() => handleLink('no')}
             >
-              <span className="pick-btn-text">
-                <span>还不能，或还不稳定</span>
-                <span className="pick-btn-sub">先看单个弯与衔接</span>
-              </span>
+              <span>还在练单个弯与衔接</span>
               <Icon name="next" />
             </button>
           </div>
@@ -122,9 +100,9 @@ export function OnboardingModal({ open, onComplete, onSkip }: OnboardingModalPro
         </>
       )}
 
-      <div className="row" style={{ justifyContent: 'flex-end' }}>
+      <div className="row-end">
         <button type="button" id="onboard-skip-btn" className="link-btn" onClick={handleClose}>
-          跳过，先浏览课程
+          跳过
         </button>
       </div>
     </AppDialog>

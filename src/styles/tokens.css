@@ -1,0 +1,40 @@
+:root {
+  --ink: #102b43;
+  --blue: #1754df;
+  --blue-dark: #1141b3;
+  --quiet: #466076;
+  --ice: #e6f1fb;
+  --ice-hover: #d7e8f9;
+  --snow: #f7fafc;
+  --surface: #ffffff;
+  --surface-tint: #edf3f8;
+  --line: #d5e1ec;
+  --line-strong: #b9cde0;
+  --orange: #fc672b;
+  --warn-bg: #fff5ed;
+  --warn-ink: #8a3109;
+  --danger-bg: #fef2f2;
+  --danger-border: #c81e1e;
+  --danger-ink: #8a1515;
+  --ok-bg: #ecfdf3;
+  --ok-ink: #0f6339;
+  --ok-border: #a7e3c2;
+  --shadow-card: 0 5px 22px rgba(16, 43, 67, 0.055), 0 0 0 1px rgba(16, 43, 67, 0.07);
+  --shadow-sm: 0 2px 6px rgba(8, 41, 73, 0.07);
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --mono: 'SF Mono', 'Menlo', 'Consolas', ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

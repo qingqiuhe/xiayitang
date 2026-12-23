@@ -37,19 +37,15 @@ export function ConfirmClearModal({
     >
       {step === 1 ? (
         <>
-          <p>此操作仅影响当前浏览器里保存的记录与缓存，不会影响你设备上的其他文件。将清除以下内容：</p>
           <ul className="bullet-list">
             <li>
-              <strong>{logCount} 条</strong>练习复盘记录及历史建议快照（清除后无法恢复，如需留存请先导出 JSON）
+              <strong>{logCount} 条</strong>练习复盘记录及建议快照（不可恢复）
             </li>
             <li>
-              <strong>{savedLessonCount} 节</strong>已离线保存的课程包缓存与离线标识
+              <strong>{savedLessonCount} 节</strong>已离线课程包缓存
             </li>
-            <li>首次使用问答结果、继续学习位置、已确认场地状态及安全暂停/恢复记录</li>
+            <li>起步问答结果、场地确认及安全恢复记录</li>
           </ul>
-          <div className="callout-warn" style={{ fontSize: 14 }}>
-            清除后应用将回到首次使用状态，并重新询问练习条件。
-          </div>
           <div className="dialog-footer">
             <button
               type="button"
@@ -57,7 +53,7 @@ export function ConfirmClearModal({
               className="action danger center"
               onClick={() => setStep(2)}
             >
-              我已了解影响范围，继续
+              继续清除
             </button>
             <button
               type="button"
@@ -65,7 +61,7 @@ export function ConfirmClearModal({
               className="action secondary center"
               onClick={handleClose}
             >
-              取消，保留数据
+              取消
             </button>
           </div>
         </>
@@ -73,7 +69,7 @@ export function ConfirmClearModal({
         <>
           <div className="callout-danger">
             <strong>最后确认：</strong>
-            即将永久删除本机 {logCount} 条练习记录和全部本地偏好，无法撤销。
+            将永久删除本机 {logCount} 条记录和全部本地偏好，无法撤销。
           </div>
           <div className="dialog-footer">
             <button
@@ -82,7 +78,7 @@ export function ConfirmClearModal({
               className="action danger center"
               onClick={handleConfirm}
             >
-              确认彻底清除
+              彻底清除
             </button>
             <button
               type="button"
